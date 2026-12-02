@@ -1321,9 +1321,10 @@ comments you posted in OpenTubeX. Each sign-in starts with all of them off.
 
 You approve the sign-in on Google's website, so OpenTubeX never sees your
 password, and the sign-in stays on the device without being synced or backed
-up. Google can restrict accounts that use unofficial apps, so only sign in
-with an account you can afford to lose. Available on desktop and in the mobile
-apps.
+up. Google can restrict or ban accounts that use unofficial apps, but no
+account is known to have been banned just for using a third-party YouTube app.
+If losing your account would be a serious problem for you, consider signing in
+with a separate one. Available on desktop and in the mobile apps.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/75adf749-70d4-473e-94b3-e5ed05ef804b">
