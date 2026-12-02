@@ -33,6 +33,7 @@ export const support = {
 
 const otxMobile = 'https://github.com/OpenTubeX/OpenTubeX#download-links';
 const otxSync = 'https://opentubex.org/extra-features/#encrypted-sync';
+const otxNext = 'https://github.com/OpenTubeX/OpenTubeX/blob/0155a25bddd31f7c7417202ec5ddf0c697827282';
 const ltPrivacy = 'https://github.com/libre-tube/LibreTube/blob/v32.1/PRIVACY_POLICY.md';
 const gjYoutube = 'https://gitlab.futo.org/videostreaming/plugins/youtube/-/blob/30bcd306834db1e2e2c440c6a7fc55cc71b03d7c';
 const gjSync = 'https://github.com/futo-org/grayjay-android/blob/413/app/src/main/java/com/futo/platformplayer/states/StateSync.kt';
@@ -73,7 +74,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 			{ name: 'Android app', icon: 'simple-icons:android', cells: [
 				{ status: 'yes', note: 'For phones and tablets. A few desktop features are missing.', source: otxMobile },
 				{ status: 'partial', label: 'Unofficial fork', note: 'FreeTubeAndroid is an unofficial port. FreeTube itself has no Android app.', source: 'https://github.com/MarmadileManteater/FreeTubeAndroid' },
-				{ status: 'yes', note: 'Separate Android and desktop apps. The Android app also has an interface for Android TV and Google TV.', source: 'https://github.com/futo-org/grayjay-android/blob/413/app/src/main/AndroidManifest.xml#L71-L81' },
+				{ status: 'yes', note: 'Separate Android and desktop apps.', source: 'https://github.com/futo-org/grayjay-android/tree/413' },
 				{ status: 'yes', note: 'Built for Android. Releases are still labeled beta.' },
 				{ status: 'yes', note: 'Built for Android.' },
 				{ status: 'yes', note: 'Android 8.0 and later.', source: `${flowRelease}#requirements` },
@@ -102,6 +103,17 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'no', note: 'Android only.', source: ntReadme },
 				{ status: 'no', note: 'Morphe only patches Android apps.', source: `${morpheFaq}#100-what-is-morphe` },
 				{ status: 'yes', note: 'The website works in desktop and mobile browsers.', source: 'https://www.youtube.com/' },
+			] },
+			{ name: 'TV app', icon: 'lucide:tv', cells: [
+				{ status: 'yes', label: 'Android TV & Apple TV', note: ['The Android app appears on Android TV and Google TV and starts with a ', { text: 'TV layout', href: `${otxNext}/src/renderer/components/Settings/Appearance/LayoutSettings.vue` }, ' made for the remote: a navigation rail, rows of large cards, and full-screen playback with Up Next. Other devices can turn it on in Layout settings. An experimental ', { text: 'Apple TV app', href: `${otxNext}/tvos` }, ' for tvOS 17 and later has its own native interface and comes as an unsigned IPA you sign yourself. Pair it with a device that syncs to bring over subscriptions, history, and playlists.'], source: `${otxNext}/README.md#download-links` },
+				{ status: 'no', note: 'Desktop only.' },
+				{ status: 'yes', label: 'Android TV', note: 'The Android app has an interface for Android TV and Google TV. There is no Apple TV app.', source: 'https://github.com/futo-org/grayjay-android/blob/413/app/src/main/AndroidManifest.xml#L71-L81' },
+				{ status: 'partial', label: 'Phone interface', note: 'Appears in the Android TV launcher and highlights the focused item for the remote, but keeps the phone interface.', source: 'https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/java/org/schabi/newpipe/views/FocusOverlayView.java' },
+				{ status: 'partial', label: 'Phone interface', note: 'Appears in the Android TV launcher and starts in landscape, but keeps the phone interface.', source: 'https://github.com/libre-tube/LibreTube/blob/v32.1/app/src/main/AndroidManifest.xml#L6-L11' },
+				{ status: 'yes', label: 'Android TV', note: 'Opens a separate TV interface with a navigation rail from the Android TV launcher.', source: `${flowCode}/ui/tv/TvShell.kt` },
+				{ status: 'no', note: 'Phones and tablets only. SmartTube, the TV app NewTube is built on, is a separate project.', source: `${ntReadme}#newtube-and-smarttube` },
+				{ status: 'no', note: 'Morphe doesn\'t patch YouTube\'s TV app. Its FAQ says the patched phone app may run on TVs with Android.', source: `${morpheFaq}#106-is-morphe-available-on-ios-or-tv` },
+				{ status: 'yes', note: 'Official apps for Android TV, Google TV, Apple TV, many smart TVs, and game consoles.', source: 'https://support.google.com/youtube/answer/7582560?hl=en' },
 			] },
 			{ name: 'Native mobile interface', icon: 'lucide:smartphone', cells: [
 				{ status: 'no', label: 'Web-based', note: 'The Android and iOS apps use Capacitor to show a web interface, with native integrations.', source: 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.2-beta/package.json' },
