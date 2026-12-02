@@ -27,18 +27,18 @@
 <ol>
 <li>Open your profile menu and select <strong>All settings</strong>.</li>
 <li>Select <strong>Data &#x26; Storage</strong>.</li>
-<li>Open the <strong>Data</strong> tab. Choose <strong>Export backup</strong> or <strong>Import backup</strong> for one OpenTubeX ZIP, an action for an individual file, or <strong>Import YouTube Takeout ZIP</strong> for a downloaded YouTube archive.</li>
+<li>Open the <strong>Data</strong> tab. Choose <strong>Export backup</strong> or <strong>Import backup</strong> for one OpenTubeX ZIP, or <strong>Import YouTube Takeout ZIP</strong> for a downloaded YouTube archive. For an individual file, use the <strong>Import</strong> and <strong>Export</strong> buttons in the matching row under <strong>Individual data</strong>.</li>
 </ol>
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/data-dark.webp" type="image/webp">
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/data-light.webp" type="image/webp">
-  <img src="/docs-images/data-light.webp" alt="Data settings with unified backup controls, a YouTube Takeout ZIP import button, and individual import and export actions." width="1280" height="820" loading="lazy" decoding="async">
+  <img src="/docs-images/data-light.webp" alt="Data settings with Complete backup and YouTube/Google Takeout tiles above a list of data types, each with Import and Export buttons." width="1280" height="820" loading="lazy" decoding="async">
 </picture>
-<p><em>Desktop Data settings. Import a YouTube Takeout ZIP directly, or choose an action for an individual file.</em></p>
+<p><em>Desktop Data settings. Back up everything or import a YouTube Takeout ZIP at the top, or import and export one kind of data in the list below.</em></p>
 <h2 id="import-subscriptions">Import subscriptions</h2>
 <ol>
 <li>Export subscriptions from your previous app. For YouTube, request a YouTube data export through <a href="https://takeout.google.com/">Google Takeout</a>, including subscriptions.</li>
-<li>Select <strong>Import Subscriptions</strong> and choose the individual file. For Takeout, extract <code>subscriptions/subscriptions.csv</code> from the ZIP first, or use <strong>Import YouTube Takeout ZIP</strong> to select the archive, choose the categories to import, select <strong>Preview changes</strong>, then <strong>Import selected data</strong>.</li>
+<li>In the <strong>Subscriptions</strong> row, select <strong>Import</strong> and choose the individual file. For Takeout, extract <code>subscriptions/subscriptions.csv</code> from the ZIP first, or use <strong>Import YouTube Takeout ZIP</strong> to select the archive, choose the categories to import, select <strong>Preview changes</strong>, then <strong>Import selected data</strong>.</li>
 <li>Wait for the import result. Open <strong>Subscriptions</strong>, check the active profile, and refresh the feed.</li>
 </ol>
 <p>Supported subscription formats include OpenTubeX / FreeTube <strong>.db</strong>, YouTube Takeout <strong>.csv</strong>, <strong>.json</strong>, or <strong>.opml</strong>, NewPipe <strong>.json</strong>, and LibreTube backup or FreeTube export <strong>.json</strong>. A JSON file must contain the expected export data; renaming a different file does not convert it.</p>
@@ -49,7 +49,7 @@
 <p>The <a href="/compare/#import">client comparison</a> lists the FreeTube data that OpenTubeX can import.</p>
 <h2 id="move-from-freetube">Move from FreeTube</h2>
 <p>In FreeTube, open <strong>Settings → Data</strong> and export your subscriptions, history, playlists, and search history in FreeTube format. Each export is a .db file that you can import into OpenTubeX with the matching action.</p>
-<p>You can also import the files from FreeTube’s data folder directly. Choose the file that matches each action:</p>
+<p>You can also import the files from FreeTube’s data folder directly. Select <strong>Import</strong> in each row and choose the file that matches it:</p>
 
 
 
@@ -75,7 +75,7 @@
 
 
 
-<table><thead><tr><th>OpenTubeX action</th><th>FreeTube file</th></tr></thead><tbody><tr><td><strong>Import Subscriptions</strong></td><td><code>profiles.db</code></td></tr><tr><td><strong>Import History</strong></td><td><code>history.db</code></td></tr><tr><td><strong>Import Playlists</strong></td><td><code>playlists.db</code></td></tr><tr><td><strong>Import search history</strong></td><td><code>search-history.db</code></td></tr></tbody></table>
+<table><thead><tr><th>OpenTubeX row</th><th>FreeTube file</th></tr></thead><tbody><tr><td><strong>Subscriptions</strong></td><td><code>profiles.db</code></td></tr><tr><td><strong>History</strong></td><td><code>history.db</code></td></tr><tr><td><strong>Playlists</strong></td><td><code>playlists.db</code></td></tr><tr><td><strong>Search history</strong></td><td><code>search-history.db</code></td></tr></tbody></table>
 <p>Do not choose <code>subscription-cache.db</code>. It only stores the videos and posts FreeTube last loaded for your subscription feed, not the channels you follow.</p>
 <p>Quit FreeTube before you choose or copy these files. Until it quits, they can still contain channels and other entries you removed. Its data folder is in one of these locations:</p>
 
@@ -106,11 +106,11 @@
 <table><thead><tr><th>Operating system or package</th><th>FreeTube data folder</th></tr></thead><tbody><tr><td>Windows</td><td><code>%APPDATA%/FreeTube/</code></td></tr><tr><td>macOS</td><td><code>~/Library/Application Support/FreeTube/</code></td></tr><tr><td>Linux</td><td><code>~/.config/FreeTube/</code></td></tr><tr><td>Linux (Flatpak)</td><td><code>~/.var/app/io.freetubeapp.FreeTube/config/FreeTube/</code></td></tr></tbody></table>
 <h2 id="import-history-or-playlists">Import history or playlists</h2>
 <ol>
-<li>In the Data tab, choose <strong>Import History</strong>, <strong>Import Playlists</strong>, or <strong>Import search history</strong>.</li>
+<li>In the Data tab, select <strong>Import</strong> in the <strong>History</strong>, <strong>Playlists</strong>, or <strong>Search history</strong> row.</li>
 <li>Select the matching exported file and wait for the result.</li>
 <li>Open the corresponding library page to check the imported entries.</li>
 </ol>
-<p><strong>History</strong> accepts OpenTubeX / FreeTube .db, YouTube Takeout .json, and LibreTube backup .json. <strong>Search history</strong> accepts OpenTubeX / FreeTube .db and YouTube Takeout .json. <strong>Import Playlists</strong> accepts OpenTubeX / FreeTube .db exports and individual YouTube Takeout playlist .csv files. Use <strong>Import YouTube Takeout ZIP</strong> for multiple Takeout playlists together.</p>
+<p><strong>History</strong> accepts OpenTubeX / FreeTube .db, YouTube Takeout .json, and LibreTube backup .json. <strong>Search history</strong> accepts OpenTubeX / FreeTube .db and YouTube Takeout .json. <strong>Playlists</strong> accepts OpenTubeX / FreeTube .db exports and individual YouTube Takeout playlist .csv files. Use <strong>Import YouTube Takeout ZIP</strong> for multiple Takeout playlists together.</p>
 <p>If imported history has missing details or incorrect LIVE labels, use <a href="/docs/troubleshooting/#repair-imported-history">Repair History</a>.</p>
 <h2 id="back-up-your-library">Back up your library</h2>
 <ol>
@@ -118,7 +118,7 @@
 <li>Choose the categories to include, select <strong>Export selected data</strong>, then save the ZIP file in a backup location you can find on your other device.</li>
 <li>On that device, select <strong>Import backup</strong> and choose the ZIP. OpenTubeX offers only the categories the ZIP contains and previews how many items are new, already present, or skipped. Select the categories to import, then <strong>Import selected data</strong>.</li>
 </ol>
-<p>The ZIP contains separate JSON files for the selected categories: profiles and subscriptions, playlists, watch history, search history, watch statistics, and transferable settings. All categories are selected by default. Importing merges the selected categories with data already on the device; records with matching IDs or dates are updated. You can still export or import individual categories using the separate actions.</p>
+<p>The ZIP contains separate JSON files for the selected categories: profiles and subscriptions, playlists, watch history, search history, watch statistics, and transferable settings. All categories are selected by default. Importing merges the selected categories with data already on the device; records with matching IDs or dates are updated. You can still export or import individual categories from their rows under <strong>Individual data</strong>.</p>
 <p>The ZIP does not include open tab sessions or the entire application profile. Transferable settings omit device-specific options and sync credentials, such as proxy configuration, external-player paths, screenshot folders, and the sync privacy key. Configure sync separately on the other device using the <a href="/docs/sync/">sync setup guide</a>.</p>
 <h3 id="back-up-on-a-schedule">Back up on a schedule</h3>
 <p>On desktop, <strong>Scheduled backups</strong> in <strong>Settings → Data &#x26; Storage → Data</strong> saves a complete backup ZIP to a folder you choose. Select <strong>Choose backup folder</strong>, turn on <strong>Enable scheduled backups</strong>, and pick a <strong>Backup frequency</strong> of daily, weekly, or every 30 days, and how many backups to keep. Backups run while OpenTubeX is open; a missed backup runs at the next startup.</p>

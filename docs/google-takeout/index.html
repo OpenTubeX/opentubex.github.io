@@ -70,17 +70,17 @@
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/data-dark.webp" type="image/webp">
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/data-light.webp" type="image/webp">
-  <img src="/docs-images/data-light.webp" alt="OpenTubeX Data settings showing Import YouTube Takeout ZIP and separate data import actions." width="1280" height="820" loading="lazy" decoding="async">
+  <img src="/docs-images/data-light.webp" alt="OpenTubeX Data settings showing the YouTube/Google Takeout tile with Import YouTube Takeout ZIP, and a list of data types with their own Import buttons." width="1280" height="820" loading="lazy" decoding="async">
 </picture>
 <p><em>Choose Import YouTube Takeout ZIP to select the archive directly.</em></p>
 <h2 id="import-individual-files">Import individual files</h2>
 <ol>
 <li>Extract the downloaded ZIP and open <code>Takeout/YouTube and YouTube Music/</code>. Exports in other languages use translated folder and file names, so select the translated equivalents of the paths in step 3.</li>
 <li>In OpenTubeX, open <strong>Settings → Data &#x26; Storage → Data</strong>.</li>
-<li>Choose <strong>Import Subscriptions</strong> for <code>subscriptions/subscriptions.csv</code>, <strong>Import History</strong> for <code>history/watch-history.json</code>, or <strong>Import search history</strong> for <code>history/search-history.json</code>.</li>
+<li>Under <strong>Individual data</strong>, select <strong>Import</strong> in the <strong>Subscriptions</strong> row for <code>subscriptions/subscriptions.csv</code>, in the <strong>History</strong> row for <code>history/watch-history.json</code>, or in the <strong>Search history</strong> row for <code>history/search-history.json</code>.</li>
 <li>Check the imported data and refresh the subscription feed.</li>
 </ol>
-<p>For a Takeout playlist CSV, choose <strong>Import Playlists</strong> and select an individual file in <code>playlists/</code>, or use ZIP import for several playlists together.</p>
+<p>For a Takeout playlist CSV, select <strong>Import</strong> in the <strong>Playlists</strong> row and select the file in <code>playlists/</code> together with <code>playlists.csv</code>, which keeps the playlist’s original title and description. Use ZIP import for several playlists together.</p>
 <h2 id="if-something-is-missing">If something is missing</h2>
 <ul>
 <li><strong>Only HTML history files:</strong> create another export with History set to JSON.</li>
