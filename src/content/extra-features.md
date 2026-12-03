@@ -12,9 +12,9 @@ volume for individual channels, including channels on Twitch, SoundCloud,
 PeerTube, Rumble and Odysee. Playback speeds can be saved automatically when
 you change them through the player options, or you can leave automatic saving
 off and use the dedicated button below the player to save the current speed for
-that channel manually. One switch in Channel Settings turns all channel
-playback settings off without deleting them. Import speeds saved by the
-Youtube Speed By Channel userscript from Data & Storage settings.
+that channel manually. One switch in the Channel settings tab of Playback
+settings turns all channel playback settings off without deleting them, and
+the same tab imports speeds saved by the Youtube Speed By Channel userscript.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/bbec3cfc-f1ce-47b1-866a-54c515697d17">
@@ -37,6 +37,15 @@ music note, and music videos opened from lists, the queue or autoplay start at
 normal speed.
 
 <img width="356" height="200" style="max-width: min(100%, 356px); max-height: 200px;" src="https://github.com/OpenTubeX/media/releases/download/attachments/20260831T212640Z-opentubex-music-player-real-song-82408ea747.webp" alt="YouTube Music artwork player with an animated audio spectrum">
+
+### Audio-only listening
+
+Turn on **Hide Video** under Player controls in Playback settings to black out
+the picture from the player menu while the video keeps playing. On phones and
+tablets, **Switch to audio formats in the background** plays audio only while
+the app is in the background or the screen is off, which saves data and
+battery; Picture-in-Picture keeps the video. Playlists can be set to always
+play audio only.
 
 ### Play media from other sites
 
@@ -109,7 +118,7 @@ videos, pull up past the middle of the strip to seek precisely: the marker
 stays in place while the frames scroll at a finer scale. A hint fills as you
 pull up, dragging back down returns to normal seeking, and <kbd>Esc</kbd>
 cancels the drag. Fullscreen swipe-to-seek shows the same preview. Turn off
-**Show seek bar filmstrip** in Player settings to see a single thumbnail
+**Seek bar filmstrip** in Player settings to see a single thumbnail
 instead.
 
 <picture>
@@ -157,11 +166,26 @@ load a local SRT or WebVTT file for the current video from the captions menu.
 
 <img width="401" height="144" style="max-width: min(100%, 401px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/b16b0a5a-342a-4f38-9027-514b03ee7e6f" alt="Captions menu with a loaded local subtitle file and the Load subtitle file action">
 
-### Prevent YouTube translations
+### Translations and original languages
 
-Keep original titles and descriptions instead of YouTube's translations.
-The **Entire App** untranslated-text option also restores original channel
-names in search results, and channel names and descriptions on channel pages.
+Turn on **Prefer untranslated video text** to keep original titles and
+descriptions instead of YouTube's translations. Its **Entire app** option also
+restores original channel names in search results, and channel names and
+descriptions on channel pages. Set **Untranslated languages** to **Languages
+you read** to keep YouTube's translations of videos in other languages, and
+turn on **Dub videos in languages you don't read** in Player settings to play a
+dub in one you read. With the Local API, **Content language** chooses the
+language of YouTube's translations.
+
+Translate comments, video and channel descriptions, and community posts in
+other languages into the app language. Turn each on or off in the Translation
+section of General settings.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/fde70fa0-e223-4077-b521-3fecf9f9e3e5">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/15ebaccb-d789-4dec-ac4d-084372b0e0f4">
+  <img width="700" height="279" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Community post translated into English with a Show original button" src="https://github.com/user-attachments/assets/fde70fa0-e223-4077-b521-3fecf9f9e3e5">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/912f2e47-9b09-4a97-8262-f0eb63d4bc10">
@@ -203,8 +227,9 @@ vertical monitors, scrolling down pins the full-size player to the top;
 otherwise the video shrinks into the mini player. To stop playback when you
 leave a video instead, turn off **Keep playing after leaving a video** in
 Player settings. Use the mini player's controls to return to the source tab
-or hide the player without interrupting playback. On desktop, double-click the
-mini player to return to the full player.
+or hide the player without interrupting playback. On desktop, the mini player
+has previous and next buttons and a progress bar you can drag to seek, and
+double-clicking it returns to the full player.
 
 On mobile, the bottom player includes playback progress, play/pause, 10-second
 seeking, and previous/next controls when available. Drag the progress line to
@@ -278,14 +303,15 @@ and configurable keyboard shortcuts.
 
 ### Volume boost, mono audio and loudness normalization
 
-Make quiet videos louder with up to 200% volume. Turn on **Show Volume Boost
-Toggle** in Playback settings, then pick 125%, 150%, 175% or 200% from the
-player menu. The boost applies to the current tab and resets in new tabs.
+Make quiet videos louder with up to 200% volume. Turn on **Volume Boost** under
+Player controls in Playback settings, then pick a level from the player menu
+with its slider or presets. The boost applies to the current tab and resets in
+new tabs.
 
-On desktop and Android, **Normalize Loudness** turns down videos loaded with
+On desktop and Android, **Normalize loudness** turns down videos loaded with
 the Local API that are louder than most, so the volume doesn't jump between
-videos. **Mono Audio** plays both audio channels in both ears, for videos
-whose sound only comes out of one side. Turn on **Show Mono Audio Toggle** in
+videos. **Mono audio** plays both audio channels in both ears, for videos
+whose sound only comes out of one side. Turn it on under Player controls in
 Playback settings, then switch it from the player menu. Like the boost, it
 applies to the current tab. These options are not available on iOS.
 
@@ -293,17 +319,30 @@ applies to the current tab. These options are not available on iOS.
 
 ### Seek history
 
-Turn on **Enable Seek History** in Playback settings to get back to where you
-were after a mistaken seek. The player menu lists the positions you jumped away
-from with their chapter and how long ago you left them, and <kbd>Ctrl</kbd> +
-<kbd>Z</kbd> and <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> step back and
-forward through them.
+Turn on **Remember where you skipped from** in Playback settings to get back
+to where you were after a mistaken seek. The player menu lists the positions
+you jumped away from with their chapter and how long ago you left them, and
+<kbd>Ctrl</kbd> + <kbd>Z</kbd> and <kbd>Ctrl</kbd> + <kbd>Shift</kbd> +
+<kbd>Z</kbd> step back and forward through them.
 
 <img width="400" height="209" style="max-width: min(100%, 400px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/6d24dbc2-9380-48b2-b104-712ce8ccfe08" alt="Seek history menu listing earlier positions with their chapter names and how long ago each was left">
 
+### Timestamp notes
+
+Turn on **Enable timestamp notes** in Player settings, then press <kbd>N</kbd>
+or use the player button to pause and write a note that links to the current
+moment. Copy notes as Markdown, or on desktop add them to an Obsidian vault,
+where the notes of each video are collected in one note.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/adeceadf-b8de-42b2-8434-142cbef2cb5b">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/4da79071-732d-4385-8629-f133f13f4c54">
+  <img width="608" height="300" style="max-width: min(100%, 608px); height: auto;" loading="lazy" decoding="async" alt="The timestamp note prompt with a note and the Add to Obsidian, Copy as Markdown and Cancel buttons" src="https://github.com/user-attachments/assets/adeceadf-b8de-42b2-8434-142cbef2cb5b">
+</picture>
+
 ### Rewind on Resume
 
-Set **Rewind on Resume** in Player settings to jump back a few seconds when you
+Set **Rewind on resume** in Player settings to jump back a few seconds when you
 resume a paused video, so you don't lose track of what was happening. A
 minimum pause length keeps short pauses from rewinding.
 
@@ -315,8 +354,8 @@ minimum pause length keeps short pauses from rewinding.
 
 ### Sleep timer
 
-Stop playback after a chosen duration, when the current chapter ends, or when
-the current video ends.
+Stop playback after a chosen duration of up to two hours, when the current
+chapter ends, or when the current video ends.
 
 ![Sleep timer control](https://github.com/user-attachments/assets/54fcc8cf-4bc4-49f7-b803-0340c9c218c6)
 ![Sleep timer options](https://github.com/user-attachments/assets/15440d77-f504-4982-a026-957ed13a07a9)
@@ -329,9 +368,10 @@ Remove button on their thumbnails.
 
 ### Rewind live streams and premieres
 
-The built-in [stream extraction method](/docs/providers/#choose-a-stream-extraction-method)
-plays live streams and premieres in up to 4K and can rewind them, except in the
-web demo. Streams with live captions, and some others, play at the live edge
+The built-in [stream extraction
+method](/docs/providers/#choose-a-stream-extraction-method) plays live streams
+and premieres in up to 4K and can rewind them, including streams with live
+captions, except in the web demo. A few streams still play at the live edge
 without seeking. To rewind those, use **yt-dlp** when YouTube provides a
 rewindable stream. OpenTubeX Lite and the web demo have no yt-dlp. Streams with
 DVR disabled cannot be rewound.
@@ -341,7 +381,8 @@ DVR disabled cannot be rewound.
 Choose between a YouTube-style Shorts layout and player or the regular video
 grid and player. Shorts follow your finger during vertical swipes, keep
 recent videos buffered at their playback positions, and preload upcoming
-streams for faster navigation.
+streams for faster navigation. Turn on **Autoplay next Short** in Player
+settings to play the next Short when one ends instead of looping it.
 
 ![Shorts browsing layout](https://github.com/user-attachments/assets/22b51708-12b1-4d85-b09b-da6c7065e086)
 ![YouTube-style Shorts player](https://github.com/user-attachments/assets/44333d49-4ba7-4035-86da-0a28d4b7064a)
@@ -375,19 +416,30 @@ Swipe horizontally in fullscreen to seek, with a target-time display and frame
 previews when available. Enable or disable the gesture in Playback settings.
 The swipe-to-seek preview can be turned off while keeping the seek-bar
 feedback. In fullscreen, brightness, volume and playback speed swipes show only
-their indicator, without revealing the player controls. Rotating your phone can
-enter fullscreen automatically; Android also offers an option to ignore the
-system rotation lock for this behavior.
+their indicator, without revealing the player controls. Double-tap with two
+fingers to skip to the next chapter or back to the start of the current one.
+Rotating your phone can enter fullscreen automatically; Android also offers an
+option to ignore the system rotation lock for this behavior. On Android, lock
+the touch controls from the player menu so stray touches don't pause, seek or
+close the video, then hold the unlock button to use them again.
 
 <img width="632" height="300" style="max-width: min(100%, 632px); max-height: 300px;" loading="lazy" decoding="async" src="https://github.com/OpenTubeX/media/releases/download/attachments/20261026T140028Z-fullscreen-seek-seekbar-preview-f9a1bab720.webp" alt="Fullscreen horizontal swipe showing the target time and storyboard frames above the seek bar">
 
-### Video zoom and pan
+### Video zoom, rotation and mirroring
 
-Zoom into videos from the player menu. Press <kbd>Z</kbd> to zoom in,
-<kbd>Shift</kbd> + <kbd>Z</kbd> to zoom out, or hold <kbd>Shift</kbd> and drag to
-pan the visible area.
+Zoom into videos from the player menu with a slider or presets. Press
+<kbd>Z</kbd> to zoom in, <kbd>Shift</kbd> + <kbd>Z</kbd> to zoom out, or hold
+<kbd>Shift</kbd> and drag to pan the visible area.
+
+Turn on **Rotate Video** and **Mirror video** under Player controls in Playback
+settings to add them to the player menu. Rotate videos recorded sideways or
+upside down, also with <kbd>Shift</kbd> + <kbd>R</kbd> and <kbd>Shift</kbd> +
+<kbd>L</kbd>, or mirror the picture to follow dance, workout and instrument
+tutorials.
 
 ![Video zoom and pan](https://github.com/user-attachments/assets/d54f6c4d-d7b1-4117-a783-f109c07d94b7)
+
+<img width="533" height="300" style="max-width: min(100%, 533px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/fa3fedf7-d570-45c1-842e-376170cef37f" alt="Video turned 90° right with the Rotate Video menu open">
 
 ### Video codec and quality preferences
 
@@ -397,19 +449,29 @@ When a video is available in several codecs, switch between them in the header
 of the resolution menu. **Auto** prefers codecs your device can decode in
 hardware.
 
-On Android, set **Quality Limit on Metered Networks** in Playback settings so
+On Android, set **Quality limit on metered networks** in Playback settings so
 videos start at a lower quality on mobile data and other metered networks. You
 can still choose a higher quality in the player.
 
 <img width="401" height="143" style="max-width: min(100%, 401px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/b90b6a45-676a-45fd-b0ce-c2a98415d690" alt="Resolution menu with an AV1, VP9 and H.264 switcher in its header">
 
-### Buffering presets
+### Data saver and buffering presets
 
-Choose how much video loads ahead, how much stays loaded for rewinding, and how
-much must load before playback starts in **Settings → Advanced → Buffering**.
-Pick the Data Saver, Default or Smooth Playback preset or adjust the sliders,
-each with a note on its trade-off between data use, memory and start-up delay.
-Changes apply to the video that is already playing.
+**Data saver** in Playback settings lowers video quality, thumbnail size and
+buffering with one choice, always or only on metered networks.
+
+To fine-tune buffering, choose how much video loads ahead, how much stays
+loaded for rewinding, and how much must load before playback starts in the
+Buffering section of Playback settings. Pick the Data saver, Default or Smooth
+playback preset or adjust the sliders, each with a note on its trade-off
+between data use, memory and start-up delay. Changes apply to the video that is
+already playing.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/785b9841-e787-49f0-87bc-57bba0be5ec6">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/b44efe25-581d-4ab5-9334-01d98257ba0b">
+  <img width="700" height="93" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Data saver setting in Playback" src="https://github.com/user-attachments/assets/785b9841-e787-49f0-87bc-57bba0be5ec6">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/b8e1aaa1-644c-41f5-832f-52a2a25a4521">
@@ -428,12 +490,14 @@ Show dislike count using [Return YouTube Dislike](https://returnyoutubedislike.c
 
 ### Follow channels on other platforms
 
-Follow channels on Twitch, SoundCloud, PeerTube, Rumble and Odysee without an
-account. Their uploads and live streams appear in a Platforms tab on the
-Subscriptions page and in the New feed, their channels and playlists open in
-the app, and search covers these platforms. You can get a notification when a
-Twitch channel goes live. Following other platforms needs yt-dlp, so the web
-app and OpenTubeX Lite stay YouTube-only.
+Follow channels on Twitch, SoundCloud, PeerTube, Rumble, Odysee and
+Dailymotion, and conferences on media.ccc.de, without an account. Their uploads
+and live streams appear in a Platforms tab on the Subscriptions page and in the
+New feed, their channels and playlists open in the app, and search covers these
+platforms. The Channels page lists followed channels next to your YouTube
+subscriptions; paste a channel's address into its search field to follow it.
+You can get a notification when a Twitch channel goes live. Following other
+platforms needs yt-dlp, so the web app and OpenTubeX Lite stay YouTube-only.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/80cffe1d-e3c0-4de4-8fcc-4ad1e0d25d96">
@@ -441,14 +505,50 @@ app and OpenTubeX Lite stay YouTube-only.
   <img width="561" height="300" style="max-width: min(100%, 561px); height: auto;" loading="lazy" decoding="async" alt="The Platforms tab of the subscriptions with a live stream and new videos from followed channels" src="https://github.com/user-attachments/assets/80cffe1d-e3c0-4de4-8fcc-4ad1e0d25d96">
 </picture>
 
-### RSS feeds
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/5b882b3e-816a-4b22-92ff-33f65b0f02ff">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/bb0939cb-4d45-4dae-88b1-cbe60799fccc">
+  <img width="563" height="300" style="max-width: min(100%, 563px); height: auto;" loading="lazy" decoding="async" alt="Dailymotion channel page with its videos and a Follow button" src="https://github.com/user-attachments/assets/5b882b3e-816a-4b22-92ff-33f65b0f02ff">
+</picture>
+
+### Twitch page, chat and sign-in
+
+The Twitch page in the navigation lists the most watched categories and live
+streams, searches Twitch, and shows which channels you follow are live. Category
+pages list live streams, videos and clips, which you can sort and filter by
+language and tag. Twitch
+live streams play without Twitch's ads, and Twitch videos show their chapters,
+muted parts and expiry date.
+
+Sign in to Twitch in **Accounts & sync** settings to chat, keep the channels you
+follow in sync, earn channel points and spend them on rewards, keep your watch
+streaks, and watch in qualities Twitch only offers signed-in viewers, such as
+1440p. Chat can show badges and emotes from Twitch, BetterTTV, FrankerFaceZ and
+7TV, with an emote picker for your messages. Available on desktop and in the
+mobile apps.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/27d3b744-253d-4d04-8191-82585835bde6">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/19040dc1-a456-4835-94f3-d83b8fbd3f51">
+  <img width="468" height="300" style="max-width: min(100%, 468px); height: auto;" loading="lazy" decoding="async" alt="The Twitch page with its search box and the most watched categories" src="https://github.com/user-attachments/assets/27d3b744-253d-4d04-8191-82585835bde6">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/08be85b6-c496-4e06-9b58-c9d7f573b49d">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/ce61c8bb-19b4-4e8e-939d-8969185191d1">
+  <img width="332" height="300" style="max-width: min(100%, 332px); height: auto;" loading="lazy" decoding="async" alt="Twitch chat showing emotes in messages, with the emote picker open above the message box" src="https://github.com/user-attachments/assets/08be85b6-c496-4e06-9b58-c9d7f573b49d">
+</picture>
+
+### RSS feeds and podcasts
 
 Follow creators anywhere else through RSS and Atom feeds in an optional RSS tab
 on the Subscriptions page. Turn it on in Subscription settings. To add a feed
 from [RSSHub](https://docs.rsshub.app/), pick an instance, a service and a
-username instead of writing the address yourself. Feeds refresh automatically
-and together with your subscriptions, new items appear in the New feed, and
-seen marks sync between your devices. Mark items as watched, download them, or
+username instead of writing the address yourself. Find podcasts in the Apple
+Podcasts directory, and import or export your feeds as OPML. Feeds refresh
+automatically and together with your subscriptions, new items appear in the New
+feed, and seen marks sync between your devices. Play episodes with their title
+and cover, add them to the watch queue, mark them as watched, download them, or
 copy their link from their context menu.
 
 <picture>
@@ -461,6 +561,12 @@ copy their link from their context menu.
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/467ccb78-5aaa-4536-8c27-2e7ef1f31265">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/29b0add3-4a77-4d37-b259-b7deae63e3c3">
   <img width="330" height="300" style="max-width: min(100%, 330px); height: auto;" loading="lazy" decoding="async" alt="Dialog for adding a Twitch feed from RSSHub" src="https://github.com/user-attachments/assets/467ccb78-5aaa-4536-8c27-2e7ef1f31265">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/707a4303-bddf-4aa9-9589-f0a6213b4433">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/dde38763-db1a-4d66-9098-5d6d84e08495">
+  <img width="419" height="300" style="max-width: min(100%, 419px); height: auto;" loading="lazy" decoding="async" alt="Podcast search with three shows to follow" src="https://github.com/user-attachments/assets/707a4303-bddf-4aa9-9589-f0a6213b4433">
 </picture>
 
 ### Per-channel subscription feed controls
@@ -482,11 +588,14 @@ to Saved Channel Settings, or hide a channel's content type from the feed menu.
 
 Sort subscribed channels into groups, such as Music or Gaming, and select a
 group in the Subscriptions header to filter every feed tab. Give each group an
-icon, shown beside its name in the group tabs and the subscribe button's group
-list. Manage groups from the Channels page or a channel's subscription
-settings. Channels can be sorted by name or arranged in a custom order with
-drag and drop or the arrow keys, and the side navigation follows the same
-order. Groups and the channel order sync with your settings.
+icon or any emoji, shown beside its name in the group tabs and the subscribe
+button's group list. Manage groups from the Channels page or a channel's
+subscription settings, and turn off **Show channels in All** to keep a group's
+channels out of the All feed. Subscription imports can sort channels into
+groups from CSV group names or OPML folders. Channels can be sorted by name or
+arranged in a custom order with drag and drop or the arrow keys, and the side
+navigation follows the same order. Groups and the channel order sync with your
+settings.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/ca3bab83-8e71-4503-8a85-fc30e3a3f12d">
@@ -497,11 +606,15 @@ order. Groups and the channel order sync with your settings.
 ### Subscription feed refresh
 
 Refresh subscriptions automatically on a schedule, see new videos right away
-while the rest loads, and cancel a refresh at any time. Channels that could not
-be refreshed, including in background refreshes, appear once each in a box
-above the feeds, where you can open them, unsubscribe from channels that no
-longer exist, or retry the others. The experimental **Faster Subscription
-Refresh** setting skips reloading channels without new uploads; in exchange,
+while the rest loads, and cancel a refresh at any time. Press and hold
+Subscriptions in the navigation, or assign a keyboard shortcut, to refresh the
+feed in the background from any page, and choose feeds such as Videos and Live
+to refresh together. Channels that fail are retried after the others. Channels
+that still could not be refreshed, including in background refreshes, appear
+once each in a box above the feeds, where you can open them, unsubscribe from
+channels that no longer exist, retry the others, or hide the errors of a
+channel you want to keep. The experimental **Faster subscription
+refresh** setting skips reloading channels without new uploads; in exchange,
 their view counts and other details update less often.
 
 <picture>
@@ -514,9 +627,11 @@ their view counts and other details update less often.
 
 Show indicators for newly fetched content and optionally collect it in a
 separate New feed, including new items from RSS feeds and other platforms.
-Sort that feed with the oldest content first or switch its categories between
-combined sections and tabs. Mark everything as seen from the button beside the
-title.
+Choose which content types it shows, sort it with the oldest content first, or
+switch its categories between tabs and combined sections. Mark everything as
+seen from the button beside the title. **Show collaborations from other
+channels** in Subscription settings also lists videos your channels made
+together with a channel that uploaded them.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20260827T200027Z-new-feed-tabbed-dark-dark-8c5a594149.png">
@@ -538,12 +653,13 @@ starts.
 
 While you use OpenTubeX, notifications appear inside the app. While it runs in
 the background, they arrive as system notifications. The bell in the top bar
-lists past notifications with an unread count. Open one from there, in a new
-tab with a middle-click, or mark it as read. Notifications you read, remove or
-clear sync between your devices. Under Notifications in General settings,
-System and in-app is the default. Choose System only to always use system
-notifications without that list, or Off to turn notifications off. You can
-also hide routine notifications that only confirm an action.
+lists past notifications with an unread count, including finished downloads,
+available updates and sync problems. Open one in a new tab or mark it as read.
+Notifications you read, remove or clear sync between your devices. Under
+Notifications in General settings, System and in-app is the default. Choose
+System only to always use system notifications without that list, or Off to
+turn notifications off. You can also hide routine notifications that only
+confirm an action.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/f20f4ab1-5296-4db8-a930-05ca1d41242e">
@@ -557,17 +673,33 @@ also hide routine notifications that only confirm an action.
   <img width="235" height="300" style="max-width: min(100%, 235px); height: auto;" loading="lazy" decoding="async" alt="Subscribe button settings with upload notification types for Videos, Shorts, Live and Posts" src="https://github.com/user-attachments/assets/33b85808-4f80-4de6-a725-a8943573ed48">
 </picture>
 
+### Removed videos
+
+On desktop, turn on **Track removed videos** in Subscription settings to notice
+when a subscribed channel deletes, privates or unlists a video your feeds
+showed, including older ones. OpenTubeX notifies you and lists the video with
+its saved title and thumbnail on the Removed Videos page. You can turn tracking
+off for single channels.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/d79d0d6d-26f8-48b1-a61d-45a975f4ea64">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/44c25b2e-2fd7-4f59-8ba1-3b5f74cc809d">
+  <img width="700" height="241" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Removed Videos page listing a private, a deleted, and an unlisted video" src="https://github.com/user-attachments/assets/d79d0d6d-26f8-48b1-a61d-45a975f4ea64">
+</picture>
+
 ### Watch history
 
 Find watched videos by date range or channel alongside text search. Filters
 apply across your history, including entries on other pages. Collapse the
 filter controls without losing your selections, or return to History with
-your search, filters, and page restored. **Delete Old History** can remove
-entries older than a chosen age or your entire history.
+your search, filters, and page restored. The **Delete** button removes entries
+older than a chosen age or your entire history.
 
 Choose how much of a video must play before it counts as watched; set the
-threshold to 0% to mark videos as watched immediately. Channel pages have a
-**Hide Watched** switch for videos, Shorts and live streams.
+threshold to 0% to mark videos as watched immediately. Turn on **Show watch
+dates** in Appearance settings to see when you last watched each watched
+video. Channel pages have a **Hide Watched** switch for videos, Shorts
+and live streams.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/3ef463be-15e1-4910-93f9-04ddcc92c376">
@@ -577,7 +709,9 @@ threshold to 0% to mark videos as watched immediately. Channel pages have a
 
 ### Watch time statistics
 
-Explore your viewing activity with daily and weekly watch-time charts. When
+Explore your viewing activity with daily and weekly watch-time charts, and see
+how much time you spend on each channel and subscription group, with videos
+watched and completion rates, from the last 7 days to all time. When
 statistics sync is enabled, choose a device or **All devices** above the charts.
 The combined view adds each device's recorded watch time. To reset or adjust
 imported watch time, select the current device. If reconnecting created a
@@ -585,6 +719,12 @@ duplicate device, **Replace old device** previews the combined history and lets
 you choose how to handle overlapping daily totals.
 
 See [sync setup](/docs/sync/#choose-what-to-sync) to choose what to synchronize.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261130T122120Z-stats-breakdown-note-dark-dark-8eda1c2353.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261130T122120Z-stats-breakdown-note-light-light-81ce1b0343.png">
+  <img width="541" height="300" style="max-width: min(100%, 541px); height: auto;" loading="lazy" decoding="async" alt="Watch time by channel on the Stats page" src="https://github.com/OpenTubeX/media/releases/download/attachments/20261130T122120Z-stats-breakdown-note-dark-dark-8eda1c2353.png">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e0d2162c-99e9-4ddb-8073-9f6a283dcd9b">
@@ -637,12 +777,12 @@ region.
 
 Choose an independent Grid or List view for playlist pages and switch it from
 Quick settings. Search within YouTube playlists, with results from every page
-of the playlist. Save YouTube playlists as read-only bookmarks in Your
-Playlists; they sort by when their channel last updated them, and one button
-refreshes them all. Copy complete YouTube playlists into editable local
-playlists, then append missing videos from the source while preserving local
-order and additions. Copying keeps running in the background after you leave
-the playlist.
+of the playlist, and sort them by duration, title, author or publish date. Save
+YouTube playlists as read-only bookmarks in Your Playlists; they sort by when
+their channel last updated them, and one button refreshes them all. Copy
+complete YouTube playlists into editable local playlists, then append missing
+videos from the source while preserving local order and additions. Copying
+keeps running in the background after you leave the playlist.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/75298297-b4f4-4bcb-82be-9f09b60d73d9">
@@ -663,9 +803,10 @@ the default. Custom thumbnails appear in playlist cards, headers, Home, and
 playlist selection menus. They stay in backups and sync between your devices.
 
 In **Edit Playlist Info**, choose whether new videos go to the top or bottom
-of that playlist's custom order, shuffle the playlist by default, or remove
-each video once you've watched it from the playlist. These options sync to
-your other devices.
+of that playlist's custom order, shuffle the playlist by default, play it as
+audio only, or remove each video from the playlist once you've watched it, at
+the playlist's own watched threshold if you like. These options sync to your
+other devices.
 
 Pin playlists to the top of the Playlists page from their context menu, or
 arrange Your Playlists in a custom order with drag and drop. Reorder playlists
@@ -715,9 +856,21 @@ configured yt-dlp cookies.
 Render nested reply threads, show when comments were edited, reload comments,
 or copy a comment's direct YouTube link. Translate comments and replies into
 the app language, search loaded comments, filter comments from the creator,
-and pin comments locally. On mobile, preview the first five loaded comments
-with author avatars below the video, then tap to open the full discussion.
-GIF attachments in comments and replies animate while hovered.
+and pin comments locally. The **Timed** sort shows comments about a moment in
+the video as playback reaches it. On mobile, preview the first five loaded
+comments with author avatars below the video, then tap to open the full
+discussion. GIF attachments in comments and replies animate while hovered.
+
+Watch any comment for replies with the bell button next to it, also without a
+YouTube account. Comments you post are watched automatically, and you get a
+notification when the creator hearts one of them. The watched comments are
+listed in General settings.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/5872509f-d167-4b83-8190-9515c525b018">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/f7bda7f7-2891-4774-8bc1-3b4e38b56d32">
+  <img width="670" height="300" style="max-width: min(100%, 670px); height: auto;" loading="lazy" decoding="async" alt="Watched comments list with a comment by another viewer and a reply of your own" src="https://github.com/user-attachments/assets/5872509f-d167-4b83-8190-9515c525b018">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261004T082407Z-opentubex-comment-preview-dark-dark-90cad7b700.webp">
@@ -745,8 +898,9 @@ Queue videos from their three-dot menus, then manage and drag to reorder them
 in a side panel on the watch page. Queued videos show their length, views and
 upload date, and a menu moves or removes them. Save the queue to a new or
 existing playlist, or add a whole playlist to the end of the queue from its
-page. Downloaded videos and audio can also join the queue for offline playback
-on desktop and Android. Pending videos return in their saved order after
+page. RSS feed episodes and media from other sites can join the queue too, and
+so can downloaded videos and audio for offline playback on desktop and
+Android. Pending videos return in their saved order after
 restarting OpenTubeX, including downloaded entries.
 
 ![Add a video to the queue](https://github.com/user-attachments/assets/186215f1-f8de-4bfa-bcd8-188172448f69)
@@ -761,7 +915,7 @@ restarting OpenTubeX, including downloaded entries.
 
 Choose playlists from an inline popover, and personalize the quick-bookmark
 playlist with an icon, emoji, or cropped image. On phones, the playlist picker
-lists playlists as compact rows. While watching, press <kbd>B</kbd> to add the
+opens as a bottom sheet. While watching, press <kbd>B</kbd> to add the
 video to the quick-bookmark playlist or remove it, or <kbd>Shift</kbd> +
 <kbd>S</kbd> to save it to a playlist.
 
@@ -774,9 +928,10 @@ video to the quick-bookmark playlist or remove it, or <kbd>Shift</kbd> +
 
 The Digital Wellbeing tab in Focus settings sets daily limits for watch time
 and Shorts, reminds you to take breaks, and has a bedtime reminder that can
-silence upload notifications. Grayscale mode shows the app in shades of gray,
-always or only during bedtime, and can apply to videos and images only so the
-interface keeps its colors.
+silence upload notifications, and can be skipped for one night. Grayscale
+mode shows the app in shades of gray, always or only during bedtime, and can
+apply to videos and images only so the interface keeps its colors, optionally
+leaving downloaded videos in color.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/1414520a-d711-47d3-ab40-fd7cda17e502">
@@ -784,13 +939,29 @@ interface keeps its colors.
   <img width="700" height="249" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Digital Wellbeing settings with limits, a break reminder, and bedtime times" src="https://github.com/user-attachments/assets/1414520a-d711-47d3-ab40-fd7cda17e502">
 </picture>
 
+### Hide distractions
+
+Set **Hide distractions** in Focus settings to Light to hide recommendations,
+or to Strict to also hide comments, live chat, view, like and subscriber
+counts, and Shorts. The Distraction Free tab shows each hidden item as a chip,
+grouped by page, so you can fine-tune the selection. You can also hide videos
+you've already watched from search results and recommendations, which autoplay
+then skips, hide search results with fewer views than a minimum you choose,
+and hide the video title in full window and full screen.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/bf1bc75a-88e4-4392-9ea2-a5a104bd225a">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/87c3f263-02dc-48bf-aab5-2b375ea4b955">
+  <img width="700" height="93" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Hide distractions setting in Focus" src="https://github.com/user-attachments/assets/bf1bc75a-88e4-4392-9ea2-a5a104bd225a">
+</picture>
+
 ### Channel and phrase block lists
 
 Hide channels directly from channel-link context menus, or filter content with
 saved channel and phrase block lists in Focus settings. Blocked videos,
 playlists, channels and posts can be blurred instead of hidden; click one to
-show it. To pause both lists without deleting your entries, set Blocked Items
-to Show in settings or in an optional Quick Settings control.
+show it. To pause both lists without deleting your entries, set **Blocked
+items** to Show in settings or in an optional Quick Settings control.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/a63ded12-3b9f-466b-aead-a65957eab9b9">
@@ -806,8 +977,8 @@ to Show in settings or in an optional Quick Settings control.
 
 ### Hide AI slop channels
 
-Turn on **Hide AI slop channels** in Add-ons settings to use the
-community-maintained [AiSList](https://github.com/Override92/AiSList).
+Turn on **Hide channels that post low-effort AI videos** in Add-ons settings to
+use the community-maintained [AiSList](https://github.com/Override92/AiSList).
 OpenTubeX hides listed channels from search results, trending, Home
 recommendations and watch-page recommendations. Videos from channels that
 likely post AI-generated content stay visible with a **Possibly AI-generated**
@@ -825,7 +996,9 @@ affects results loaded through the Local API.
 Choose whether video descriptions are hidden, collapsed, or expanded, in Focus
 settings or Quick Settings. Summaries supplied by YouTube can likewise be
 hidden, collapsed, or expanded below descriptions. Summaries are hidden by
-default, and the same preference applies to Shorts.
+default, and the same preference applies to Shorts. **AI summaries on video
+cards** shows a video's summary from its context menu or when you hover over
+its card.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/73afe5cf-2fb7-4748-b2dd-f1c501af5439">
@@ -837,6 +1010,12 @@ default, and the same preference applies to Shorts.
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/cbf325b9-6c94-4837-9938-5f16633dbd49">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/59c40f1d-c647-443e-affd-e61c22aea4e5">
   <img width="700" height="91" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="YouTube AI video summary beneath a video description" src="https://github.com/user-attachments/assets/cbf325b9-6c94-4837-9938-5f16633dbd49">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/8e60f47b-cefa-4132-aa4a-229d3355c909">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/102bcd13-2419-4582-a3d6-b116ba59c517">
+  <img width="694" height="300" style="max-width: min(100%, 694px); height: auto;" loading="lazy" decoding="async" alt="AI summary popup beside a hovered video card" src="https://github.com/user-attachments/assets/8e60f47b-cefa-4132-aa4a-229d3355c909">
 </picture>
 
 ## Navigation and controls
@@ -861,6 +1040,8 @@ color, preview, duplicate, unload, group, select, reorder, and move tabs between
 windows. A searchable organizer provides bulk actions and recently closed tab
 history. Choose an icon for a tab group in the organizer. Internal links support
 browser-style middle-click, Ctrl/Cmd-click, and Shift-click behavior.
+Incognito tabs keep the videos you watch and the searches you make out of your
+history and recommendations, and are never restored or synced.
 
 On desktop, <kbd>Ctrl</kbd> + middle-click unloads a tab without closing it.
 Quick <kbd>Ctrl</kbd> + <kbd>Tab</kbd> presses switch tabs immediately; hold
@@ -874,9 +1055,10 @@ forward history. Adjust or turn this off in Advanced settings. A badge marks
 automatically unloaded tabs.
 
 On phones, swipe across the header to switch tabs or pull it down to open the
-organizer. Tab previews and channel avatars stay available after a restart and
-offline; clear them in Storage settings. Mobile tabs can be disabled in General
-settings for a single-page layout.
+organizer. The phone tab switcher has search, recently closed tabs, and markers
+for pinned, playing and unloaded tabs. Tab previews and channel avatars stay
+available after a restart and offline; clear them in Storage settings. Mobile
+tabs can be disabled in General settings for a single-page layout.
 
 The [client comparison](/compare/) shows how other clients keep videos open.
 
@@ -897,8 +1079,8 @@ The [client comparison](/compare/) shows how other clients keep videos open.
 ### Pinned playlists and channels
 
 Pin playlists and channels to the side navigation to open them from any page,
-including from a channel's context menu. On phones, pinned items appear in the
-More menu.
+including from a channel's context menu, and drag them into a new order. On
+phones, pinned items appear in the More menu.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/2ddddf43-c0d1-4158-bcb2-6b6bf0d66e97">
@@ -941,8 +1123,10 @@ section, or key combination to find the shortcut you want to change. Press
 
 ### Gamepad controls
 
-Navigate menus, adjust sliders, control playback, and go back with a standard
-gamepad. The current control receives theme-aware focus feedback.
+Navigate pages, menus and settings, adjust sliders, and go back with a
+standard gamepad. Focus the video to play and pause it with A and seek with the
+D-pad, and scroll with the right stick. The current control receives
+theme-aware focus feedback.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20260831T114548Z-gamepad-navigation-dark-dark-9be08dd476.png">
@@ -977,25 +1161,35 @@ query, the results say so and link to a search for what you typed.
 ### Settings window and search
 
 Open settings in a draggable, resizable window with integrated subpages and
-search across every category. An optional compact category list hides the
-category descriptions to fit more settings on screen. Reopening settings
+search across every category. Search also finds settings by what they do or by
+words like "ads" and "dark mode", related settings link to each other, and
+technical options fold away under Advanced options. Reopening settings
 returns to the subpage you were using, including after unlocking protected
 settings. Settings that differ from their defaults are highlighted with a
 reset button, and the player menu highlights the Playback speed, Zoom, Volume
 boost and Theatre mode tiles while they are changed.
 
-![Settings window](https://github.com/user-attachments/assets/be196edf-e84f-4bae-ab59-89a31e507a6c)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/42503723-5f15-4706-998c-37a63abea768">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/cb56dbc1-cedf-4370-8fb4-d3bc9e71cd95">
+  <img width="434" height="300" style="max-width: min(100%, 434px); height: auto;" loading="lazy" decoding="async" alt="General settings with Browsing, Language and region, and System tabs" src="https://github.com/user-attachments/assets/42503723-5f15-4706-998c-37a63abea768">
+</picture>
 
 <img width="401" height="144" style="max-width: min(100%, 401px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/9d73c335-f03d-4ea3-b06f-47a25cbfc602" alt="Player menu with the Playback speed tile highlighted at 1.5x">
 
-### Desktop tray controls
+### Desktop tray, taskbar and app icon
 
 Use the system tray to show or hide OpenTubeX and control previous, play or
 pause, and next. Choose separately whether minimizing or closing the window
 sends it to the tray. On Linux Wayland, minimizing to the tray is only
 available on KDE Plasma. A monochrome tray icon turns white or black to match
 your taskbar, menu bar or panel, and tray menu actions use icons from your
-selected icon pack.
+selected icon pack. Pick the app icon from the same palettes; it also shows on
+the Picture-in-Picture window and, on Windows, on pinned taskbar and Start
+menu shortcuts.
+
+On Windows, hovering the taskbar button shows previous, rewind, play or pause,
+forward, and next buttons for the playing video.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/46d641f2-f74f-4840-9089-8e1d3f37a2a8">
@@ -1008,6 +1202,8 @@ selected icon pack.
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/d28c46e1-122a-405d-a0d2-ce5fb1ef7e39">
   <img width="320" height="265" style="max-width: min(100%, 320px); height: auto;" loading="lazy" decoding="async" alt="Tray menu icons for window and playback actions" src="https://github.com/user-attachments/assets/742aab75-cc01-470d-839d-de17d08bfc7c">
 </picture>
+
+<img width="298" height="300" style="max-width: min(100%, 298px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/9c73979b-4a65-481e-a038-18e4c37bc415" alt="Taskbar thumbnail with Previous, Rewind 10 seconds, Play, Forward 10 seconds, and Next buttons">
 
 ## Appearance
 
@@ -1064,8 +1260,10 @@ Resume videos and review recent subscriptions, queues, playlists, downloads,
 reminders, and weekly watch activity from configurable Home shelves. Drag
 sections in Customize Home to reorder them. Enable personalized
 recommendations for unwatched videos, ranked locally from viewing activity,
-saved videos and feedback. Choose Familiar, Balanced or Explore discovery and
-reset learned feedback at any time.
+saved videos and feedback. Choose Familiar, Balanced or Explore discovery,
+hide videos you already saved to a playlist, and reset learned feedback at any
+time. A Distraction Free setting hides the reason and feedback buttons under
+each recommendation.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20260828T152427Z-opentubex-home-release-note-dark-dark-2c14b3da84.png">
@@ -1082,11 +1280,13 @@ reset learned feedback at any time.
 ### Grid layout, title lines and thumbnail sizes
 
 Choose how many columns video and playlist grids show, or keep **Auto** to fit
-them to the window. The **Full Width** view type shows one video per row, and
-the Playlist View Type setting also applies on phones. Limit titles in lists
-and grids to one, two or three lines, or show them in full. Choose thumbnail
-sizes independently for general video browsing and playlist pages, and enable
-**Data saver thumbnails** to reduce image data usage.
+them to the window. The **Full width** view type shows one video per row, and
+the Playlist View Type setting also applies on phones. Subscriptions, History,
+Playlists, Search and the other video pages can each have their own view type
+under **Layouts per page**. Limit titles in lists and grids to one, two or
+three lines, or show them in full. Choose thumbnail sizes independently for
+general video browsing and playlist pages, and use **Data saver thumbnails**
+always or only on metered networks to reduce image data usage.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/f07e597d-3796-4a29-a393-cd06492c38c7">
@@ -1132,7 +1332,8 @@ Customize navigation, Quick Settings, player controls and fullscreen actions
 on one **Customize interface** page in Appearance settings, with a live preview
 for each. Add, remove and reorder navigation destinations for the desktop
 sidebar and mobile bottom bar. Put each player control on the control bar, in
-the player menu, or nowhere, and reorder the player menu.
+the player menu, or nowhere, and reorder the player menu and the tabs of the
+Subscriptions page.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/87ad1b56-d6b5-479b-8157-057524f2ef2c">
@@ -1140,10 +1341,10 @@ the player menu, or nowhere, and reorder the player menu.
   <img width="596" height="300" style="max-width: min(100%, 596px); height: auto;" loading="lazy" decoding="async" alt="Control bar tab in Customize interface with the Control bar and Player menu sections and the player preview" src="https://github.com/user-attachments/assets/87ad1b56-d6b5-479b-8157-057524f2ef2c">
 </picture>
 
-On mobile, keep the bar visible while scrolling or choose compact icon-only
-labels. You can also keep the phone search bar visible in the header. The
-mobile More menu and context menus open as bottom sheets; drag their handles
-down or tap outside to dismiss them.
+On mobile, keep the bar visible while scrolling, and show labels for all
+destinations, only the current page, or none. You can also keep the phone
+search bar visible in the header. The mobile More menu and context menus open
+as bottom sheets; drag their handles down or tap outside to dismiss them.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/3e859256-a8d0-4b9d-8459-05c33d4840ca">
@@ -1153,12 +1354,13 @@ down or tap outside to dismiss them.
 
 ### Interface preferences
 
-Choose the app font from ten bundled fonts, including the default Geist,
-Inter, Roboto, Google Sans and the serif Libron, or search the fonts installed
-on your system.
-**Font Size** makes text larger or smaller without zooming the rest of the
-interface. Choose whether links are underlined always, never, or only on
-hover, and select date and time formats independently of the app language.
+Choose the app font from ten bundled fonts, including the default Geist, Inter,
+Roboto, Google Sans and the serif Libron, or search the fonts installed on your
+system. **Font size** makes text larger or smaller without zooming the rest of
+the interface, and **Spacing** makes lists, menus, the side bar and Settings
+more compact or more spacious. Choose whether links are underlined always,
+never, or only on hover, and select date and time formats independently of the
+app language.
 
 Adjust mouse-wheel and touchpad scroll speed from 25% to 300%, how rounded
 interface elements are, and whether overlay scrollbars hide automatically.
@@ -1171,6 +1373,12 @@ the interface.
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e1892712-bee1-481e-afce-e54383a1d74b">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/6573cbd7-3c0e-485e-815b-0d11af4cf0a4">
   <img width="700" height="231" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Font Size setting at 150% in the Layout settings" src="https://github.com/user-attachments/assets/e1892712-bee1-481e-afce-e54383a1d74b">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261122T112532Z-ui-density-dark-dark-5fc579bc2e.png">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261122T112532Z-ui-density-light-light-dcc18dbf7a.png">
+  <img width="700" height="262" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="History page with Compact density on the left and Comfortable density on the right" src="https://github.com/OpenTubeX/media/releases/download/attachments/20261122T112532Z-ui-density-dark-dark-5fc579bc2e.png">
 </picture>
 
 <picture>
@@ -1205,7 +1413,7 @@ reorder categories or controls within each group.
 
 ### Custom title bar
 
-On desktop, turn on **Use Custom Title Bar** in Layout settings to replace the
+On desktop, turn on **Use custom title bar** in Layout settings to replace the
 system title bar with the tab bar, or with the top navigation when tabs are
 elsewhere. Window controls follow the style of Windows, macOS, Plasma or GNOME.
 
@@ -1270,12 +1478,14 @@ and <kbd>'</kbd> to open the submission menu. You can change both shortcuts.
 ### Encrypted sync
 
 Synchronize subscriptions, playlists, history, saved channel settings,
-profiles, tabs, notifications, and settings with end-to-end encryption.
-Self-hosted sync servers can offer single sign-on through an OIDC provider
+profiles, tabs, notifications, and settings with end-to-end encryption. New
+accounts get a random 12-word recovery phrase as their privacy passphrase, so
+your data is protected by a passphrase nobody can guess. Self-hosted sync
+servers can offer single sign-on through an OIDC provider
 such as Authelia.
 
 Sync sends changes as they happen, and the Android app keeps syncing in the
-background. Account activity shows
+background, even after you close it. Account activity shows
 which device added, removed, or changed items, and **Open on another device**
 sends a video to another device from video cards or tab context menus. On
 desktop, send several selected video tabs together. Clear the account activity
@@ -1284,12 +1494,12 @@ Upcoming live-stream and premiere reminders
 can also sync across desktop and mobile when notifications are allowed on the
 receiving device.
 
-**Watch stats** sync is enabled by default in **Settings → Sync**; turn it off
-to keep statistics on this device. Add another device by
-scanning a QR code or entering a text code without typing the account password
-or privacy passphrase on it. Either device can show the code, so a connected
-computer without a camera can still add a phone. Follow [Sync between devices](/docs/sync/) for
-setup, pairing, and recovery limitations.
+**Watch stats** sync is enabled by default in **Accounts & sync** settings;
+turn it off to keep statistics on this device. Add another device by scanning a
+QR code or entering a text code without typing the account password or privacy
+passphrase on it. Either device can show the code, so a connected computer
+without a camera can still add a phone. Follow [Sync between
+devices](/docs/sync/) for setup, pairing, and recovery limitations.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/3ddee31f-b82d-4755-b2ee-821da774095b">
@@ -1311,25 +1521,48 @@ setup, pairing, and recovery limitations.
 
 ### Optional YouTube account
 
-Sign in with a YouTube account in **Accounts & Sync** settings to comment,
-reply, and edit or delete your own comments, switch between your account's
-channels, and see your YouTube recommendations on Home. Separate switches can
-keep your subscriptions and playlists in sync with YouTube in both directions,
-including Watch later and Liked videos, add watched videos to your YouTube
-history, let you like and dislike videos, and notify you about replies to
-comments you posted in OpenTubeX. Each sign-in starts with all of them off.
+Sign in with a YouTube account in **Accounts & sync** settings to comment,
+reply, and edit or delete your own comments, with @mention suggestions, switch
+between your account's channels, and see your YouTube recommendations on Home.
+Comment on posts, vote in polls, answer quizzes, and like or dislike posts.
+Separate switches can keep your subscriptions and playlists in sync with
+YouTube in both directions, including Watch later and Liked videos, add
+watched videos to your YouTube history, let you like and dislike videos, and
+notify you about replies to comments you posted in OpenTubeX. Each sign-in
+starts with all of them off. You can also import your YouTube watch history.
+
+Videos YouTube blocks for signed-out viewers, for example with an IP block or a
+"not a bot" check, can play with your account: choose **Retry with YouTube
+account** on the error, or turn on **Automatically play blocked videos with
+this account**.
 
 You approve the sign-in on Google's website, so OpenTubeX never sees your
 password, and the sign-in stays on the device without being synced or backed
-up. Google can restrict or ban accounts that use unofficial apps, but no
-account is known to have been banned just for using a third-party YouTube app.
-If losing your account would be a serious problem for you, consider signing in
-with a separate one. Available on desktop and in the mobile apps.
+up. Where a system keychain is available, it encrypts the sign-in, like your
+sync, proxy and server credentials. Google can restrict or ban accounts that
+use unofficial apps, but no account is known to have been banned just for using
+a third-party YouTube app. If losing your account would be a serious problem
+for you, consider signing in with a separate one. Available on desktop and in
+the mobile apps.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/75adf749-70d4-473e-94b3-e5ed05ef804b">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/731adfb2-191d-4243-9688-4e51f63e9fee">
   <img width="700" height="234" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Comments with a comment box and like, dislike, and reply buttons" src="https://github.com/user-attachments/assets/75adf749-70d4-473e-94b3-e5ed05ef804b">
+</picture>
+
+### Profiles with separate data or settings
+
+Profiles can keep their data, their settings, or both separate. With separate
+data, a profile has its own subscriptions, watch and search history,
+playlists, watch statistics and queue. With separate settings, changes only
+apply to that profile, so a car profile can hide comments and live chat while
+sharing your subscriptions.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/0e322ee9-6374-4c60-8b1f-2f272f4e2aed">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/7bbfcbe6-d40a-4219-b416-640c9dad49e7">
+  <img width="456" height="300" style="max-width: min(100%, 456px); height: auto;" loading="lazy" decoding="async" alt="Creating a profile with Keep data separate and Keep settings separate" src="https://github.com/user-attachments/assets/0e322ee9-6374-4c60-8b1f-2f272f4e2aed">
 </picture>
 
 ### IP block recovery script
@@ -1408,7 +1641,7 @@ then review how they changed over time.
 
 ![Video metadata history](https://github.com/user-attachments/assets/ee6f65db-ea21-4e83-8bdd-e32c99ee61c4)
 
-### YouTube Takeout and LibreTube import
+### Import from YouTube Takeout and other apps
 
 Import subscriptions, watch history, search history, and playlists directly
 from a YouTube Takeout ZIP. Select the categories you want to bring in without
@@ -1418,9 +1651,12 @@ replaced. Playlist titles and descriptions are preserved without Takeout's
 export-file suffixes. Exports in any language are recognized.
 
 The playlist import in Data settings also accepts several Takeout playlist CSVs at once. Pick
-`playlists.csv` with them to keep their original titles and descriptions. You
-can also import subscriptions and watch history from
-[LibreTube](https://github.com/libre-tube/LibreTube).
+`playlists.csv` with them to keep their original titles and descriptions.
+
+Import a NewPipe backup ZIP in one go, subscriptions, history, playlists and
+searches from [LibreTube](https://github.com/libre-tube/LibreTube), playlists
+from Piped, and history and playlists from Invidious. **Repair** on the
+History and Playlists pages then loads missing video details.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/a5a5c086-5aa1-4b85-b4f7-b21a502713e1">
@@ -1462,9 +1698,9 @@ its own.
   <img width="700" height="197" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Diagnostics settings with Copy report, Save report and Clear log" src="https://github.com/user-attachments/assets/9b0b51ee-538f-495a-9b13-be90db1da87f">
 </picture>
 
-To read stream errors the player recovers from on its own, turn on **Pause on
-Stream Recovery** in Player settings. After a recovery, the player pauses and
-keeps the error on screen with a Copy button until you dismiss it.
+To read stream errors the player recovers from on its own, turn on **Pause
+after playback errors** in Player settings. After a recovery, the player pauses
+and keeps the error on screen with a Copy button until you dismiss it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/f107a60a-657f-4a6d-bbbf-deed13ae4fc4">
@@ -1480,9 +1716,15 @@ Use yt-dlp for reliable playback and advanced video, audio, and playlist
 downloads. Download subtitles separately as SRT, VTT, ASS, or LRC files, and
 manage active and completed downloads from a dedicated page. On desktop and
 mobile, paste an individual supported media URL from another site into
-Downloads or use the download action on its Watch page. Playlist downloads show
-which video is downloading. Downloaded videos show a badge on their thumbnails
-and play from the saved file instead of streaming.
+Downloads or use the download action on its Watch page. The Download buttons
+and the Download entry in context menus list your download templates, with the
+last used one marked, to start a download right away. Choose which videos of a
+playlist to download, and follow each running video's progress. Downloaded
+videos show a badge on their thumbnails and play from the saved file instead of
+streaming. On phones and tablets, share downloaded files with other apps.
+
+Save a video's thumbnail from its menu or the watch page, named with a pattern
+you choose in Downloads settings.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/0cf7325c-3978-4c92-b481-232908a699d2">
@@ -1526,7 +1768,8 @@ Automatically download new uploads from selected channels with per-channel
 templates and filters. A persistent queue provides concurrency and bandwidth
 limits, and <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>J</kbd> opens Downloads.
 Automatic downloads can wait until the device is charging, or on Android until
-it is on an unmetered network.
+it is on an unmetered network, and can save the thumbnails of new uploads with
+or without the videos.
 
 ![Automatic download templates and filters](https://github.com/user-attachments/assets/39df3b81-e95e-456c-887d-b2e634b76276)
 ![Download queue controls](https://github.com/user-attachments/assets/3298735c-ba0d-4a6a-8894-f924b1fffbfe)
@@ -1543,7 +1786,8 @@ storage. Long-press a video and choose **Play in Background** to listen to it
 in the mini player while you keep browsing. On Android, swiping back slides
 the page away and returns to the previous page at the same spot without
 loading it again. Haptic feedback can follow Android's touch feedback setting
-or be turned off.
+or be turned off. An optional Android app lock asks for your fingerprint, face
+or screen lock when you return to OpenTubeX.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/7ed21636-5728-4441-8915-4828242781d8">
@@ -1555,6 +1799,20 @@ or be turned off.
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20260907T170658Z-mobile-tabs-flow-dark-dark-6d36048f51.webp">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20260907T170658Z-mobile-tabs-flow-light-light-fcf25f28d8.webp">
   <img width="162" height="300" style="max-width: min(100%, 162px); max-height: 300px;" alt="Mobile tab flow: page previews, hold actions, drag to reorder, and switch tabs" src="https://github.com/OpenTubeX/media/releases/download/attachments/20260907T170658Z-mobile-tabs-flow-dark-dark-6d36048f51.webp">
+</picture>
+
+### TV apps
+
+OpenTubeX runs on Android TV and Google TV with a layout made for the remote: a
+navigation rail, rows of large cards, and fullscreen playback with what plays
+next. Holding the center button opens menus. An experimental Apple TV app
+pairs with a device that already syncs to bring over your subscriptions,
+history and playlists, then browses, searches and plays videos with captions.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/3810984b-9107-4463-8a36-23f1b95cacb8">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/a333f24c-83c9-4138-810f-eb031b869bfd">
+  <img width="533" height="300" style="max-width: min(100%, 533px); height: auto;" loading="lazy" decoding="async" alt="The TV layout's navigation rail beside the subscription feed" src="https://github.com/user-attachments/assets/3810984b-9107-4463-8a36-23f1b95cacb8">
 </picture>
 
 ### Home screen widgets
@@ -1581,18 +1839,23 @@ with an Apple Account.
 
 <img width="169" height="300" style="max-width: min(100%, 169px); max-height: 300px;" src="/extra-features/ios-iphone-playback.webp" alt="OpenTubeX Watch page playing a video on iPhone">
 
-### Android share actions
+### Share menu actions
 
-Share a YouTube link to OpenTubeX from another Android app, then choose whether
-to open it in the player, add it to a playlist or queue, or download it.
-Shared links from other sites open with yt-dlp, and full builds can open video
-links from sites such as Instagram, TikTok and Reddit directly in the app.
+Save videos to Favorites or a playlist, add them to the queue, or download them
+right from the system share menu on Android and iOS. Android does it without
+opening the app; on iOS, saves and queue additions finish the next time you
+open OpenTubeX. Sharing a link to OpenTubeX itself on Android lets you choose
+what to do with it. Shared links from other sites open with yt-dlp, and full
+builds can open video links from sites such as Instagram, TikTok and Reddit
+directly in the app.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/4866c6d2-e78d-4963-b90a-806459e47df5">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/5d48c447-b0c4-44a1-8f1b-49953c88cee2">
   <img width="244" height="300" style="max-width: min(100%, 244px); max-height: 300px;" loading="lazy" decoding="async" alt="Quick actions for a YouTube link shared to OpenTubeX on Android" src="https://github.com/user-attachments/assets/4866c6d2-e78d-4963-b90a-806459e47df5">
 </picture>
+
+<img width="360" height="300" style="max-width: min(100%, 360px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/4b6ae74c-509f-499f-a52a-ff91ebd3f4e7" alt="OpenTubeX entries in the Android share menu">
 
 ### Web app you can host yourself
 
