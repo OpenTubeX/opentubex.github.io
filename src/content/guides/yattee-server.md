@@ -81,7 +81,7 @@ If the reverse proxy runs on the same computer, change the port mapping to `"127
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/yattee-server-dark.webp" type="image/webp" />
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/yattee-server-light.webp" type="image/webp" />
-  <img src="/docs-images/yattee-server-light.webp" alt="Video and metadata providers settings with Yattee Server selected, the server URL, username and password fields, and a successful connection test." width="988" height="448" loading="lazy" decoding="async" />
+  <img src="/docs-images/yattee-server-light.webp" alt="Yattee server settings with the server URL, username and password fields, and a successful connection test." width="752" height="318" loading="lazy" decoding="async" />
 </picture>
 
 *The server address shown is an example.*

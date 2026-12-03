@@ -72,7 +72,7 @@ If you need a full desktop profile backup, close OpenTubeX before copying its pr
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/storage-dark.webp" type="image/webp" />
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/storage-light.webp" type="image/webp" />
-  <img src="/docs-images/storage-light.webp" alt="Storage tab with a disk-usage chart and separate cards for downloaded media, download history records, and replaceable caches." width="1232" height="820" loading="lazy" decoding="async" />
+  <img src="/docs-images/storage-light.webp" alt="Storage tab with a disk-usage chart and separate cards for tracked downloaded media and download history records." width="1232" height="820" loading="lazy" decoding="async" />
 </picture>
 
 *The Storage tab separates downloaded media, records, and replaceable caches so you can choose what to clear.*

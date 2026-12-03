@@ -33,7 +33,7 @@ Support depends on yt-dlp and the site; some links require authentication or are
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/player-dark.webp" type="image/webp" />
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/player-light.webp" type="image/webp" />
-  <img src="/docs-images/player-light.webp" alt="Playback settings showing subtitle, autoplay, volume, and Picture-in-Picture preferences." width="1232" height="820" loading="lazy" decoding="async" />
+  <img src="/docs-images/player-light.webp" alt="Playback settings showing data saver, default quality, media format, subtitle, and Ambient Mode preferences." width="1232" height="820" loading="lazy" decoding="async" />
 </picture>
 
 *Desktop Playback settings. Player controls change the current video; settings let you choose defaults.*

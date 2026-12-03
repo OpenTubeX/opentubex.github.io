@@ -46,7 +46,7 @@ Each device keeps its own open tab set by default, including devices of the same
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/sync-categories-dark.webp" type="image/webp" />
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/sync-categories-light.webp" type="image/webp" />
-  <img src="/docs-images/sync-categories-light.webp" alt="Sync settings for an example account with enhanced privacy enabled and separate library, Watch stats, and shared-tab controls." width="1020" height="319" loading="lazy" decoding="async" />
+  <img src="/docs-images/sync-categories-light.webp" alt="Sync settings for an example account with enhanced privacy enabled and separate library, Watch stats, and shared-tab controls." width="792" height="470" loading="lazy" decoding="async" />
 </picture>
 
 *Choose categories separately. This example account keeps automatic sync and shared tabs off.*
@@ -66,7 +66,7 @@ Secure pairing transfers the encryption key from a device already connected to y
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/sync-pair-device-dark.webp" type="image/webp" />
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/sync-pair-device-light.webp" type="image/webp" />
-  <img src="/docs-images/sync-pair-device-light.webp" alt="Pair with an existing device dialog with Living room laptop entered as the device name and a Create pairing code button." width="800" height="364" loading="lazy" decoding="async" />
+  <img src="/docs-images/sync-pair-device-light.webp" alt="Pair with an existing device dialog with Living room laptop entered as the device name and a Create pairing code button." width="800" height="361" loading="lazy" decoding="async" />
 </picture>
 
 *Start on the new device: give it a recognizable name, then create its pairing code.*

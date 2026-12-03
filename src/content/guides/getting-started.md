@@ -45,7 +45,7 @@ To filter a feed without switching profiles, create a **subscription group** wit
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/create-playlist-dark.webp" type="image/webp" />
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/create-playlist-light.webp" type="image/webp" />
-  <img src="/docs-images/create-playlist-light.webp" alt="New Playlist Name dialog with an example name and Create and Cancel buttons." width="632" height="210" loading="lazy" decoding="async" />
+  <img src="/docs-images/create-playlist-light.webp" alt="New Playlist Name dialog with an example name and Create and Cancel buttons." width="632" height="229" loading="lazy" decoding="async" />
 </picture>
 
 *Give the playlist a name, then select Create. This example uses “Watch this weekend”.*

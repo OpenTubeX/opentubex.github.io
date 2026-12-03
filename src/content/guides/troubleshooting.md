@@ -44,7 +44,7 @@ If imported history entries have missing titles, channels, or publication dates,
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/history-repair-dark.webp" type="image/webp" />
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/history-repair-light.webp" type="image/webp" />
-  <img src="/docs-images/history-repair-light.webp" alt="Repair History dialog explaining which details are checked, that watch progress stays unchanged, and the Start repair action." width="520" height="396" loading="lazy" decoding="async" />
+  <img src="/docs-images/history-repair-light.webp" alt="Repair History dialog explaining which details are checked, that watch progress stays unchanged, and the Start repair action." width="520" height="408" loading="lazy" decoding="async" />
 </picture>
 
 *Review what Repair History changes, then select Start repair.*

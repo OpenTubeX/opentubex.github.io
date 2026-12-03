@@ -16,7 +16,7 @@ The [download comparison](/compare/#offline-downloads) covers FreeTube and OpenT
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/download-settings-dark.webp" type="image/webp" />
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/download-settings-light.webp" type="image/webp" />
-  <img src="/docs-images/download-settings-light.webp" alt="Downloads settings showing Enable Downloads, Download Folder, concurrent downloads, and bandwidth limit." width="1232" height="820" loading="lazy" decoding="async" />
+  <img src="/docs-images/download-settings-light.webp" alt="Downloads settings showing Enable downloads, Download folder, concurrent downloads, and bandwidth limit." width="1232" height="820" loading="lazy" decoding="async" />
 </picture>
 
 *Select the folder icon in Download folder to choose where files are saved.*
@@ -49,7 +49,7 @@ On desktop and Android, **Settings → Downloads → Manage automatic downloads*
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/external-download-dark.webp" type="image/webp" />
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/external-download-light.webp" type="image/webp" />
-  <img src="/docs-images/external-download-light.webp" alt="Add download dialog with a Vimeo media URL entered and a Next button." width="452" height="238" loading="lazy" decoding="async" />
+  <img src="/docs-images/external-download-light.webp" alt="Add download dialog with a Vimeo media URL entered and a Next button." width="452" height="225" loading="lazy" decoding="async" />
 </picture>
 
 *Paste the media page URL in Downloads → Add download, then select Next.*
