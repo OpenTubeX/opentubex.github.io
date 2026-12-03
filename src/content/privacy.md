@@ -1,11 +1,11 @@
-Last updated: November 16, 2026
+Last updated: December 3, 2026
 
 This policy explains how the OpenTubeX website, desktop app, and mobile app handle data. It does not cover independently operated services or websites that OpenTubeX links to.
 
 ## Summary
 
 - The website has no accounts, advertising, analytics, or visitor tracking.
-- The apps keep your subscriptions, playlists, history, and settings on your device. They leave it only if you turn on sync or sign in to YouTube. Sync is end-to-end encrypted.
+- The apps keep your subscriptions, playlists, history, and settings on your device. They leave it only if you turn on sync or sign in to YouTube or Twitch. Sync is end-to-end encrypted.
 - To load videos, the app contacts YouTube, an Invidious instance, or another platform. Those services see your IP address and what you request. OpenTubeX does not make you anonymous.
 - A few requests happen by default: update checks, internet connectivity checks, Twitch live notifications, and downloads of `yt-dlp` and FFmpeg. You can [turn them off](#reduce-what-the-app-sends).
 
@@ -72,7 +72,7 @@ Your subscriptions, playlists, settings (including per-channel settings), histor
 
 ### Sync
 
-Sync is off by default. When you turn it on, the app sends copies of your subscriptions, playlists, history, watch statistics, live reminders, notifications, profiles, open tabs and session, and settings to the sync server. You can turn individual categories off in **Settings → Sync**. See [sync setup](/docs/sync/) for details.
+Sync is off by default. When you turn it on, the app sends copies of your subscriptions, playlists, history, watch statistics, live reminders, notifications, profiles, open tabs and session, and settings to the sync server. You can turn individual categories off in **Settings → Accounts & sync → Sync**. See [sync setup](/docs/sync/) for details.
 
 Sync is end-to-end encrypted. The app encrypts your data on your device before uploading it, so the server cannot read it. The server still sees account and traffic metadata, listed under [Optional features](#optional-features). The public OpenTubeX sync server has its [own privacy policy](https://github.com/OpenTubeX/sync-server/blob/main/PRIVACY.md). Other sync server operators are responsible for their own policies.
 
@@ -94,23 +94,25 @@ You choose where videos come from. Each source sees what you watch and search fo
 - **Local extractor.** YouTube/Google sees your IP address, the API requests, media and image requests, video and channel IDs, searches, and timing.
 - **Invidious.** The Invidious operator sees your IP address, what you request and search for, and timing. YouTube usually sees only the instance's IP address. If the instance has video proxying turned off, YouTube sees your IP address for video streams. Translating a comment, description, or post sends its text directly to YouTube.
 - **`yt-dlp` playback and downloads.** YouTube or the site you open, its media servers, and your proxy, if you set one, see your IP address, the pages and media you request, media IDs, formats, and timing. Media servers also receive the headers and cookies needed for the stream. If you configure login cookies, they may identify your account to that site. `yt-dlp` uses the proxy you set in OpenTubeX.
-- **Other platforms.** Twitch, SoundCloud, PeerTube, Rumble, Odysee, media.ccc.de, and their media servers see your IP address, searches, the channels and media you request, and timing. PeerTube searches go to SepiaSearch.
+- **Other platforms.** Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion, media.ccc.de, and their media servers see your IP address, searches, the channels and media you request, and timing. PeerTube searches go to SepiaSearch.
 - **External media links.** Opening a link from another site contacts that site and its media servers directly, even if you use Invidious for YouTube. See [external media playback](/docs/playback/#play-a-link-from-another-site).
 
 ### On by default
 
 These requests happen unless you turn them off:
 
-- **Update checks.** GitHub sees your IP address, timing, and standard request headers. Turn them off under **Settings → General → Check for Updates**.
+- **Update checks.** GitHub sees your IP address, timing, and standard request headers. Turn them off under **Settings → General → System → Check for updates**.
 - **Internet connectivity checks.** A server hosted by GrapheneOS sees your IP address, timing, and standard request headers such as the User-Agent. The app sends a `HEAD` request to `connectivitycheck.grapheneos.network/generate_204` with no cookies, referrer, or body. It checks at startup, when you return to the app, after connection changes, and while recovering from network errors, and retries failed checks while the system reports a connection. Turn them off under **Settings → Privacy → Internet connectivity checks**.
 - **Twitch live notifications.** The app checks the Twitch channels you follow every few minutes.
-- **`yt-dlp` and FFmpeg downloads** on desktop and Android. The app downloads missing tools from GitHub when needed. On Linux and macOS, FFmpeg comes from ffmpeg.martin-riedl.de. These servers see your IP address, timing, and your operating system and processor type. **Settings → Advanced → External Software → Managed Tool Updates** controls updates. Desktop updates automatically by default, Android asks first, and you can also choose manual updates only.
+- **`yt-dlp` and FFmpeg downloads** on desktop and Android. The app downloads missing tools from GitHub when needed. On Linux and macOS, FFmpeg comes from ffmpeg.martin-riedl.de. These servers see your IP address, timing, and your operating system and processor type. **Settings → Advanced → External software → Managed tool updates** controls updates. Desktop updates automatically by default, Android asks first, and you can also choose manual updates only.
 
 ### Optional features
 
 These features contact a service only after you turn them on:
 
 - **YouTube account sign-in.** Requests made with your account identify you to YouTube/Google. Depending on your options, they include subscription and playlist sync, ratings, comments, recommendations, and watch history reports. Reply notifications are on by default after you sign in.
+- **Twitch sign-in.** Requests made with your account identify you to Twitch. Depending on your options, they include chat messages, channel point redemptions, following and unfollowing channels, and, while you watch a livestream, a report every minute that you are watching, which earns channel points. Incognito tabs don't report what you watch.
+- **Twitch chat emotes.** BetterTTV, FrankerFaceZ, and 7TV each see your IP address, timing, and the ID of the Twitch channel whose chat you open. Each source stays off until you turn it on in the chat settings.
 - **SponsorBlock.** The SponsorBlock server sees your IP address, timing, the categories you request, and a short prefix of a hash of the video ID. Looking up your contribution stats reveals a stable hash of your SponsorBlock user ID. Submitting segments or voting reveals the video ID, the segment data, and your SponsorBlock user ID. Submissions also include the video length and OpenTubeX version. Removing SponsorBlock segments from a download makes `yt-dlp` look them up on its default server, sponsor.ajay.app, with a hash prefix of the video ID.
 - **DeArrow.** The DeArrow and thumbnail servers see your IP address and timing. Title and thumbnail lookups send a hash prefix of the video ID. Generated thumbnails send the full video ID and a timestamp.
 - **Return YouTube Dislike.** The server sees your IP address, video IDs, and timing.
