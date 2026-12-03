@@ -17,8 +17,8 @@ Neither option requires you to transfer your local subscriptions to a YouTube ac
 
 ## Change the provider
 
-1. Open **Settings → Advanced**.
-2. Find **Preferred API Backend** under the provider settings.
+1. Open **Settings → Advanced → Providers**.
+2. Find **Preferred API backend** under **Video and metadata providers**.
 3. Choose **Local API**, **Invidious API**, or **Yattee Server**.
 4. If choosing Invidious, review **Invidious instance** and select the server you intend to use. If choosing Yattee Server, enter your server's details as described in [Use your own Yattee server](/docs/yattee-server/).
 5. Retry the same search or video to check the change.
@@ -29,13 +29,13 @@ Neither option requires you to transfer your local subscriptions to a YouTube ac
   <img src="/docs-images/providers-light.webp" alt="Advanced settings showing Preferred API Backend, fallback, stream extraction, and video proxy controls." width="1232" height="820" loading="lazy" decoding="async" />
 </picture>
 
-*Preferred API Backend and fallback are in the Video and metadata providers section of Advanced settings.*
+*Preferred API backend and fallback are in the Video and metadata providers section of Advanced settings.*
 
 Use settings search if the controls are not immediately visible. Choose an instance you trust rather than pasting an unknown server address solely because it appears in an error workaround.
 
 ## Choose a stream extraction method
 
-In **Settings → Advanced → Video and metadata providers**, find **Stream extraction method**. This chooses how the app obtains playable streams; **Preferred API Backend** controls the provider used for video and channel information. A page loading successfully does not necessarily mean its media streams can be extracted.
+In **Settings → Advanced → Providers → Video and metadata providers**, find **Stream extraction method**. This chooses how the app obtains playable streams; **Preferred API backend** controls the provider used for video and channel information. A page loading successfully does not necessarily mean its media streams can be extracted.
 
 <div class="stream-extraction-methods">
 
@@ -52,23 +52,23 @@ In **Settings → Advanced → Video and metadata providers**, find **Stream ext
   <img src="/docs-images/stream-extraction-light.webp" alt="Stream extraction method menu offering Built-in and yt-dlp beside the separate Preferred API Backend control." width="656" height="182" loading="lazy" decoding="async" />
 </picture>
 
-*Stream extraction method selects how to obtain playable streams; Preferred API Backend is a separate choice.*
+*Stream extraction method selects how to obtain playable streams; Preferred API backend is a separate choice.*
 
 The stream extraction method is not available in [OpenTubeX Lite](/docs/installing/#opentubex-lite) or the web demo, which have no yt-dlp.
 
-On desktop and Android, configure or update yt-dlp under **Settings → Advanced → External Software**. On Android, that section offers **Update yt-dlp** and yt-dlp cookies; desktop executable paths only apply on desktop.
+On desktop and Android, configure or update yt-dlp under **Settings → Advanced → External software**. On Android, that section offers **Update yt-dlp** and yt-dlp cookies; desktop executable paths only apply on desktop.
 
 **Automatically switch stream extraction methods** is on by default. If one method fails, OpenTubeX tries the other. To pick a method for a single video, select the **Change Media Formats** button below the video. If search and channel pages work but playback still fails, note which method you tried, try the other one, and retry the same public video. Record which method worked when reporting the problem. The method does not download a permanent offline copy; use [Downloads](/docs/downloads/) for that.
 
 ## Understand fallback
 
-**Fallback to Non-Preferred Backend on Failure** allows the app to try another backend when the preferred backend fails. It is off by default. Fallback can improve availability, but it can also send requests to a service you were trying to avoid. When an Invidious or Yattee request falls back to YouTube directly, OpenTubeX warns that your IP address is exposed to YouTube.
+**Fallback to non-preferred backend on failure** allows the app to try another backend when the preferred backend fails. It is off by default. Fallback can improve availability, but it can also send requests to a service you were trying to avoid. When an Invidious or Yattee request falls back to YouTube directly, OpenTubeX warns that your IP address is exposed to YouTube.
 
 Search settings for **fallback**, review the setting, and leave it off if you need to control which provider receives requests. **Trending** needs the Local API; with Invidious or Yattee Server, it only works when fallback is on. Record your original settings before troubleshooting so you can restore them afterward.
 
 ## Proxy video through Invidious
 
-Search settings for **Proxy Videos Through Invidious** to review video proxying. It is only available while an Invidious instance is in use. When supported by the selected playback path, this sends video requests through the instance rather than directly to YouTube. Proxying can affect speed and availability.
+Search settings for **Proxy videos through Invidious** to review video proxying. It is only available while an Invidious instance is in use. When supported by the selected playback path, this sends video requests through the instance rather than directly to YouTube. Proxying can affect speed and availability.
 
 Do not assume this switch controls external players or every playback engine. OpenTubeX's [privacy policy](/privacy/#services-the-app-contacts) describes exposure for local extraction, Invidious, and yt-dlp separately.
 

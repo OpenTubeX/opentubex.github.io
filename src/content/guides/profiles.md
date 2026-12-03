@@ -12,7 +12,7 @@ For a lighter way to filter one feed, use [subscription groups](#use-subscriptio
 ## Create a profile
 
 1. Open **Settings → Subscriptions**.
-2. Select **Open Profile Manager**.
+2. Select **Open profile manager**.
 3. Choose **Create New Profile**.
 4. Enter a name, choose its appearance and whether it [keeps its data or settings separate](#keep-data-or-settings-separate), then select **Create Profile**.
 
@@ -49,7 +49,7 @@ To add a new channel, switch to your desired profile, open the channel, and sele
 
 To organize channels you already follow:
 
-1. Open the profile manager from **Settings → Subscriptions → Open Profile Manager**, choose the profile you want to edit, and open the **Manage profile subscriptions** tab.
+1. Open the profile manager from **Settings → Subscriptions → Open profile manager**, choose the profile you want to edit, and open the **Manage profile subscriptions** tab.
 2. Select channels from the available channel list.
 3. Choose **Add Selected To Profile**.
 4. Return to your subscription feed and check the active profile.
@@ -72,4 +72,4 @@ Once a group exists, the **New Group** and **Edit Group** buttons appear next to
 
 ## Back up profiles
 
-In **Settings → Data & Storage → Data**, select **Export** in the **Subscriptions** row, then **Export OpenTubeX**. That format preserves profile information for importing on another OpenTubeX installation. Subscription groups and the custom channel order are settings, so the subscriptions export leaves them out. Use **Export** in the **Settings** row, or **Export backup** with the settings category selected, to keep them. See [Back up your library](/docs/importing/#back-up-your-library).
+In **Settings → Data & storage → Data**, select **Export** in the **Subscriptions** row, then **Export OpenTubeX**. That format preserves profile information for importing on another OpenTubeX installation. Subscription groups and the custom channel order are settings, so the subscriptions export leaves them out. Use **Export** in the **Settings** row, or **Export backup** with the settings category selected, to keep them. See [Back up your library](/docs/importing/#back-up-your-library).

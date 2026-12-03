@@ -5,7 +5,7 @@ order: 7.6
 icon: lucide:container
 ---
 
-The OpenTubeX web app is the same app as the [web demo](/demo/), and you can run it on your own server with Podman or Docker. The setup includes an [Invidious](https://invidious.io/) server, so searches, channel pages, and thumbnails load through your server instead of from YouTube or a public Invidious instance. Videos also load through it while [**Proxy Videos Through Invidious**](/docs/providers/#proxy-video-through-invidious) is on. With that setting off, the browser loads videos directly from YouTube.
+The OpenTubeX web app is the same app as the [web demo](/demo/), and you can run it on your own server with Podman or Docker. The setup includes an [Invidious](https://invidious.io/) server, so searches, channel pages, and thumbnails load through your server instead of from YouTube or a public Invidious instance. Videos also load through it while [**Proxy videos through Invidious**](/docs/providers/#proxy-video-through-invidious) is on. With that setting off, the browser loads videos directly from YouTube.
 
 Your library stays in each browser, as in the web demo. The server does not store subscriptions, history, or playlists. To share them between browsers and devices, [sync them](/docs/sync/).
 
@@ -86,9 +86,9 @@ Browsers don't let web pages read YouTube's responses, so the web app has no Loc
 1. [Download the extension](https://github.com/OpenTubeX/OpenTubeX/releases/latest/download/opentubex-local-api-extension.zip) and install it as its [README](https://github.com/OpenTubeX/OpenTubeX/tree/development/browser-extension#install) describes. It isn't in the browser add-on stores yet.
 2. If you open OpenTubeX on an address other than `localhost`, open the extension's options and add that `https://` address.
 3. Reload OpenTubeX.
-4. If you picked Invidious or a Yattee server as **Preferred API Backend** earlier, OpenTubeX keeps using it. Change it to **Local API** in the **Video and metadata providers** settings.
+4. If you picked Invidious or a Yattee server as **Preferred API backend** earlier, OpenTubeX keeps using it. Change it to **Local API** in the **Video and metadata providers** settings.
 
-OpenTubeX then uses the Local API, and falls back to your Invidious server when **Fallback to Non-Preferred Backend** is on. YouTube receives these requests from your browser's IP address, not your server's.
+OpenTubeX then uses the Local API, and falls back to your Invidious server when **Fallback to non-preferred backend on failure** is on. YouTube receives these requests from your browser's IP address, not your server's.
 
 ## Run it without Invidious
 

@@ -72,10 +72,10 @@ If the reverse proxy runs on the same computer, change the port mapping to `"127
 
 ## Connect OpenTubeX
 
-1. Open **Settings → Advanced**.
-2. Under **Video and metadata providers**, set **Preferred API Backend** to **Yattee Server**.
+1. Open **Settings → Advanced → Providers**.
+2. Under **Video and metadata providers**, set **Preferred API backend** to **Yattee Server**.
 3. Enter the **Yattee server URL**, such as `https://yattee.example.com`, and the **Username** and **Password** of an account on the server.
-4. Choose **Test Connection**. OpenTubeX reports **Connected to Yattee Server** and the server's version.
+4. Choose **Test connection**. OpenTubeX reports **Connected to Yattee Server** and the server's version.
 5. Search for a video and play it.
 
 <picture>
@@ -98,6 +98,6 @@ Turn it off only if the server uses the same internet connection as your device.
 
 ## Limitations
 
-Yattee servers do not provide community posts, hashtag pages, Trending, or live chat. Comments and channel tabs cannot be sorted, and search feature filters such as HD or subtitles are hidden. With **Fallback to Non-Preferred Backend on Failure** turned on, OpenTubeX loads posts, hashtag pages, Trending, and live chat with the local API, which connects to YouTube directly. With fallback turned off, these pages show a message instead.
+Yattee servers do not provide community posts, hashtag pages, Trending, or live chat. Comments and channel tabs cannot be sorted, and search feature filters such as HD or subtitles are hidden. With **Fallback to non-preferred backend on failure** turned on, OpenTubeX loads posts, hashtag pages, Trending, and live chat with the local API, which connects to YouTube directly. With fallback turned off, these pages show a message instead.
 
 yattee-server 1.0.10 and earlier do not relay live streams. With those versions, live streams only play with proxying turned off, and only if the server uses the same internet connection as your device.

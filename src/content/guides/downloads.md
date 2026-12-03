@@ -9,8 +9,8 @@ The [download comparison](/compare/#offline-downloads) covers FreeTube and OpenT
 
 ## Set up downloads
 
-1. Open **Settings → Downloads** and turn on **Enable Downloads** if needed.
-2. Choose a **Download Folder** you can write to and that has enough free space. On desktop, leaving it blank saves to your system's Downloads folder. The Flatpak and the mobile apps need a folder before they can download.
+1. Open **Settings → Downloads** and turn on **Enable downloads** if needed.
+2. Choose a **Download folder** you can write to and that has enough free space. On desktop, leaving it blank saves to your system's Downloads folder. The Flatpak and the mobile apps need a folder before they can download.
 3. On desktop, allow time for any required managed tools to download. OpenTubeX uses yt-dlp and FFmpeg for download tasks; tool options depend on your platform.
 
 <picture>
@@ -19,7 +19,7 @@ The [download comparison](/compare/#offline-downloads) covers FreeTube and OpenT
   <img src="/docs-images/download-settings-light.webp" alt="Downloads settings showing Enable Downloads, Download Folder, concurrent downloads, and bandwidth limit." width="1232" height="820" loading="lazy" decoding="async" />
 </picture>
 
-*Select the folder icon in Download Folder to choose where files are saved.*
+*Select the folder icon in Download folder to choose where files are saved.*
 
 The mobile apps use their own storage pickers and download implementations. Grant access to your chosen folder when prompted; desktop executable paths and the choice of system-installed tools do not apply there.
 
@@ -34,15 +34,15 @@ Downloads need a working connection until they finish. Higher-quality video usua
 
 ### Reuse settings with templates
 
-To reuse a set of download options, select **Save Template** next to **Template** in the download dialog and give it a name. Pick it from **Template** next time. To create or edit templates outside the dialog, open **Settings → Downloads → Manage Download Templates**.
+To reuse a set of download options, select **Save Template** next to **Template** in the download dialog and give it a name. Pick it from **Template** next time. To create or edit templates outside the dialog, open **Settings → Downloads → Manage download templates**.
 
 ### Download new uploads automatically
 
-On desktop and Android, **Settings → Downloads → Manage Automatic Downloads** picks a download template and filters for each subscribed channel. Matching videos download in the background when subscription feeds refresh. Enabling a channel starts with its next upload. OpenTubeX does not download older videos. You can limit automatic downloads to unmetered networks or to while the device is charging.
+On desktop and Android, **Settings → Downloads → Manage automatic downloads** picks a download template and filters for each subscribed channel. Matching videos download in the background when subscription feeds refresh. Enabling a channel starts with its next upload. OpenTubeX does not download older videos. You can limit automatic downloads to unmetered networks or to while the device is charging.
 
 ## Download from another site
 
-1. Open **Downloads** and select **Add download**. If downloads are unavailable, check **Settings → Downloads → Enable Downloads**.
+1. Open **Downloads** and select **Add download**. If downloads are unavailable, check **Settings → Downloads → Enable downloads**.
 2. Paste the full media page URL into **Video or playlist URL** and select **Next**.
 3. Choose the video or audio download options, confirm, and follow progress in **Downloads**.
 
@@ -78,7 +78,7 @@ Open a playlist's menu and choose **Download Playlist** when available. Review t
 
 1. Open **Downloads** and read the item's error.
 2. Check your connection, free space, and access to the download folder.
-3. If the error mentions yt-dlp or FFmpeg, check for tool updates under **Settings → Advanced → External Software** on desktop, or update yt-dlp there on Android.
+3. If the error mentions yt-dlp or FFmpeg, check for tool updates under **Settings → Advanced → External software** on desktop, or update yt-dlp there on Android.
 4. Use **Retry download** after fixing the cause.
 
 If the video itself will not play, start with [playback troubleshooting](/docs/troubleshooting/#a-video-will-not-play). Include the download error and platform when [reporting a bug](/docs/troubleshooting/#report-a-bug).

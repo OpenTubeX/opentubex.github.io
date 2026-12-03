@@ -8,7 +8,7 @@ icon: lucide:database-backup
 ## Find the import and export controls
 
 1. Open your profile menu and select **All settings**.
-2. Select **Data & Storage**.
+2. Select **Data & storage**.
 3. Open the **Data** tab. Choose **Export backup** or **Import backup** for one OpenTubeX ZIP, or **Import YouTube Takeout ZIP** for a downloaded YouTube archive. For an individual file, use the **Import** and **Export** buttons in the matching row under **Individual data**.
 
 <picture>
@@ -73,7 +73,7 @@ If imported history has missing details or incorrect LIVE labels, use [Repair Hi
 
 ## Back up your library
 
-1. Open **Settings → Data & Storage → Data** and select **Export backup**.
+1. Open **Settings → Data & storage → Data** and select **Export backup**.
 2. Choose the categories to include, select **Export selected data**, then save the ZIP file in a backup location you can find on your other device.
 3. On that device, select **Import backup** and choose the ZIP. OpenTubeX offers only the categories the ZIP contains and previews how many items are new, already present, or skipped. Select the categories to import, then **Import selected data**.
 
@@ -83,7 +83,7 @@ The ZIP does not include open tab sessions or the entire application profile. Tr
 
 ### Back up on a schedule
 
-On desktop, **Scheduled backups** in **Settings → Data & Storage → Data** saves a complete backup ZIP to a folder you choose. Select **Choose backup folder**, turn on **Enable scheduled backups**, and pick a **Backup frequency** of daily, weekly, or every 30 days, and how many backups to keep. Backups run while OpenTubeX is open; a missed backup runs at the next startup.
+On desktop, **Scheduled backups** in **Settings → Data & storage → Data** saves a complete backup ZIP to a folder you choose. Select **Choose backup folder**, turn on **Enable scheduled backups**, and pick a **Backup frequency** of daily, weekly, or every 30 days, and how many backups to keep. Backups run while OpenTubeX is open; a missed backup runs at the next startup.
 
 Exports contain your personal viewing data; store them privately. For a full desktop profile backup, follow [Back up or move to another device](/docs/storage/#back-up-or-move-to-another-device). Downloaded video and audio files are separate from these exports and the profile backup; copy those files separately if you need them.
 

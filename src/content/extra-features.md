@@ -264,8 +264,8 @@ Show YouTube end-screen annotations inside the player.
 
 See the next video and its countdown directly on the player before autoplay
 starts it. When autoplay is off, finished videos show a darkened poster with up
-to six recommended videos if recommendations are enabled and **Hide End-Screen
-Recommendations** is off in Focus settings.
+to six recommended videos if recommendations are enabled and **Hide end-screen
+recommendations** is off in Focus settings.
 
 ![Autoplay preview and countdown](https://github.com/user-attachments/assets/4765609c-aa89-4620-8918-1525cba44bd6)
 
@@ -274,7 +274,7 @@ Recommendations** is off in Focus settings.
 Add an optional, fully customizable quick playback speed bar to the regular and
 YouTube-style Shorts players. Hold <kbd>Space</kbd> or the left mouse button
 over the player to speed up temporarily, and choose the multiplier with **Hold
-to Speed Up** in Player settings, up to 4×. Press <kbd>G</kbd> to toggle
+to speed up** in Player settings, up to 4×. Press <kbd>G</kbd> to toggle
 between 1× and your last used speed.
 
 ![Quick Playback Speed Bar](https://github.com/user-attachments/assets/cd055a73-d188-4633-aac6-61ab708a4cd6)
@@ -576,7 +576,7 @@ daily video limit, and enable members-only videos when playback cookies are
 configured. Members-only videos only appear for channels where you enabled
 them, including on channel pages, in search and in recommendations. Batch-edit
 channel preferences in Subscription settings, add subscribed channels directly
-to Saved Channel Settings, or hide a channel's content type from the feed menu.
+to Saved channel settings, or hide a channel's content type from the feed menu.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20260907T111835Z-channel-feed-dark-dark-f534fb0d44.png">
@@ -926,7 +926,7 @@ video to the quick-bookmark playlist or remove it, or <kbd>Shift</kbd> +
 
 ### Digital Wellbeing
 
-The Digital Wellbeing tab in Focus settings sets daily limits for watch time
+The Digital wellbeing tab in Focus settings sets daily limits for watch time
 and Shorts, reminds you to take breaks, and has a bedtime reminder that can
 silence upload notifications, and can be skipped for one night. Grayscale
 mode shows the app in shades of gray, always or only during bedtime, and can
@@ -943,7 +943,7 @@ leaving downloaded videos in color.
 
 Set **Hide distractions** in Focus settings to Light to hide recommendations,
 or to Strict to also hide comments, live chat, view, like and subscriber
-counts, and Shorts. The Distraction Free tab shows each hidden item as a chip,
+counts, and Shorts. The Distraction free tab shows each hidden item as a chip,
 grouped by page, so you can fine-tune the selection. You can also hide videos
 you've already watched from search results and recommendations, which autoplay
 then skips, hide search results with fewer views than a minimum you choose,
@@ -961,7 +961,7 @@ Hide channels directly from channel-link context menus, or filter content with
 saved channel and phrase block lists in Focus settings. Blocked videos,
 playlists, channels and posts can be blurred instead of hidden; click one to
 show it. To pause both lists without deleting your entries, set **Blocked
-items** to Show in settings or in an optional Quick Settings control.
+items** to Show in settings or in an optional Quick settings control.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/a63ded12-3b9f-466b-aead-a65957eab9b9">
@@ -994,7 +994,7 @@ affects results loaded through the Local API.
 ### Video descriptions and AI summaries
 
 Choose whether video descriptions are hidden, collapsed, or expanded, in Focus
-settings or Quick Settings. Summaries supplied by YouTube can likewise be
+settings or Quick settings. Summaries supplied by YouTube can likewise be
 hidden, collapsed, or expanded below descriptions. Summaries are hidden by
 default, and the same preference applies to Shorts. **AI summaries on video
 cards** shows a video's summary from its context menu or when you hover over
@@ -1167,7 +1167,7 @@ technical options fold away under Advanced options. Reopening settings
 returns to the subpage you were using, including after unlocking protected
 settings. Settings that differ from their defaults are highlighted with a
 reset button, and the player menu highlights the Playback speed, Zoom, Volume
-boost and Theatre mode tiles while they are changed.
+Boost and Theater Mode tiles while they are changed.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/42503723-5f15-4706-998c-37a63abea768">
@@ -1238,7 +1238,7 @@ light and dark themes when following the system setting. Import themes
 directly from the clipboard, or browse community screenshots and install,
 apply or update themes inside the app. Customize the color and opacity of
 watched-thumbnail overlays and the background of thumbnail badges with a live
-preview in the Theme Editor.
+preview in the custom theme editor.
 
 ![Custom theme editor](https://github.com/user-attachments/assets/55b85fc1-04de-44d6-9a0c-1a5081b5d39a)
 
@@ -1262,7 +1262,7 @@ sections in Customize Home to reorder them. Enable personalized
 recommendations for unwatched videos, ranked locally from viewing activity,
 saved videos and feedback. Choose Familiar, Balanced or Explore discovery,
 hide videos you already saved to a playlist, and reset learned feedback at any
-time. A Distraction Free setting hides the reason and feedback buttons under
+time. A Distraction free setting hides the reason and feedback buttons under
 each recommendation.
 
 <picture>
@@ -1281,7 +1281,7 @@ each recommendation.
 
 Choose how many columns video and playlist grids show, or keep **Auto** to fit
 them to the window. The **Full width** view type shows one video per row, and
-the Playlist View Type setting also applies on phones. Subscriptions, History,
+the Playlist layout setting also applies on phones. Subscriptions, History,
 Playlists, Search and the other video pages can each have their own view type
 under **Layouts per page**. Limit titles in lists and grids to one, two or
 three lines, or show them in full. Choose thumbnail sizes independently for
@@ -1315,7 +1315,7 @@ dock's edge to make it wider or narrower; the width is remembered, and
 double-clicking the edge restores the default. Choose and reorder fullscreen
 action buttons in **Customize interface**, including an optional shortcut to
 the download dialog, and choose which player elements stay visible while
-playback is paused in Focus settings. In portrait on phones, panels open as
+playback is paused in Player settings. In portrait on phones, panels open as
 full-width bottom sheets that you can drag.
 
 <img width="533" height="300" style="max-width: min(100%, 533px); height: auto;" loading="lazy" decoding="async" src="https://github.com/OpenTubeX/media/releases/download/attachments/20261112T081539Z-fullscreen-dock-width-resize-103c66f62c.webp" alt="Dragging the edge of the fullscreen side panels to make them wider">
@@ -1328,7 +1328,7 @@ full-width bottom sheets that you can drag.
 
 ### Customize interface
 
-Customize navigation, Quick Settings, player controls and fullscreen actions
+Customize navigation, Quick settings, player controls and fullscreen actions
 on one **Customize interface** page in Appearance settings, with a live preview
 for each. Add, remove and reorder navigation destinations for the desktop
 sidebar and mobile bottom bar. Put each player control on the control bar, in
@@ -1392,9 +1392,9 @@ the interface.
 Access profiles and common preferences from the top bar. Personalize profiles
 with built-in icons, emoji, or interactively cropped images. Profile management
 has separate customization and subscription tabs, and you can search a
-profile's channels. Choose which Quick Settings controls appear, including
+profile's channels. Choose which Quick settings controls appear, including
 playback speed, watch history, autoplay, audio-only playback, DeArrow,
-translations, privacy preferences, Focus toggles, Reduced Motion, Font Size,
+translations, privacy preferences, Focus toggles, reduced motion, font size,
 and light/dark theme selection. The defaults focus on settings you change often
 rather than ones you set once. Controls stay grouped by category; drag to
 reorder categories or controls within each group.

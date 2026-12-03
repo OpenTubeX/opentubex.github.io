@@ -104,4 +104,4 @@ curl -fL -o OpenTubeX.AppImage https://download.opentubex.org/linux/appimage-x64
 3. For a manual installation, get the newer package for the same platform and install it over the existing app. For a portable installation, keep your existing data when replacing the app files.
 4. Reopen the app and check your subscriptions and playlists.
 
-**Settings → General → Check for Updates** controls whether OpenTubeX tells you about new releases; it does not replace your package manager's update process. See the [Changelog](/changelog/) for release changes. Avoid uninstalling or clearing application data just to update.
+**Settings → General → System → Check for updates** controls whether OpenTubeX tells you about new releases; it does not replace your package manager's update process. See the [Changelog](/changelog/) for release changes. Avoid uninstalling or clearing application data just to update.

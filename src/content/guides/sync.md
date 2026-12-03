@@ -19,7 +19,7 @@ Read the **Privacy policy for this server** link when available. The OpenTubeX [
 
 ## Connect your first device
 
-1. Open **Settings → Sync** and turn on **Enable Sync**.
+1. Open **Settings → Accounts & sync → Sync** and turn on **Enable sync**.
 2. Enter or select the **Sync server URL** and wait for the server check.
 3. Enter your **Username** and account **Password**. Also enter a separate **Privacy passphrase**. Use the same privacy passphrase when signing in to an existing account.
 4. Choose **Register** to create an account if the server allows registration, or **Log in** for an existing account.
@@ -28,16 +28,16 @@ Read the **Privacy policy for this server** link when available. The OpenTubeX [
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/sync-setup-dark.webp" type="image/webp" />
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/sync-setup-light.webp" type="image/webp" />
-  <img src="/docs-images/sync-setup-light.webp" alt="Sync settings with Enable Sync, Sync server URL, Username, Password, and a separate Privacy passphrase field." width="1280" height="820" loading="lazy" decoding="async" />
+  <img src="/docs-images/sync-setup-light.webp" alt="Sync settings with Enable sync, Sync server URL, Username, Password, and a separate Privacy passphrase field." width="1280" height="820" loading="lazy" decoding="async" />
 </picture>
 
-*Connect in Settings → Sync. The server address shown is an example, not a public sync service.*
+*Connect in Settings → Accounts & sync → Sync. The server address shown is an example, not a public sync service.*
 
 Keep the privacy passphrase somewhere private that you can recover independently of the app. Your account password authenticates you to the server; the privacy passphrase unlocks encrypted data. Changing the account password does not recover a lost privacy passphrase. If you lose the passphrase and no connected device retains the privacy key, the encrypted data cannot be recovered from the server.
 
 ## Choose what to sync
 
-In **Settings → Sync**, review **Subscriptions**, **Playlists**, **History**, **Upcoming reminders**, **Profiles**, **Open tabs and session**, and **Settings**. Settings sync does not transfer every device-specific preference or credential. To keep one setting different on this device, select the link icon next to it, labeled **Stop syncing this setting**. Select it again to resume syncing that setting.
+In **Settings → Accounts & sync → Sync**, review **Subscriptions**, **Playlists**, **History**, **Upcoming reminders**, **Profiles**, **Open tabs and session**, and **Settings**. Settings sync does not transfer every device-specific preference or credential. To keep one setting different on this device, select the link icon next to it, labeled **Stop syncing this setting**. Select it again to resume syncing that setting.
 
 Each device keeps its own open tab set by default, including devices of the same type. Enabling **Use one shared tab set across devices** makes the current device's tabs the shared set. Other devices replace their open tabs with that set when they sync; tabs from different devices are not combined.
 
@@ -57,7 +57,7 @@ Use **Sync now** for a manual sync, or enable **Sync automatically**. If the app
 
 Secure pairing transfers the encryption key from a device already connected to your sync account.
 
-1. On the new device, open **Settings → Sync**, enable sync, and select the same **Sync server URL** as the connected device.
+1. On the new device, open **Settings → Accounts & sync → Sync**, enable sync, and select the same **Sync server URL** as the connected device.
 2. Choose **Pair with an existing device**, enter a recognizable **Device name**, and choose **Create pairing code**.
 3. On the already connected device, choose **Pair another device** and scan the new device's QR code. Alternatively, choose **Use text code instead** on the new device and **Enter code manually** on the connected device, then paste the code and choose **Check code**.
 4. On the connected device, check the request and choose **Approve pairing**. Compare the verification codes on both devices. On the new device, choose **Codes match** only if they match.
@@ -79,12 +79,12 @@ You can also sign in on the second device with the same server, username, accoun
 
 ## Use sync across devices
 
-- **Account activity** in **Settings → Sync** lists recent changes from your devices, such as a changed setting or a video added to a playlist.
+- **Account activity** in **Settings → Accounts & sync → Sync** lists recent changes from your devices, such as a changed setting or a video added to a playlist.
 - To continue a video elsewhere, choose **Open on another device** in its menu. Offline devices receive it when they reconnect, for up to 24 hours.
 
 ## Manage devices and your password
 
-**Settings → Sync → Devices** lists every device with access to your account, with when it was last active. Use **Rename device** to change a name, or **Revoke access** to sign a lost or retired device out. Revoking a device also deletes its synced tab sets.
+**Settings → Accounts & sync → Sync → Devices** lists every device with access to your account, with when it was last active. Use **Rename device** to change a name, or **Revoke access** to sign a lost or retired device out. Revoking a device also deletes its synced tab sets.
 
 **Change password** changes your account password and signs out every other device; the current device stays connected. Sign the other devices in again or [pair them](#pair-another-device). This does not change your privacy passphrase.
 

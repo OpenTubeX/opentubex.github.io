@@ -13,15 +13,15 @@ icon: lucide:bug
 4. If you changed playback or provider settings, review them under **Playback** and **Advanced**. Try returning the affected option to its default and retry the same video.
 5. Check [existing issues](https://github.com/OpenTubeX/OpenTubeX/issues) for the same error before opening a report.
 
-For buffering, try a lower quality in the player. With the Local API, **Always use backup media server** in **Settings → Advanced** can help when YouTube's assigned server is slow. If you use a proxy or an alternative provider, check whether the problem also happens without that configuration. Note which setting made a difference.
+For buffering, try a lower quality in the player. With the Local API, **Always use backup media server** in **Settings → Advanced → Providers** can help when YouTube's assigned server is slow. If you use a proxy or an alternative provider, check whether the problem also happens without that configuration. Note which setting made a difference.
 
-If search and channel pages work but videos fail, OpenTubeX already tries the other [stream extraction method](/docs/providers/#choose-a-stream-extraction-method) by default. The error message also offers **Retry with built-in extraction** or **Retry with yt-dlp extraction**. Include the failing method in your report. To keep a recovery error on screen instead of a brief notification, turn on **Settings → Playback → Pause on Stream Recovery**.
+If search and channel pages work but videos fail, OpenTubeX already tries the other [stream extraction method](/docs/providers/#choose-a-stream-extraction-method) by default. The error message also offers **Retry with built-in extraction** or **Retry with yt-dlp extraction**. Include the failing method in your report. To keep a recovery error on screen instead of a brief notification, turn on **Settings → Playback → Pause after playback errors**.
 
 If the error says YouTube has blocked your IP address, switch to a different VPN or proxy, or try another [provider](/docs/providers/).
 
 ### Age-restricted or members-only videos
 
-Age-restricted videos need an age-verified Google account. Members-only videos need a Google account with an active membership to the channel. On desktop and Android, configure cookies under **Settings → Advanced → yt-dlp Cookies**, then choose **Try with configured cookies** on the video. Using yt-dlp with a Google account can lead to restrictions on that account.
+Age-restricted videos need an age-verified Google account. Members-only videos need a Google account with an active membership to the channel. On desktop and Android, configure cookies under **Settings → Advanced → External software → yt-dlp cookies**, then choose **Try with configured cookies** on the video. Using yt-dlp with a Google account can lead to restrictions on that account.
 
 ## Imports or subscriptions look incomplete
 
@@ -78,7 +78,7 @@ Before reinstalling or clearing storage, [export your data](/docs/importing/#bac
 3. Include the OpenTubeX version, operating system/version, installation method, and whether you use a regular release or nightly build. For mobile apps, include the device model.
 4. Write numbered steps that reproduce the problem, what you expected, and what happened instead. Include the affected video URL if it is public and relevant.
 5. Copy the exact error text and attach a screenshot or short recording if it explains the problem. Mention any settings changes or workarounds you tested.
-6. For problems that are hard to describe, turn on **Settings → Advanced → Diagnostics → Enable diagnostic logging**, reproduce the problem, then choose **Copy report** or **Save report** and attach it.
+6. For problems that are hard to describe, turn on **Settings → Advanced → System → Diagnostics → Enable diagnostic logging**, reproduce the problem, then choose **Copy report** or **Save report** and attach it.
 
 Diagnostic logs stay in memory until you copy or save them, and turning logging off deletes them. Reports leave out cookies, tokens, IP addresses, and URL parameters, but can include IDs of videos you played. Check a report before you share it.
 

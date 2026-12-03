@@ -18,7 +18,7 @@ Some controls move into the player's overflow menu when space is limited. Built-
 ## Play a link from another site
 
 1. Paste the full media page URL into OpenTubeX's search field and submit it.
-2. OpenTubeX uses yt-dlp to extract the media. On desktop, allow any required managed tool download to finish; tool settings are under **Settings → Advanced → External Software**.
+2. OpenTubeX uses yt-dlp to extract the media. On desktop, allow any required managed tool download to finish; tool settings are under **Settings → Advanced → External software**.
 3. Use the player controls as usual. Details, chapters, captions, and formats depend on what the source provides.
 
 Support depends on yt-dlp and the site; some links require authentication or are unavailable, and DRM-protected media is unsupported. Playing links from other sites needs yt-dlp, so it does not work in [OpenTubeX Lite](/docs/installing/#opentubex-lite) or the web demo. Opening a link contacts that site and its media services. See [Downloads](/docs/downloads/#download-from-another-site) to save supported media offline.
@@ -38,7 +38,7 @@ Support depends on yt-dlp and the site; some links require authentication or are
 
 *Desktop Playback settings. Player controls change the current video; settings let you choose defaults.*
 
-**Start Videos Automatically**, **Autoplay Recommended Videos**, and **Autoplay Playlist Videos** control different behaviors. Turn off the ones you do not want. Per-channel settings can override global preferences, so check those if one channel behaves differently.
+**Start videos automatically**, **Autoplay recommended videos**, and **Autoplay playlist videos** control different behaviors. Turn off the ones you do not want. Per-channel settings can override global preferences, so check those if one channel behaves differently.
 
 ## Find and customize keyboard shortcuts
 
@@ -52,7 +52,7 @@ Shortcuts can be customized, so the displayed bindings are the source of truth. 
 - **Subscriptions:** adjust feed refresh and display options.
 - **Add-ons:** configure SponsorBlock and other optional services. Choose which SponsorBlock categories should be skipped automatically.
 - **Privacy:** review viewing privacy options.
-- **Data & Storage:** [import or export your library](/docs/importing/) and inspect storage usage.
+- **Data & storage:** [import or export your library](/docs/importing/) and inspect storage usage.
 - **Sync:** [connect and pair your devices](/docs/sync/), end-to-end encrypted. Keep the privacy passphrase private and make a backup before changing your setup.
 
 See the [SponsorBlock guide](/docs/sponsorblock/) for skip behaviors and [Privacy and watch history](/docs/privacy/) for recording controls.

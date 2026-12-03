@@ -10,29 +10,29 @@ OpenTubeX keeps its library on your device by default. It reduces reliance on th
 ## Choose what to remember
 
 1. Open **Settings → Privacy**.
-2. Review **Remember Watch History** and **Remember Search History**.
-3. Choose a **Save Watched Progress** mode if you want to resume videos where you left off. **Auto** saves while you watch, **Semi-auto** saves only when you pause or finish a video and adds a **Save Watched Progress** button below the player, and **Never** turns saving off. It is unavailable while watch history is off.
-For viewing statistics, open **Settings → General** and review **Enable Watch Statistics**.
+2. Review **Remember watch history** and **Remember search history**.
+3. Choose a **Save watched progress** mode if you want to resume videos where you left off. **Auto** saves while you watch, **Semi-auto** saves only when you pause or finish a video and adds a **Save Watched Progress** button below the player, and **Never** turns saving off. It is unavailable while watch history is off.
+For viewing statistics, review **Enable watch statistics** in the same settings.
 
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/privacy-dark.webp" type="image/webp" />
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/privacy-light.webp" type="image/webp" />
-  <img src="/docs-images/privacy-light.webp" alt="Privacy settings showing watch history, search history, and Save Watched Progress controls." width="1232" height="820" loading="lazy" decoding="async" />
+  <img src="/docs-images/privacy-light.webp" alt="Privacy settings showing watch history, search history, and Save watched progress controls." width="1232" height="820" loading="lazy" decoding="async" />
 </picture>
 
-*Use the history toggles to choose what to remember and Save Watched Progress to control resume behavior.*
+*Use the history toggles to choose what to remember and Save watched progress to control resume behavior.*
 
 Turning off future recording is different from deleting existing entries. Use the relevant removal action when you also want to clear saved data.
 
 ## Limit history retention
 
-Open **Settings → Privacy** and find **Automatic History Retention (Days)** below the history toggles. Leave it blank to keep history indefinitely, or enter a positive whole number to retain a limited number of days.
+Open **Settings → Privacy** and find **Automatically delete history after (days)** below the history toggles. Leave it blank to keep history indefinitely, or enter a positive whole number to retain a limited number of days.
 
 Saving a retention period removes older entries immediately and continues applying the limit while the app is open. [Export history](/docs/importing/#back-up-your-library) first if you may want it later.
 
 ## Clear data
 
-Open **Settings → Data & Storage → Storage** and select **Remove Watch History** or **Delete search history**, then read the confirmation. Clearing watch history is not the same as unsubscribing or removing playlists.
+Open **Settings → Data & storage → Storage** and select **Remove watch history** or **Delete search history**, then read the confirmation. Clearing watch history is not the same as unsubscribing or removing playlists.
 
 For storage and cache cleanup, see [Data and storage](/docs/storage/). Avoid clearing every category to troubleshoot a single playback problem.
 

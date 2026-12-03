@@ -49,7 +49,7 @@ You do not need to upload the archive to another website. Creating an export doe
 
 ## Import the ZIP
 
-1. In OpenTubeX, open your profile menu, choose **All settings**, then **Data & Storage → Data**.
+1. In OpenTubeX, open your profile menu, choose **All settings**, then **Data & storage → Data**.
 2. Choose **Import YouTube Takeout ZIP** and select the downloaded ZIP.
 3. OpenTubeX detects subscriptions, watch history, search history, and playlists in the archive. Uncheck anything you do not want to import, then choose **Preview changes** to see how many items are new, already present, or skipped.
 4. Choose **Import selected data**.
@@ -72,7 +72,7 @@ You do not need to upload the archive to another website. Creating an export doe
 ## Import individual files
 
 1. Extract the downloaded ZIP and open `Takeout/YouTube and YouTube Music/`. Exports in other languages use translated folder and file names, so select the translated equivalents of the paths in step 3.
-2. In OpenTubeX, open **Settings → Data & Storage → Data**.
+2. In OpenTubeX, open **Settings → Data & storage → Data**.
 3. Under **Individual data**, select **Import** in the **Subscriptions** row for `subscriptions/subscriptions.csv`, in the **History** row for `history/watch-history.json`, or in the **Search history** row for `history/search-history.json`.
 4. Check the imported data and refresh the subscription feed.
 
