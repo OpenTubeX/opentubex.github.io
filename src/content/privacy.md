@@ -30,7 +30,7 @@ The website serves its own fonts, scripts, styles, images, and videos. Two kinds
 
 When your browser loads a badge, Cloudflare or Product Hunt receives the same request information as GitHub.
 
-Following a link to GitHub, Weblate, Fluxer, Matrix, or another external service sends a request to that service, and its own privacy policy applies.
+Following a link to GitHub, Crowdin, Fluxer, Matrix, or another external service sends a request to that service, and its own privacy policy applies.
 
 ### Local storage and cookies
 
