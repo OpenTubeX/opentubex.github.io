@@ -329,15 +329,23 @@ you jumped away from with their chapter and how long ago you left them, and
 
 ### Timestamp notes
 
-Turn on **Enable timestamp notes** in Player settings, then press <kbd>N</kbd>
-or use the player button to pause and write a note that links to the current
-moment. Copy notes as Markdown, or on desktop add them to an Obsidian vault,
-where the notes of each video are collected in one note.
+Turn on **Enable timestamp notes** in Player settings. Notes and markers work
+in videos that aren't live. Press <kbd>N</kbd> or choose **Take Timestamp
+Note** in the player menu to pause and write a note that links to the current
+moment. Press <kbd>Shift</kbd>+<kbd>M</kbd> or choose **Add Marker** in the
+player menu to save the moment without pausing and add a note to it later. The
+seek bar shows the notes and markers of the video you're watching.
+
+The **Notes** page in the side navigation, under **More** on phones, collects
+your notes and markers by video. Search and edit them there, and jump back to a
+note's moment. Select notes to copy them as Markdown, save them to a file, or on
+desktop add them to an Obsidian vault, where the notes of each video are
+collected in one note.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/adeceadf-b8de-42b2-8434-142cbef2cb5b">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/4da79071-732d-4385-8629-f133f13f4c54">
-  <img width="608" height="300" style="max-width: min(100%, 608px); height: auto;" loading="lazy" decoding="async" alt="The timestamp note prompt with a note and the Add to Obsidian, Copy as Markdown and Cancel buttons" src="https://github.com/user-attachments/assets/adeceadf-b8de-42b2-8434-142cbef2cb5b">
+  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/12e1fc4a-769c-4159-975b-b4f96d73ccc1">
+  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/1e3a7d15-d6f0-4dd5-8e05-10073513f5f8">
+  <img width="700" height="491" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="The Notes page with the notes and a marker of a video, and actions to copy, save, add to Obsidian or delete the selected notes" src="https://github.com/user-attachments/assets/12e1fc4a-769c-4159-975b-b4f96d73ccc1">
 </picture>
 
 ### Rewind on Resume
