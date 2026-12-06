@@ -117,6 +117,11 @@ const homebrewNightlyCode = 'brew install --cask opentubex/tap/opentubex@nightly
 const nixCode = `nix --extra-experimental-features "nix-command flakes" \\
   profile add github:OpenTubeX/nix#opentubex`;
 const nixosFlakesCode = 'nix.settings.experimental-features = [ "nix-command" "flakes" ];';
+const nixosPackageCode = `environment.systemPackages = [
+  (pkgs.callPackage (builtins.fetchTarball
+    "https://github.com/OpenTubeX/nix/archive/main.tar.gz"
+    + "/package.nix") { })
+];`;
 const snapCode = 'sudo snap install opentubex --beta';
 const snapMigrationCode = 'sudo snap refresh --amend opentubex --beta';
 const snapNightlyCode = 'sudo snap install opentubex --edge';
@@ -421,11 +426,30 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 												After rebuilding, you can omit <code>--extra-experimental-features "nix-command flakes"</code> from future Nix commands.
 											</p>
 										</details>
+										<details class="more-downloads">
+											<summary>
+												<Icon name="lucide:chevron-right" aria-hidden="true" />
+												Optional: install through your NixOS configuration
+											</summary>
+											<p class="pkg__body">
+												Instead of the command above, you can add OpenTubeX to your system configuration. This works without flakes.
+												Open your system configuration:
+											</p>
+											<CmdCode code="sudo nano /etc/nixos/configuration.nix" lang="shell" />
+											<p class="pkg__body">
+												Add this setting inside the existing <code>{'{ ... }'}</code>.
+												If you already have this setting, add the entry between the brackets to its list instead of adding the setting again.
+											</p>
+											<CmdCode code={nixosPackageCode} lang="nix" />
+											<p class="pkg__body">Save the file and rebuild:</p>
+											<CmdCode code="sudo nixos-rebuild switch" lang="shell" />
+											<p class="pkg__body">Later rebuilds also install new OpenTubeX releases.</p>
+										</details>
 										<p class="pkg__body pkg__body--follow">
 											The <a href={nixRepositoryUrl} rel="noopener noreferrer">official OpenTubeX flake</a> supports x86_64 and ARM64 Linux,
 											including NixOS, and Apple Silicon and Intel Macs.
-											See its <a href={`${nixRepositoryUrl}#declarative-installation`} rel="noopener noreferrer">declarative installation instructions</a>{' '}
-											to manage OpenTubeX through your NixOS or Home Manager configuration.
+											See its <a href={`${nixRepositoryUrl}#nixos-nix-darwin-and-home-manager`} rel="noopener noreferrer">instructions for flake configurations</a>{' '}
+											to add OpenTubeX to a NixOS, nix-darwin, or Home Manager configuration that uses flakes.
 										</p>
 									</div>
 									<div slot="portable" id="download-portable">
