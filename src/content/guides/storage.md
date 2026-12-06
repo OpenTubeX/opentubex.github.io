@@ -67,7 +67,7 @@ If you need a full desktop profile backup, close OpenTubeX before copying its pr
 1. Open **Settings → Data & storage → Storage** and review the categories and their descriptions.
 2. Prefer clearing a replaceable cache when you only want to reclaim cached data.
 3. Read the confirmation before clearing history or other library records.
-4. To remove downloaded media, use the **Downloads** panel and review whether the action clears its list entry or removes the file. On desktop, removed files go to the trash.
+4. To remove downloaded media, use the **Downloads** panel and review whether the action clears its list entry or removes the file. On desktop, you can move removed files to the trash or delete them permanently.
 
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/storage-dark.webp" type="image/webp" />
