@@ -104,6 +104,8 @@ jobs:
 
   deploy:
     needs: [build, web-app]
+    # Manual runs can start on any branch, but only master may publish the site.
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       contents: write
