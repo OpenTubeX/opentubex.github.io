@@ -3,6 +3,10 @@ name: Deploy to gh-pages
 on:
   push:
     branches: [master]
+  # Rebuild daily so the contributors page picks up new contributors.
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
 
 concurrency:
   group: deploy-gh-pages

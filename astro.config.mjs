@@ -15,6 +15,7 @@ import remarkBundleGitHubImages, {
 } from './src/plugins/remark-bundle-github-images.mjs';
 import { copyCachedChangelogImages } from './src/plugins/remark-cache-changelog-images.mjs';
 import { lastModified } from './src/lib/sitemap-lastmod.ts';
+import { AVATAR_HOSTS } from './src/lib/contributors.ts';
 
 /** Copy reused images into dist after Astro's early public/ copy. */
 const featureImageOptions = { command: 'build' };
@@ -80,6 +81,8 @@ export default defineConfig({
 		'/feature': '/extra-features/',
 		'/extra-feature': '/extra-features/',
 	},
+	// Contributor avatars are downloaded during the build and served from the site.
+	image: { domains: AVATAR_HOSTS },
 	markdown: {
 		processor: unified({
 			remarkPlugins: [[remarkBundleGitHubImages, featureImageOptions]],

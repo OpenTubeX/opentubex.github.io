@@ -1,0 +1,171 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import SignalLayout from '../layouts/SignalLayout.astro';
+import PageHeroTitle from '../components/PageHeroTitle.astro';
+import { contributionSummary, loadContributors } from '../lib/contributors';
+
+const groups = await loadContributors();
+const icons = { code: 'lucide:code', translations: 'lucide:languages', issues: 'lucide:lightbulb' } as const;
+const intros = {
+	code: 'People whose pull requests were merged into OpenTubeX.',
+	translations: 'People who translate OpenTubeX on Crowdin, and who translated it on Weblate before.',
+	issues: 'People whose feature requests and bug reports were implemented or fixed.',
+} as const;
+---
+
+<SignalLayout title="Contributors – OpenTubeX" description="The people who contribute code, translations, and ideas and bug reports to OpenTubeX." active="contributors">
+	<main class="resource-page">
+		<header class="page-hero">
+			<div class="page-hero__signal" aria-hidden="true">
+				<svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+					<g transform="translate(980 160)">
+						<path class="wave-path wave-path--b" d="M-460 20 Q-300 -50 -140 20 T180 20 T460 20"></path>
+						<path class="wave-path wave-path--a" d="M-500 50 Q-320 -20 -140 50 T220 50 T500 50"></path>
+						<path class="wave-path wave-path--b" d="M-380 -30 Q-250 -90 -120 -30 T140 -30 T380 -30"></path>
+						<path class="wave-path wave-path--a" d="M-300 -70 Q-190 -120 -80 -70 T140 -70 T300 -70"></path>
+						<g fill="var(--accent)">
+							<circle cx="-140" cy="20" r="3" opacity="0.65"></circle>
+							<circle cx="0" cy="-30" r="2.5" opacity="0.45"></circle>
+							<circle cx="140" cy="20" r="3" opacity="0.65"></circle>
+						</g>
+					</g>
+				</svg>
+			</div>
+			<div class="page-hero__mesh" aria-hidden="true"></div>
+			<div class="page-hero__content">
+				<p class="page-hero__eyebrow">Community</p>
+				<PageHeroTitle icon="lucide:users">Contributors</PageHeroTitle>
+				<p class="page-hero__lede">
+					Thank you to everyone who makes OpenTubeX possible. OpenTubeX also builds on the work of{' '}
+					<a href="https://github.com/FreeTubeApp/FreeTube/graphs/contributors" rel="noopener noreferrer">FreeTube's contributors</a>.
+				</p>
+			</div>
+		</header>
+
+		{
+			groups.filter(({ people }) => people.length).map(({ id, label, people }) => (
+				<section class="section contributor-group" aria-labelledby={`contributors-${id}`}>
+					<h2 class="contributor-group__title" id={`contributors-${id}`}>
+						<Icon name={icons[id]} aria-hidden="true" />
+						<span>{label} <span class="contributor-group__count">{people.length}</span></span>
+					</h2>
+					<p class="contributor-group__intro">{intros[id]}</p>
+					<ul class="contributor-list">
+						{people.map((person) => {
+							const Name = person.url ? 'a' : 'span';
+							return (
+								<li class="contributor">
+									{person.avatar ? (
+										<Image class="contributor__avatar" src={person.avatar} alt="" width={44} height={44} densities={[1, 1.5]} loading="lazy" />
+									) : (
+										<span class="contributor__avatar contributor__avatar--initial" aria-hidden="true">{person.name.match(/[\p{L}\p{N}]/u)?.[0]?.toUpperCase() ?? '?'}</span>
+									)}
+									<span class="contributor__text">
+										<Name class="contributor__name" href={person.url ?? undefined} rel={person.url ? 'noopener noreferrer' : undefined}>{person.name}</Name>
+										<span class="contributor__summary">{contributionSummary(id, person)}</span>
+									</span>
+								</li>
+							);
+						})}
+					</ul>
+				</section>
+			))
+		}
+
+		<section class="section contributor-join" aria-labelledby="contributors-join">
+			<h2 class="contributor-group__title" id="contributors-join">
+				<Icon name="lucide:heart-handshake" aria-hidden="true" />
+				Join them
+			</h2>
+			<p class="contributor-group__intro">
+				Read the <a href="https://github.com/OpenTubeX/OpenTubeX/blob/development/CONTRIBUTING.md" rel="noopener noreferrer">contribution guidelines</a>,{' '}
+				translate OpenTubeX on <a href="https://translate.opentubex.org" rel="noopener noreferrer">Crowdin</a>, or{' '}
+				<a href="https://github.com/OpenTubeX/OpenTubeX/issues/new/choose" rel="noopener noreferrer">report a bug or suggest a feature</a>.
+			</p>
+		</section>
+	</main>
+</SignalLayout>
+
+<style>
+	.contributor-group,
+	.contributor-join { padding-block: 2.5rem 0; }
+	.contributor-join { padding-bottom: 4rem; }
+	.contributor-group__title {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		font-family: var(--font-display);
+		font-size: 1.35rem;
+		color: var(--ink);
+	}
+	.contributor-group__title :global(svg) { color: var(--accent-deep); flex: none; align-self: center; }
+	.contributor-group__count {
+		display: inline-block;
+		margin-left: 0.3rem;
+		vertical-align: 0.15em;
+		padding: 0.1rem 0.55rem;
+		border-radius: 999px;
+		background: var(--mist-2);
+		color: var(--slate);
+		font-size: 0.85rem;
+		font-family: var(--font-body);
+		font-weight: 500;
+	}
+	.contributor-group__intro {
+		margin-top: 0.4rem;
+		color: var(--slate);
+		line-height: 1.6;
+	}
+	.contributor-list {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+		gap: 0.6rem;
+		margin-top: 1.25rem;
+		padding: 0;
+		list-style: none;
+	}
+	.contributor {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-width: 0;
+		padding: 0.6rem 0.75rem;
+		border: 1px solid var(--line);
+		border-radius: 0.75rem;
+		background: var(--format-bg);
+	}
+	.contributor:has(a:hover) { border-color: var(--accent-ring); }
+	.contributor__avatar {
+		flex: none;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 50%;
+		border: 1px solid var(--line);
+		object-fit: cover;
+	}
+	.contributor__avatar--initial {
+		display: grid;
+		place-items: center;
+		background: var(--mist-2);
+		color: var(--ink);
+		font-weight: 600;
+	}
+	.contributor__text {
+		display: grid;
+		min-width: 0;
+	}
+	.contributor__name {
+		overflow: hidden;
+		color: var(--ink);
+		font-weight: 600;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	a.contributor__name { text-decoration: none; }
+	a.contributor__name:hover { color: var(--accent-deep); text-decoration: underline; }
+	.contributor__summary {
+		color: var(--slate-muted);
+		font-size: 0.85rem;
+	}
+</style>
