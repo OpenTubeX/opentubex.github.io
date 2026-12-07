@@ -53,18 +53,20 @@ const intros = {
 					<p class="contributor-group__intro">{intros[id]}</p>
 					<ul class="contributor-list">
 						{people.map((person) => {
-							const Name = person.url ? 'a' : 'span';
+							const Card = person.url ? 'a' : 'div';
 							return (
-								<li class="contributor">
-									{person.avatar ? (
-										<Image class="contributor__avatar" src={person.avatar} alt="" width={44} height={44} densities={[1, 1.5]} loading="lazy" />
-									) : (
-										<span class="contributor__avatar contributor__avatar--initial" aria-hidden="true">{person.name.match(/[\p{L}\p{N}]/u)?.[0]?.toUpperCase() ?? '?'}</span>
-									)}
-									<span class="contributor__text">
-										<Name class="contributor__name" href={person.url ?? undefined} rel={person.url ? 'noopener noreferrer' : undefined}>{person.name}</Name>
-										<span class="contributor__summary">{contributionSummary(id, person)}</span>
-									</span>
+								<li>
+									<Card class="contributor" href={person.url ?? undefined} rel={person.url ? 'noopener noreferrer' : undefined}>
+										{person.avatar ? (
+											<Image class="contributor__avatar" src={person.avatar} alt="" width={44} height={44} densities={[1, 1.5]} loading="lazy" />
+										) : (
+											<span class="contributor__avatar contributor__avatar--initial" aria-hidden="true">{person.name.match(/[\p{L}\p{N}]/u)?.[0]?.toUpperCase() ?? '?'}</span>
+										)}
+										<span class="contributor__text">
+											<span class="contributor__name">{person.name}</span>
+											<span class="contributor__summary">{contributionSummary(id, person)}</span>
+										</span>
+									</Card>
 								</li>
 							);
 						})}
@@ -135,7 +137,8 @@ const intros = {
 		border-radius: 0.75rem;
 		background: var(--format-bg);
 	}
-	.contributor:has(a:hover) { border-color: var(--accent-ring); }
+	a.contributor:hover { border-color: var(--accent-ring); }
+	a.contributor:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
 	.contributor__avatar {
 		flex: none;
 		width: 2.75rem;
@@ -162,8 +165,7 @@ const intros = {
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
-	a.contributor__name { text-decoration: none; }
-	a.contributor__name:hover { color: var(--accent-deep); text-decoration: underline; }
+	a.contributor:hover .contributor__name { color: var(--accent-deep); text-decoration: underline; }
 	.contributor__summary {
 		color: var(--slate-muted);
 		font-size: 0.85rem;
