@@ -1,4 +1,4 @@
-Last updated: December 3, 2026
+Last updated: December 7, 2026
 
 This policy explains how the OpenTubeX website, desktop app, and mobile app handle data. It does not cover independently operated services or websites that OpenTubeX links to.
 
@@ -23,12 +23,7 @@ When your browser requests a page, GitHub may process your IP address, browser a
 
 ### Third-party content
 
-The website serves its own fonts, scripts, styles, images, and videos. Two kinds of badges are the exception:
-
-- The package version badges on the downloads page load from the OpenTubeX badge service on Cloudflare Workers. Cloudflare processes these requests under the [Cloudflare Privacy Policy](https://www.cloudflare.com/policies/privacy/).
-- One changelog entry shows a Product Hunt badge with its current upvote count. Product Hunt processes these requests under its own privacy policy.
-
-When your browser loads a badge, Cloudflare or Product Hunt receives the same request information as GitHub.
+The website serves its own fonts, scripts, styles, images, and videos. The exception is the package version badges on the downloads page, which load from the OpenTubeX badge service on Cloudflare Workers. When your browser loads a badge, Cloudflare receives the same request information as GitHub and processes it under the [Cloudflare Privacy Policy](https://www.cloudflare.com/policies/privacy/).
 
 Following a link to GitHub, Crowdin, Fluxer, Matrix, or another external service sends a request to that service, and its own privacy policy applies.
 
@@ -145,6 +140,6 @@ HTTPS encrypts what you request and what you receive. Your DNS provider and netw
 
 ## Your rights and policy changes
 
-Depending on the law that applies to you, you can ask the operator to access, correct, delete, restrict, or transfer your personal data, or object to its processing. You can also complain to your local data protection authority. To make a request, email [Show email address](protected-email:5e.52.5a.5d.62.5g.31.5h.60.5a.64.52.54.67.37.5g.5h.56.5f.62.63.53.56.66.28.5g.60.58). For data held by GitHub, Cloudflare, Product Hunt, or an independently operated service, contact that provider.
+Depending on the law that applies to you, you can ask the operator to access, correct, delete, restrict, or transfer your personal data, or object to its processing. You can also complain to your local data protection authority. To make a request, email [Show email address](protected-email:5e.52.5a.5d.62.5g.31.5h.60.5a.64.52.54.67.37.5g.5h.56.5f.62.63.53.56.66.28.5g.60.58). For data held by GitHub, Cloudflare, or an independently operated service, contact that provider.
 
 This policy changes when the website, apps, or data practices change. The date at the top shows the latest version.

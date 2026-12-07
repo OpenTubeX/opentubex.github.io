@@ -9,7 +9,7 @@ import { toHtml } from 'hast-util-to-html';
 import sharp from 'sharp';
 import { visit } from 'unist-util-visit';
 
-// Other hosts stay remote, such as the Product Hunt badge with its live upvote count.
+// Images from other hosts stay remote.
 const ALLOWED_HOSTS = new Set([
 	'github.com',
 	'private-user-images.githubusercontent.com',
