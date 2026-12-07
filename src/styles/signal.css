@@ -208,6 +208,15 @@ body.signal-body {
 }
 
 .signal-body a { color: inherit; text-decoration: none; }
+/* Unstyled links in running text keep the accent link style, so new pages don't need their own rule.
+   Links with a class are left to their component. */
+.signal-body p a:where(:not([class])) {
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-link-underline);
+  text-underline-offset: 0.18em;
+}
+.signal-body p a:where(:not([class])):hover { color: var(--accent); }
 .signal-body img,
 .signal-body video.animation { display: block; max-width: 100%; height: auto; }
 .signal-body ul { list-style: none; }
