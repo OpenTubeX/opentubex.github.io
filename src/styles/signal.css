@@ -1189,8 +1189,8 @@ a.version-chip:hover .version-chip__dot {
   width: min(1120px, calc(100% - 2.5rem));
   margin-inline: auto;
   padding-block: 1.5rem;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
   justify-content: space-between;
   gap: 1.25rem 3rem;
   color: var(--slate);
@@ -3004,10 +3004,21 @@ a.version-chip:hover .version-chip__dot {
 }
 
 /* ——— Responsive ——— */
+/* The brand takes its own row so the link columns stay side by side. */
+@media (max-width: 62rem) {
+  .site-footer__inner {
+    grid-template-columns: repeat(3, auto);
+  }
+
+  .site-footer__about {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 40rem) {
   .site-footer__inner {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: 1fr;
+    justify-items: center;
     text-align: center;
   }
 

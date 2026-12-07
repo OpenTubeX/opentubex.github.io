@@ -173,12 +173,6 @@ const primaryNav = [
 							</a>
 						</li>
 						<li>
-							<a href="/contributors/" aria-current={active === 'contributors' ? 'page' : undefined}>
-								<Icon name="lucide:users" aria-hidden="true" />
-								Contributors
-							</a>
-						</li>
-						<li>
 							<a href="https://github.com/OpenTubeX/OpenTubeX" rel="noopener noreferrer">
 								<Icon name="lucide:star" aria-hidden="true" />
 								Star on GitHub
@@ -192,6 +186,29 @@ const primaryNav = [
 						</li>
 					</ul>
 				</div>
+				<nav class="site-footer__col" aria-labelledby="footer-community-heading">
+					<h2 id="footer-community-heading">Community</h2>
+					<ul>
+						<li>
+							<a href="/contributors/" aria-current={active === 'contributors' ? 'page' : undefined}>
+								<Icon name="lucide:users" aria-hidden="true" />
+								Contributors
+							</a>
+						</li>
+						<li>
+							<a href="https://fluxer.opentubex.org" rel="noopener noreferrer">
+								<Icon name="simple-icons:fluxer" aria-hidden="true" />
+								Fluxer
+							</a>
+						</li>
+						<li>
+							<a href="https://matrix.opentubex.org" rel="noopener noreferrer">
+								<Icon name="simple-icons:matrix" aria-hidden="true" />
+								Matrix
+							</a>
+						</li>
+					</ul>
+				</nav>
 				<nav class="site-footer__col" aria-labelledby="footer-legal-heading">
 					<h2 id="footer-legal-heading">Legal</h2>
 					<ul>
