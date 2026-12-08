@@ -32,10 +32,10 @@ OpenTubeX is not notarized by Apple. If the first launch is blocked, allow the a
 ## Linux
 
 1. Choose a package matching your distribution on the [Downloads page](/downloads/).
-2. Follow the linked repository instructions, or open a downloaded DEB/RPM with your distribution's package installer.
+2. Open the downloaded Flatpak install file, DEB, or RPM with your software store, such as GNOME Software or KDE Discover, or follow the terminal instructions. DEB and RPM packages add the OpenTubeX repository, so OpenTubeX updates through your normal package manager.
 3. Launch OpenTubeX from your application menu.
 
-For an AppImage, open the file's properties, allow it to run as a program, then launch it. For a portable archive, extract it first and run the included OpenTubeX executable. Repository installations are convenient when you want updates through your normal package manager.
+For an AppImage, open the file's properties, allow it to run as a program, then launch it. For a portable archive, extract it first and run the included OpenTubeX executable.
 
 ## Android
 

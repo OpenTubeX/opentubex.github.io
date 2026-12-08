@@ -22,6 +22,8 @@ import {
 	downloadGroups,
 	downloadServiceUrl,
 	flatparkSiteUrl,
+	flatpakNightlyRefUrl,
+	flatpakRefUrl,
 	flatpakSiteUrl,
 	fdroidNightlyUrl,
 	fdroidSiteUrl,
@@ -31,11 +33,14 @@ import {
 	obtainiumNightlyUrl,
 	obtainiumUrl,
 	nixRepositoryUrl,
+	opensuseNightlyOneClickUrl,
+	opensuseOneClickUrl,
 	releaseTag,
 	releaseVersion,
 	rpmRepositoryUrl,
 	sidestoreSiteUrl,
 	snapSiteUrl,
+	snapStoreAppUrl,
 } from '../data/release';
 
 // Applied before first paint: synced tabs fall back to the visitor's platform when no choice is remembered.
@@ -99,6 +104,15 @@ const aurTabs = [
 	{ id: 'yay', label: 'yay' },
 	{ id: 'shelly', label: 'shelly' },
 ];
+
+// Buttons that install through a software store instead of a terminal.
+const storeLink = (label: string, url: string, icon: string) => [{ label, url, icon, preferred: true }];
+const flatpakStoreLinks = storeLink('Install with a software store', flatpakRefUrl, 'simple-icons:flatpak');
+const flatpakNightlyStoreLinks = storeLink('Install nightly with a software store', flatpakNightlyRefUrl, 'simple-icons:flatpak');
+const opensuseStoreLinks = storeLink('1-Click Install with YaST', opensuseOneClickUrl, 'simple-icons:opensuse');
+const opensuseNightlyStoreLinks = storeLink('1-Click Install nightly with YaST', opensuseNightlyOneClickUrl, 'simple-icons:opensuse');
+const snapStoreLinks = storeLink('Open in a software store', snapStoreAppUrl, 'simple-icons:snapcraft');
+const asPreferred = (links: ReturnType<typeof files>) => links.map((link) => ({ ...link, preferred: true }));
 
 const nightlyLinuxTabs = linuxTabs.filter((tab) => tab.id !== 'nix' && tab.id !== 'portable');
 
@@ -312,8 +326,13 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 								<SignalTabs syncKey="package-platform" tabs={linuxTabs}>
 									<div slot="flatpak" id="install-flatpak">
 										<p class="pkg__body">
-											Add Flathub for the runtime and the <a href={flatpakSiteUrl} rel="noopener noreferrer">OpenTubeX Flatpak remote</a>, or
-											install through <a href={flatparkSiteUrl} rel="noopener noreferrer">Flatpark</a>.
+											Open the install file with GNOME Software, KDE Discover, or another software store. It adds the
+											{' '}<a href={flatpakSiteUrl} rel="noopener noreferrer">OpenTubeX Flatpak remote</a> and Flathub for the runtime, and
+											the store keeps OpenTubeX updated.
+										</p>
+										<DownloadLinks links={flatpakStoreLinks} label="Flatpak install file" />
+										<p class="pkg__body pkg__body--follow">
+											Or add the remotes from a terminal, or install through <a href={flatparkSiteUrl} rel="noopener noreferrer">Flatpark</a>:
 										</p>
 										<CmdCode code={flatpakCode} lang="shell" />
 										<a class="pkg__badge" href={flatparkSiteUrl} rel="noopener noreferrer">
@@ -323,28 +342,39 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 									</div>
 									<div slot="debian" id="install-apt">
 										<p class="pkg__body">
-											Add the signed <a href={aptRepositoryUrl} rel="noopener noreferrer">APT repository</a>, then install.
+											Download the package and open it with your software store, such as App Center or GNOME Software. It adds the
+											signed <a href={aptRepositoryUrl} rel="noopener noreferrer">APT repository</a>, so OpenTubeX updates with the rest
+											of your system. Most PCs use x64.
 										</p>
+										<DownloadLinks links={asPreferred(files('Ubuntu / Debian'))} label="Debian packages" />
+										<p class="pkg__body pkg__body--follow">Or add the repository from a terminal, then install:</p>
 										<CmdCode code={aptCode} lang="shell" />
-										<MoreDownloads links={files('Ubuntu / Debian')} label="Debian packages" summary="Standalone .deb packages" />
 									</div>
 									<div slot="fedora" id="install-rpm">
 										<p class="pkg__body">
-											Enable the official <a href={coprRepositoryUrl} rel="noopener noreferrer">COPR</a>, then install.
+											Download the package and open it with your software store, such as GNOME Software or KDE Discover. It adds the
+											signed <a href={rpmRepositoryUrl} rel="noopener noreferrer">RPM repository</a>, so OpenTubeX updates with the rest
+											of your system. Most PCs use x64.
+										</p>
+										<DownloadLinks links={asPreferred(files('Fedora / Red Hat'))} label="Fedora packages" />
+										<p class="pkg__body pkg__body--follow">
+											Or enable the official <a href={coprRepositoryUrl} rel="noopener noreferrer">COPR</a> from a terminal, then install:
 										</p>
 										<CmdCode code={coprCode} lang="shell" />
-										<p class="pkg__body pkg__body--follow">
-											Or use the signed <a href={rpmRepositoryUrl} rel="noopener noreferrer">OpenTubeX-hosted RPM repository</a>:
-										</p>
+										<p class="pkg__body pkg__body--follow">Or add the RPM repository from a terminal:</p>
 										<CmdCode code={rpmCode} lang="shell" />
-										<MoreDownloads links={files('Fedora / Red Hat')} label="Fedora packages" summary="Standalone .rpm packages" />
 									</div>
 									<div slot="opensuse" id="install-opensuse">
 										<p class="pkg__body">
-											Add the signed <a href={rpmRepositoryUrl} rel="noopener noreferrer">RPM repository</a>, then install.
+											On Tumbleweed and Leap 15, 1-Click Install adds the signed
+											{' '}<a href={rpmRepositoryUrl} rel="noopener noreferrer">RPM repository</a> and installs OpenTubeX through YaST.
 										</p>
+										<DownloadLinks links={opensuseStoreLinks} label="openSUSE 1-Click Install" />
+										<p class="pkg__body pkg__body--follow">Or add the repository from a terminal, then install:</p>
 										<CmdCode code={opensuseCode} lang="shell" />
-										<MoreDownloads links={files('openSUSE')} label="openSUSE packages" summary="Standalone .rpm packages" />
+										<MoreDownloads links={files('openSUSE')} label="openSUSE packages" summary="RPM packages">
+											<p class="pkg__body">Installing one of these packages also adds the RPM repository.</p>
+										</MoreDownloads>
 									</div>
 									<div slot="arch" id="install-arch">
 										<p class="pkg__body">
@@ -387,8 +417,10 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 									</div>
 									<div slot="snap" id="install-snap">
 										<p class="pkg__body">
-											Install OpenTubeX from the beta channel in the <a href={snapSiteUrl} rel="noopener noreferrer">Snap Store</a>.
+											Install OpenTubeX from the beta channel in the <a href={snapSiteUrl} rel="noopener noreferrer">Snap Store</a>,
+											with App Center or another software store that supports Snap, or from a terminal.
 										</p>
+										<DownloadLinks links={snapStoreLinks} label="Snap Store" />
 										<CmdCode code={snapCode} lang="shell" title="New installation" />
 										<p class="pkg__body pkg__body--follow">
 											If you previously installed a downloaded <code>.snap</code> file, switch it to Store-managed updates:
@@ -560,7 +592,9 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 									<div slot="linux">
 										<SignalTabs syncKey="package-platform" tabs={nightlyLinuxTabs}>
 											<div slot="flatpak">
-												<p class="pkg__body">Add the Flathub and OpenTubeX remotes and install the nightly branch:</p>
+												<p class="pkg__body">Open the nightly install file with a software store:</p>
+												<DownloadLinks links={flatpakNightlyStoreLinks} label="Flatpak nightly install file" />
+												<p class="pkg__body pkg__body--follow">Or add the Flathub and OpenTubeX remotes from a terminal and install the nightly branch:</p>
 												<CmdCode code={flatpakNightlyCode} lang="shell" />
 											</div>
 											<div slot="debian">
@@ -572,7 +606,9 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 												<CmdCode code={fedoraNightlyCode} lang="shell" />
 											</div>
 											<div slot="opensuse">
-												<p class="pkg__body">Add the nightly RPM repository:</p>
+												<p class="pkg__body">Add the nightly RPM repository with 1-Click Install:</p>
+												<DownloadLinks links={opensuseNightlyStoreLinks} label="openSUSE nightly 1-Click Install" />
+												<p class="pkg__body pkg__body--follow">Or add it from a terminal:</p>
 												<CmdCode code={opensuseNightlyCode} lang="shell" />
 											</div>
 											<div slot="arch">
@@ -609,7 +645,11 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 												</SignalTabs>
 											</div>
 											<div slot="snap">
-												<p class="pkg__body">Install the latest build from the <code>edge</code> channel:</p>
+												<p class="pkg__body">
+													Install the latest build from the <code>edge</code> channel. In a software store, choose <code>latest/edge</code>
+													before installing.
+												</p>
+												<DownloadLinks links={snapStoreLinks} label="Snap Store" />
 												<CmdCode code={snapNightlyCode} lang="shell" title="New installation" />
 												<p class="pkg__body pkg__body--follow">Switch an existing Snap Store installation:</p>
 												<CmdCode code={snapNightlyRefreshCode} lang="shell" title="Existing Store installation" />
