@@ -12,7 +12,7 @@ const { links, label } = Astro.props;
 <ul class="format-list" aria-label={label}>
 	{links.map((link) => (
 		<li>
-			<a href={link.url} class:list={[{ 'is-preferred': link.preferred }]} rel={link.isExternal ? 'noopener noreferrer' : undefined}>
+			<a href={link.url} rel={link.isExternal ? 'noopener noreferrer' : undefined}>
 				<Icon name={link.icon} aria-hidden="true" />
 				{link.label}
 			</a>

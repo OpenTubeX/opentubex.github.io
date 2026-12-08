@@ -1799,23 +1799,6 @@ a.version-chip:hover .version-chip__dot {
   background: var(--white);
 }
 
-.format-list a.is-preferred {
-  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
-  color: var(--accent-deep);
-}
-
-.format-list a.is-preferred svg {
-  opacity: 1;
-  color: var(--accent);
-}
-
-.format-list a.is-preferred:hover {
-  background: color-mix(in srgb, var(--accent) 28%, var(--surface));
-  border-color: var(--accent);
-  color: var(--ink);
-}
-
 .pkg-list {
   display: flex;
   flex-direction: column;

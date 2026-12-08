@@ -622,13 +622,13 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 										<p class="pkg__body">Install and update the Android nightly through F-Droid or Obtainium. F-Droid also lists OpenTubeX Nightly Lite.</p>
 										<ul class="format-list" aria-label="Android nightly install links">
 											<li>
-												<a class="is-preferred" href={fdroidNightlyUrl} rel="noopener noreferrer">
+												<a href={fdroidNightlyUrl} rel="noopener noreferrer">
 													<Icon name="simple-icons:fdroid" aria-hidden="true" />
 													Install nightly with F-Droid
 												</a>
 											</li>
 											<li>
-												<a class="is-preferred" href={obtainiumNightlyUrl} rel="noopener noreferrer">
+												<a href={obtainiumNightlyUrl} rel="noopener noreferrer">
 													<Icon name="lucide:package-check" aria-hidden="true" />
 													Install nightly with Obtainium
 												</a>
@@ -648,7 +648,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 											Stable and nightly install as separate apps with independent settings and libraries.
 										</p>
 										<DownloadLinks
-											links={[{ label: 'Add to SideStore', url: sidestoreSiteUrl, icon: 'sidestore', preferred: true }]}
+											links={[{ label: 'Add to SideStore', url: sidestoreSiteUrl, icon: 'sidestore' }]}
 											label="iOS nightly install links"
 										/>
 										<p class="pkg__body pkg__body--follow">
