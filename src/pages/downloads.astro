@@ -106,13 +106,12 @@ const aurTabs = [
 ];
 
 // Buttons that install through a software store instead of a terminal.
-const storeLink = (label: string, url: string, icon: string) => [{ label, url, icon, preferred: true }];
+const storeLink = (label: string, url: string, icon: string) => [{ label, url, icon }];
 const flatpakStoreLinks = storeLink('Install with a software store', flatpakRefUrl, 'simple-icons:flatpak');
 const flatpakNightlyStoreLinks = storeLink('Install nightly with a software store', flatpakNightlyRefUrl, 'simple-icons:flatpak');
 const opensuseStoreLinks = storeLink('1-Click Install with YaST', opensuseOneClickUrl, 'simple-icons:opensuse');
 const opensuseNightlyStoreLinks = storeLink('1-Click Install nightly with YaST', opensuseNightlyOneClickUrl, 'simple-icons:opensuse');
 const snapStoreLinks = storeLink('Open in a software store', snapStoreAppUrl, 'simple-icons:snapcraft');
-const asPreferred = (links: ReturnType<typeof files>) => links.map((link) => ({ ...link, preferred: true }));
 
 const nightlyLinuxTabs = linuxTabs.filter((tab) => tab.id !== 'nix' && tab.id !== 'portable');
 
@@ -346,7 +345,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 											signed <a href={aptRepositoryUrl} rel="noopener noreferrer">APT repository</a>, so OpenTubeX updates with the rest
 											of your system. Most PCs use x64.
 										</p>
-										<DownloadLinks links={asPreferred(files('Ubuntu / Debian'))} label="Debian packages" />
+										<DownloadLinks links={files('Ubuntu / Debian')} label="Debian packages" />
 										<p class="pkg__body pkg__body--follow">Or add the repository from a terminal, then install:</p>
 										<CmdCode code={aptCode} lang="shell" />
 									</div>
@@ -356,7 +355,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 											signed <a href={rpmRepositoryUrl} rel="noopener noreferrer">RPM repository</a>, so OpenTubeX updates with the rest
 											of your system. Most PCs use x64.
 										</p>
-										<DownloadLinks links={asPreferred(files('Fedora / Red Hat'))} label="Fedora packages" />
+										<DownloadLinks links={files('Fedora / Red Hat')} label="Fedora packages" />
 										<p class="pkg__body pkg__body--follow">
 											Or enable the official <a href={coprRepositoryUrl} rel="noopener noreferrer">COPR</a> from a terminal, then install:
 										</p>
