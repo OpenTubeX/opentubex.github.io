@@ -82,13 +82,13 @@ export const downloadGroups: DownloadGroup[] = [
 		icon: 'simple-icons:windows',
 		links: [
 			{
-				label: '.exe installer (x64)',
+				label: 'Download for most PCs (x64)',
 				url: downloadUrl(`opentubex-${releaseVersion}-beta-setup-x64.exe`),
 				icon: 'lucide:package',
 				preferred: true,
 			},
 			{
-				label: '.exe installer (arm64)',
+				label: 'Download for Arm PCs (arm64)',
 				url: downloadUrl(`opentubex-${releaseVersion}-beta-setup-arm64.exe`),
 				icon: 'lucide:package',
 				preferred: true,
@@ -120,13 +120,13 @@ export const downloadGroups: DownloadGroup[] = [
 		icon: 'simple-icons:apple',
 		links: [
 			{
-				label: '.dmg (Apple silicon)',
+				label: 'Download for Apple silicon Macs',
 				url: downloadUrl(`opentubex-${releaseVersion}-beta-mac-arm64.dmg`),
 				icon: 'lucide:hard-drive',
 				preferred: true,
 			},
 			{
-				label: '.dmg (Intel)',
+				label: 'Download for Intel Macs',
 				url: downloadUrl(`opentubex-${releaseVersion}-beta-mac-x64.dmg`),
 				icon: 'lucide:hard-drive',
 				preferred: true,
@@ -452,9 +452,9 @@ export type CpuArchitecture = 'arm' | 'x86' | null;
 /** The single file the hero button downloads, or undefined when the visitor should choose. */
 export function recommendedDownload(os: string | null, arch: CpuArchitecture): DownloadLink | undefined {
 	const labels: Record<string, string> = {
-		Windows: arch === 'arm' ? '.exe installer (arm64)' : '.exe installer (x64)',
+		Windows: arch === 'arm' ? 'Download for Arm PCs (arm64)' : 'Download for most PCs (x64)',
 		// Safari and Firefox do not expose the CPU; current Macs use Apple silicon.
-		macOS: arch === 'x86' ? '.dmg (Intel)' : '.dmg (Apple silicon)',
+		macOS: arch === 'x86' ? 'Download for Intel Macs' : 'Download for Apple silicon Macs',
 	};
 	if (!os || !labels[os]) return undefined;
 	return downloadGroups.find(({ title }) => title === os)?.links.find(({ label }) => label === labels[os]);
