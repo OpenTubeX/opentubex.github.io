@@ -21,19 +21,21 @@ Read the **Privacy policy for this server** link when available. The OpenTubeX [
 
 1. Open **Settings → Accounts & sync → Sync** and turn on **Enable sync**.
 2. Enter or select the **Sync server URL** and wait for the server check.
-3. Enter your **Username** and account **Password**. Also enter a separate **Privacy passphrase**. Use the same privacy passphrase when signing in to an existing account.
-4. Choose **Register** to create an account if the server allows registration, or **Log in** for an existing account.
+3. Choose the **Register** tab to create an account if the server allows registration, or the **Log in** tab for an existing account.
+4. Enter your **Username** and account **Password**.
+   - To register, choose **Register**. OpenTubeX shows a 12-word recovery phrase, which is your privacy passphrase. Write it down, then enter the words it asks for to confirm. Choose **Use custom passphrase instead** to pick your own.
+   - To log in, also enter your recovery phrase or custom passphrase in **Privacy passphrase**, then choose **Log in**.
 5. Check the connection and privacy status, then review the categories described below. Use **Sync now** and wait for synchronization to finish before pairing another device.
 
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/sync-setup-dark.webp" type="image/webp" />
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/sync-setup-light.webp" type="image/webp" />
-  <img src="/docs-images/sync-setup-light.webp" alt="Sync settings with Enable sync, Sync server URL, Username, Password, and a separate Privacy passphrase field." width="1280" height="820" loading="lazy" decoding="async" />
+  <img src="/docs-images/sync-setup-light.webp" alt="Sync settings with Enable sync, the Log in and Register tabs, Sync server URL, Username, and Password." width="1280" height="820" loading="lazy" decoding="async" />
 </picture>
 
 *Connect in Settings → Accounts & sync → Sync. The server address shown is an example, not a public sync service.*
 
-Keep the privacy passphrase somewhere private that you can recover independently of the app. Your account password authenticates you to the server; the privacy passphrase unlocks encrypted data. Changing the account password does not recover a lost privacy passphrase. If you lose the passphrase and no connected device retains the privacy key, the encrypted data cannot be recovered from the server.
+Keep the recovery phrase or privacy passphrase somewhere private that you can recover independently of the app. Your account password authenticates you to the server; the privacy passphrase unlocks encrypted data. Changing the account password does not recover a lost privacy passphrase. If you lose the passphrase and no connected device retains the privacy key, the encrypted data cannot be recovered from the server.
 
 ## Choose what to sync
 
