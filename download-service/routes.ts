@@ -39,6 +39,12 @@ for (const arch of ['x64', 'arm64']) {
 
 add('/linux/pacman-x64', '-amd64.pacman');
 add('/ios/ipa-unsigned', '-ios-unsigned.ipa', 'OpenTubeX', 'opentubex-', 'plain');
+add('/tvos/ipa-unsigned', '-tvos-unsigned.ipa', 'OpenTubeX', 'opentubex-', 'plain');
+// The Local API extension's file name has no version.
+downloadRoutes.set('/browser-extension/zip', {
+	repository: 'OpenTubeX/OpenTubeX',
+	assetName: () => 'opentubex-local-api-extension.zip',
+});
 add('/android/apk-universal', '.apk', 'OpenTubeX', 'org.opentubex.app-');
 add('/android/apk-lite-universal', '-lite.apk', 'OpenTubeX', 'org.opentubex.app-');
 for (const arch of ['arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64']) {

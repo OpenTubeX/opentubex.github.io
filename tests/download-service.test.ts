@@ -37,7 +37,8 @@ function fixture(tag = 'v0.36.1-beta') {
 }
 
 test('every direct package on the website has exactly one stable route', () => {
-	const covered = new Set<string>();
+	// The downloads page doesn't offer these files directly.
+	const covered = new Set(['/tvos/ipa-unsigned', '/browser-extension/zip']);
 	for (const link of downloadGroups.flatMap(({ links }) => links)) {
 		const match = link.url.match(/^https:\/\/github.com\/(OpenTubeX\/[^/]+)\/releases\/download\/([^/]+)\/(.+)$/);
 		if (!match) continue;
@@ -66,6 +67,8 @@ test.each([
 	['/android/apk-universal', 'org.opentubex.app-1.0.0.apk'],
 	['/android/apk-lite-arm64-v8a', 'org.opentubex.app-1.0.0-lite-arm64-v8a.apk'],
 	['/ios/ipa-unsigned', 'opentubex-1.0.0-ios-unsigned.ipa'],
+	['/tvos/ipa-unsigned', 'opentubex-1.0.0-tvos-unsigned.ipa'],
+	['/browser-extension/zip', 'opentubex-local-api-extension.zip'],
 ])('accepts release names after beta ends: %s', async (path, name) => {
 	expect((await fixture('v1.0.0').request(path)).headers.get('Location')).toEndWith(`/v1.0.0/${name}`);
 });

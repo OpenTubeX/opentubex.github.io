@@ -6,6 +6,8 @@ const platforms = [
 	['macos', 'macOS'],
 	['android', 'Android'],
 	['ios', 'iOS / iPadOS'],
+	['tvos', 'Apple TV'],
+	['browser-extension', 'Local API browser extension'],
 ];
 const baseUrl = 'https://download.opentubex.org';
 
