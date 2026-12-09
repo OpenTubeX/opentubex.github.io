@@ -178,8 +178,8 @@ dub in one you read. With the Local API, **Content language** chooses the
 language of YouTube's translations.
 
 Translate comments, video and channel descriptions, and community posts in
-other languages into the app language. Turn each on or off in the Translation
-section of General settings.
+other languages into the app language with a button, or automatically. Choose
+which of them to translate in the Translation section of General settings.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/fde70fa0-e223-4077-b521-3fecf9f9e3e5">
@@ -267,7 +267,13 @@ starts it. When autoplay is off, finished videos show a darkened poster with up
 to six recommended videos if recommendations are enabled and **Hide end-screen
 recommendations** is off in Focus settings.
 
+In playlists and the watch queue, turn on **Show Up Next before videos end** in
+Player settings to get a card with the next video as soon as the end screen or
+outro begins.
+
 ![Autoplay preview and countdown](https://github.com/user-attachments/assets/4765609c-aa89-4620-8918-1525cba44bd6)
+
+<img width="533" height="300" style="max-width: min(100%, 533px); height: auto;" loading="lazy" decoding="async" alt="Up Next card in the player during a playlist video's end screen" src="https://github.com/user-attachments/assets/958afefc-6788-42f5-85e8-188ecd467f19">
 
 ### Playback speed controls
 
@@ -507,6 +513,11 @@ subscriptions; paste a channel's address into its search field to follow it.
 You can get a notification when a Twitch channel goes live. Following other
 platforms needs yt-dlp, so the web app and OpenTubeX Lite stay YouTube-only.
 
+Choose the platforms you use in the new-user tutorial or with **Platforms you
+use** in General settings. The others disappear from search, the Channels page
+and the navigation, and the channels you follow on them come back when you turn
+them on again.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/80cffe1d-e3c0-4de4-8fcc-4ad1e0d25d96">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/56f6a3df-b13c-4781-a6b6-c1ff42b97843">
@@ -532,7 +543,11 @@ Sign in to Twitch in **Accounts & sync** settings to chat, keep the channels you
 follow in sync, earn channel points and spend them on rewards, keep your watch
 streaks, and watch in qualities Twitch only offers signed-in viewers, such as
 1440p. Chat can show badges and emotes from Twitch, BetterTTV, FrankerFaceZ and
-7TV, with an emote picker for your messages. Available on desktop and in the
+7TV, with an emote picker for your messages. Signed in, chat starts with the
+recent messages and highlights the ones meant for you, and you can reply, open
+reply threads, and pick people to mention after typing @. Live streams show
+their title, uptime, category and viewers, and chats that several streams share
+show which channel each message was sent in. Available on desktop and in the
 mobile apps.
 
 <picture>
@@ -555,9 +570,10 @@ from [RSSHub](https://docs.rsshub.app/), pick an instance, a service and a
 username instead of writing the address yourself. Find podcasts in the Apple
 Podcasts directory, and import or export your feeds as OPML. Feeds refresh
 automatically and together with your subscriptions, new items appear in the New
-feed, and seen marks sync between your devices. Play episodes with their title
-and cover, add them to the watch queue, mark them as watched, download them, or
-copy their link from their context menu.
+feed, and seen marks sync between your devices. Pick a single feed from the
+filter in the RSS tab's header to see only its items. Play episodes with their
+title and cover, add them to the watch queue, mark them as watched, download
+them, or copy their link from their context menu.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/b7259fb2-fb84-4982-9229-d24a311de2d3">
@@ -695,6 +711,31 @@ off for single channels.
   <img width="700" height="241" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Removed Videos page listing a private, a deleted, and an unlisted video" src="https://github.com/user-attachments/assets/d79d0d6d-26f8-48b1-a61d-45a975f4ea64">
 </picture>
 
+### Saved channels and inactive channels
+
+Turn on **Save channel data** in the Advanced section of Subscription settings
+to keep the YouTube channels, playlists and feeds you load on your device. When
+a channel can't load, for example offline, its page shows the saved copy, and
+the command palette finds videos from your subscribed channels. Another switch
+saves all subscribed channels slowly in the background. On every channel page,
+sort search results by date and search the channel's playlists and posts.
+
+The Channels page can sort channels by their last upload and show only the ones
+without uploads for a chosen time, including channels on other platforms and
+RSS feeds. An optional notification tells you when they go quiet.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/fa5ec29f-0a50-401e-bf8e-c57afdca5b01">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/65d1a5ad-17c2-40b2-9163-0bf036c33200">
+  <img width="506" height="300" style="max-width: min(100%, 506px); height: auto;" loading="lazy" decoding="async" alt="Channel page showing its saved copy with a Retry button" src="https://github.com/user-attachments/assets/fa5ec29f-0a50-401e-bf8e-c57afdca5b01">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/8f03880f-f45f-44b2-a1af-319b63c36692">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/f087ea25-f27c-4321-bbb0-b0be5f2c1150">
+  <img width="700" height="279" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Channel list sorted by last upload with an activity filter" src="https://github.com/user-attachments/assets/8f03880f-f45f-44b2-a1af-319b63c36692">
+</picture>
+
 ### Watch history
 
 Find watched videos by date range or channel alongside text search. Filters
@@ -816,10 +857,18 @@ audio only, or remove each video from the playlist once you've watched it, at
 the playlist's own watched threshold if you like. These options sync to your
 other devices.
 
-Pin playlists to the top of the Playlists page from their context menu, or
-arrange Your Playlists in a custom order with drag and drop. Reorder playlists
-and their videos with the arrow keys. Each playlist remembers its own sort
-order, and encrypted sync carries it to your other devices.
+Sort playlists into groups and switch the Playlists page between all
+playlists, one group, or the ones in no group. Pin playlists to the top of the
+Playlists page from their context menu, or arrange Your Playlists in a custom
+order with drag and drop. Reorder playlists and their videos with the arrow
+keys. Each playlist remembers its own sort order, and encrypted sync carries it
+to your other devices.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/c3de3651-6573-4b53-9c41-830ffc93db6b">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/1923e4c9-cf0d-4377-a0f7-5ce2eeac2bce">
+  <img width="659" height="300" style="max-width: min(100%, 659px); height: auto;" loading="lazy" decoding="async" alt="The Playlists page with group chips above the playlists" src="https://github.com/user-attachments/assets/c3de3651-6573-4b53-9c41-830ffc93db6b">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/964b6069-1d8d-4897-b3c6-44d98f71eef9">
@@ -935,7 +984,8 @@ video to the quick-bookmark playlist or remove it, or <kbd>Shift</kbd> +
 ### Digital Wellbeing
 
 The Digital wellbeing tab in Focus settings sets daily limits for watch time
-and Shorts, reminds you to take breaks, and has a bedtime reminder that can
+and Shorts, which can pause playback or only start videos that fit in the time
+left, reminds you to take breaks, and has a bedtime reminder that can
 silence upload notifications, and can be skipped for one night. Grayscale
 mode shows the app in shades of gray, always or only during bedtime, and can
 apply to videos and images only so the interface keeps its colors, optionally
@@ -1032,8 +1082,9 @@ its card.
 
 Press <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>K</kbd> to search app actions,
 settings, and individual videos from your history, playlists, downloads, and
-watch queue. Video results show their source and open the matching playlist,
-download, or queue entry. This library search stays on your device.
+watch queue, and with **Save channel data** on, from your subscribed channels.
+Video results show their source and open the matching playlist, download, or
+queue entry. This library search stays on your device.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/f1736f1a-998c-487e-b943-c95be078b0ad">
@@ -1813,9 +1864,11 @@ or screen lock when you return to OpenTubeX.
 
 OpenTubeX runs on Android TV and Google TV with a layout made for the remote: a
 navigation rail, rows of large cards, and fullscreen playback with what plays
-next. Holding the center button opens menus. An experimental Apple TV app
-pairs with a device that already syncs to bring over your subscriptions,
-history and playlists, then browses, searches and plays videos with captions.
+next. Holding the center button opens menus. TV boxes that run regular
+Android switch to this layout once you press the remote's arrow keys. An
+experimental Apple TV app pairs with a device that already syncs to bring over
+your subscriptions, history and playlists, then browses, searches and plays
+videos with captions.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/3810984b-9107-4463-8a36-23f1b95cacb8">
