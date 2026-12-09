@@ -7,11 +7,11 @@ icon: lucide:refresh-cw
 
 Sync shares selected library data between your OpenTubeX installations. [Export your library](/docs/importing/#back-up-your-library) before connecting devices or changing your setup. Sync can propagate changes and deletions; keep a separate backup.
 
-See the [device sync comparison](/compare/#sync).
+See the [device sync comparison](/compare/).
 
 ## Choose a server
 
-Sync is end-to-end encrypted. The app encrypts synced data on your device before uploading it, and only your devices hold the key. The server still receives account and connection metadata.
+With servers that support enhanced privacy, such as the OpenTubeX server, sync is end-to-end encrypted. The app encrypts synced data on your device before uploading it, and only your devices hold the key. The server still receives account and connection metadata. Servers without enhanced privacy, such as LibreTube sync servers, show a warning and store synced data that their operator can read.
 
 OpenTubeX uses its public sync server by default. You can also [self-host the sync server](https://github.com/OpenTubeX/sync-server).
 
@@ -19,12 +19,13 @@ Read the **Privacy policy for this server** link when available. The OpenTubeX [
 
 ## Connect your first device
 
-1. Open **Settings → Accounts & sync → Sync** and turn on **Enable sync**.
+1. Open **Settings → Accounts & sync → Sync** (**Settings → Sync** in the web app) and turn on **Enable sync**.
 2. Enter or select the **Sync server URL** and wait for the server check.
 3. Choose the **Register** tab to create an account if the server allows registration, or the **Log in** tab for an existing account.
 4. Enter your **Username** and account **Password**.
    - To register, choose **Register**. OpenTubeX shows a 12-word recovery phrase, which is your privacy passphrase. Write it down, then enter the words it asks for to confirm. Choose **Use custom passphrase instead** to pick your own.
    - To log in, also enter your recovery phrase or custom passphrase in **Privacy passphrase**, then choose **Log in**.
+   - If the server offers single sign-on, you can choose **Log in with …** or **Register with …** instead of entering a username and password, and finish in your browser. Logging in this way still needs your recovery phrase or custom passphrase.
 5. Check the connection and privacy status, then review the categories described below. Use **Sync now** and wait for synchronization to finish before pairing another device.
 
 <picture>
@@ -39,11 +40,9 @@ Keep the recovery phrase or privacy passphrase somewhere private that you can re
 
 ## Choose what to sync
 
-In **Settings → Accounts & sync → Sync**, review **Subscriptions**, **Playlists**, **History**, **Upcoming reminders**, **Profiles**, **Open tabs and session**, and **Settings**. Settings sync does not transfer every device-specific preference or credential. To keep one setting different on this device, select the link icon next to it, labeled **Stop syncing this setting**. Select it again to resume syncing that setting.
+In **Settings → Accounts & sync → Sync**, review **Subscriptions**, **Playlists**, **History**, **Watch stats**, **Upcoming reminders**, **Notifications**, **Profiles**, **Open tabs and session**, and **Settings**. **Watch stats** syncs separately from **History**, and **Notifications** syncs which notifications you read, removed, or cleared. Settings sync does not transfer every device-specific preference or credential. To keep one setting different on this device, select the link icon next to it, labeled **Stop syncing this setting**. Select it again to resume syncing that setting.
 
 Each device keeps its own open tab set by default, including devices of the same type. Enabling **Use one shared tab set across devices** makes the current device's tabs the shared set. Other devices replace their open tabs with that set when they sync; tabs from different devices are not combined.
-
-**Watch stats** sync is enabled by default; turn it off to keep statistics on the device. It is separate from the **History** toggle.
 
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/sync-categories-dark.webp" type="image/webp" />
@@ -53,7 +52,7 @@ Each device keeps its own open tab set by default, including devices of the same
 
 *Choose categories separately. This example account keeps automatic sync and shared tabs off.*
 
-Use **Sync now** for a manual sync, or enable **Sync automatically**. If the app stops synchronization to prevent data loss, review the proposed deletions before allowing it to continue.
+**Sync automatically** is on by default. Use **Sync now** to sync right away. If the app stops synchronization to prevent data loss, review the proposed deletions before allowing it to continue.
 
 ## Pair another device
 
@@ -83,6 +82,7 @@ You can also sign in on the second device with the same server, username, accoun
 
 - **Account activity** in **Settings → Accounts & sync → Sync** lists recent changes from your devices, such as a changed setting or a video added to a playlist.
 - To continue a video elsewhere, choose **Open on another device** in its menu. Offline devices receive it when they reconnect, for up to 24 hours.
+- With **Open tabs and session** on, **Tabs from other devices** in the Tab Organizer, or in the tab switcher on phones, lists the open tabs of your other devices. Choose **Open all tabs** to open a device's tabs here.
 
 ## Manage devices and your password
 
@@ -92,4 +92,4 @@ You can also sign in on the second device with the same server, username, accoun
 
 ## Disconnect or remove the account
 
-Use **Disconnect** to disconnect this installation. **Delete sync account** permanently removes the server account and its stored data, while leaving the current device's local OpenTubeX data in place. It asks for your account password. Read the confirmation and keep your exports before deleting the account.
+Use **Disconnect** to disconnect this installation. **Delete sync account** permanently removes the server account and its stored data, while leaving the current device's local OpenTubeX data in place. It asks for your account password, or for single sign-on accounts, opens your browser to confirm. Read the confirmation and keep your exports before deleting the account.

@@ -15,17 +15,19 @@ icon: lucide:bug
 
 For buffering, try a lower quality in the player. With the Local API, **Always use backup media server** in **Settings → Advanced → Providers** can help when YouTube's assigned server is slow. If you use a proxy or an alternative provider, check whether the problem also happens without that configuration. Note which setting made a difference.
 
-If search and channel pages work but videos fail, OpenTubeX already tries the other [stream extraction method](/docs/providers/#choose-a-stream-extraction-method) by default. The error message also offers **Retry with built-in extraction** or **Retry with yt-dlp extraction**. Include the failing method in your report. To keep a recovery error on screen instead of a brief notification, turn on **Settings → Playback → Pause after playback errors**.
+If search and channel pages work but videos fail, OpenTubeX already tries the other [stream extraction method](/docs/providers/#choose-a-stream-extraction-method) by default (not in OpenTubeX Lite or the web app). The error message also offers **Retry with built-in extraction** or **Retry with yt-dlp extraction**. Include the failing method in your report. To keep a recovery error on screen instead of a brief notification, turn on **Settings → Playback → Pause after playback errors**.
 
-If the error says YouTube has blocked your IP address, switch to a different VPN or proxy, or try another [provider](/docs/providers/).
+If the error says YouTube has blocked your IP address, switch to a different VPN or proxy, or try another [provider](/docs/providers/). If you are signed in to a YouTube account with the Local API, you can also choose **Retry with YouTube account**.
 
 ### Age-restricted or members-only videos
 
-Age-restricted videos need an age-verified Google account. Members-only videos need a Google account with an active membership to the channel. On desktop and Android, configure cookies under **Settings → Advanced → External software → yt-dlp cookies**, then choose **Try with configured cookies** on the video. Using yt-dlp with a Google account can lead to restrictions on that account.
+Age-restricted videos need an age-verified Google account. With the Local API, sign in under **Settings → Accounts & sync → YouTube account**, then choose **Retry with YouTube account** on the video, or turn on **Automatically play blocked videos with this account** to skip that step.
+
+Members-only videos need a Google account with an active membership to the channel. For them, or as an alternative for age-restricted videos on desktop and Android (not OpenTubeX Lite), configure cookies under **Settings → Advanced → External software → yt-dlp cookies**, then choose **Try with configured cookies** on the video. Using yt-dlp with a Google account can lead to restrictions on that account.
 
 ## Imports or subscriptions look incomplete
 
-1. Check the active profile and try **All Channels**.
+1. Check the active profile and try **All Channels**. A separate profile keeps its channels and imports to itself, so switch to it if you use one.
 2. Review feed filters and refresh the subscription feed.
 3. For an import, check the success or skipped-item message and confirm that you used a [supported format](/docs/importing/).
 4. Keep the original export so you can retry or investigate missing entries.
@@ -75,7 +77,7 @@ Before reinstalling or clearing storage, [export your data](/docs/importing/#bac
 
 1. Search the [OpenTubeX issue tracker](https://github.com/OpenTubeX/OpenTubeX/issues) for your error or symptoms.
 2. If no existing issue matches, select **New issue** and use the bug-report template.
-3. Include the OpenTubeX version, operating system/version, installation method, and whether you use a regular release or nightly build. For mobile apps, include the device model.
+3. Include the OpenTubeX version, operating system/version, installation method, processor architecture, primary API, stream extraction method, and whether you use a regular release or nightly build. For mobile apps, include the device model.
 4. Write numbered steps that reproduce the problem, what you expected, and what happened instead. Include the affected video URL if it is public and relevant.
 5. Copy the exact error text and attach a screenshot or short recording if it explains the problem. Mention any settings changes or workarounds you tested.
 6. For problems that are hard to describe, turn on **Settings → Advanced → System → Diagnostics → Enable diagnostic logging**, reproduce the problem, then choose **Copy report** or **Save report** and attach it.

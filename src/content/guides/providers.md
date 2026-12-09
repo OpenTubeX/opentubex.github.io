@@ -23,6 +23,8 @@ Neither option requires you to transfer your local subscriptions to a YouTube ac
 4. If choosing Invidious, review **Invidious instance** and select the server you intend to use. If choosing Yattee Server, enter your server's details as described in [Use your own Yattee server](/docs/yattee-server/).
 5. Retry the same search or video to check the change.
 
+In the web demo, **Local API** is only offered when the [OpenTubeX Local API extension](/docs/self-hosting/#use-the-local-api) is installed. Without it, OpenTubeX uses Invidious or Yattee Server, and fallback and **Trending** are unavailable.
+
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/providers-dark.webp" type="image/webp" />
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/providers-light.webp" type="image/webp" />
@@ -41,8 +43,8 @@ In **Settings → Advanced → Providers → Video and metadata providers**, fin
 
 | Method | When to use it |
 | --- | --- |
-| Built-in | Use the app's included stream extraction. It can rewind live streams and premieres, except streams with live captions and some others, which play at the live edge without seeking. |
-| yt-dlp | Use yt-dlp for stream extraction, including seeking in live streams and premieres when YouTube provides a rewindable stream. It must be available, and videos may take longer to start. |
+| Built-in | Use the app's included stream extraction. This is the default and works for most videos, live streams, and premieres. |
+| yt-dlp | Use yt-dlp when built-in extraction fails, or to rewind the few live streams and premieres that built-in playback keeps at the live edge. It must be available, and videos may take longer to start. |
 
 </div>
 
@@ -53,6 +55,8 @@ In **Settings → Advanced → Providers → Video and metadata providers**, fin
 </picture>
 
 *Stream extraction method selects how to obtain playable streams; Preferred API backend is a separate choice.*
+
+With built-in extraction, **Built-in streams** chooses which YouTube streams to use: **Automatic** starts most videos faster and supports automatic quality, while **SABR only** always uses YouTube's web client, which starts slower and has no automatic quality.
 
 The stream extraction method is not available in [OpenTubeX Lite](/docs/installing/#opentubex-lite) or the web demo, which have no yt-dlp.
 

@@ -42,13 +42,17 @@ The Android path shown is for the device's primary user; other users and work pr
 | `tab-session.sqlite` | Saved tab sessions |
 | `search-history.sqlite` | Saved searches |
 | `subscription-cache.sqlite` | Cached subscription-feed entries |
+| `feed-cache.sqlite` | Cached items of RSS feeds and channels on other platforms |
+| `channel-index.sqlite` | Channel details, videos, playlists, and posts saved for offline use and searches |
 | `live-reminders.sqlite` | Reminders for upcoming live streams and premieres |
 | `recommendations.sqlite` | Data for local recommendations |
 | `video-metadata-cache.sqlite` | Cached video details |
 | `downloads.json` | Download list and records |
-| `yt-dlp-playback-cache.json` | Cached yt-dlp stream information |
+| `yt-dlp-playback-cache/` | Cached yt-dlp stream information |
 
 Each database can have `-wal` and `-shm` files beside it that hold recent changes. Copy them together, and only while OpenTubeX is closed. A profile created by OpenTubeX 0.36.1 or earlier also keeps its earlier `.db` file for each of these. OpenTubeX imports it once and leaves it unchanged, so an older version can still open it. That older version shows your library as it was when it was imported. On desktop, changes you make there are added back the next time you open the newer version.
+
+Each OpenTubeX profile that [keeps its data separate](/docs/profiles/#keep-data-or-settings-separate) has its own history, watch statistics, recommendations, playlists, and search history databases, named `profile-<hex ID>-history.sqlite` and so on.
 
 These are application data files, not downloaded video files. Downloads are saved in your configured **Download folder**. The profile folder may contain additional caches, session data, and files used by other features.
 
@@ -65,7 +69,7 @@ If you need a full desktop profile backup, close OpenTubeX before copying its pr
 ## Free storage
 
 1. Open **Settings → Data & storage → Storage** and review the categories and their descriptions.
-2. Prefer clearing a replaceable cache when you only want to reclaim cached data.
+2. Prefer clearing an entry under **Temporary data** when you only want to reclaim cached data.
 3. Read the confirmation before clearing history or other library records.
 4. To remove downloaded media, use the **Downloads** panel and review whether the action clears its list entry or removes the file. On desktop, you can move removed files to the trash or delete them permanently.
 
@@ -75,6 +79,6 @@ If you need a full desktop profile backup, close OpenTubeX before copying its pr
   <img src="/docs-images/storage-light.webp" alt="Storage tab with a disk-usage chart and separate cards for tracked downloaded media and download history records." width="1232" height="820" loading="lazy" decoding="async" />
 </picture>
 
-*The Storage tab separates downloaded media, records, and replaceable caches so you can choose what to clear.*
+*The Storage tab separates downloaded media, records, and temporary data so you can choose what to clear.*
 
 Cleared caches may need to be fetched again, which uses your connection. A cache is not a backup of your subscriptions, playlists, or history. See [Privacy and watch history](/docs/privacy/) for retention and deletion controls.

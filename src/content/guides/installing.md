@@ -43,11 +43,11 @@ For an AppImage, open the file's properties, allow it to run as a program, then 
 2. Follow the selected installer's prompts. For a direct APK, Android may ask you to allow installation from the browser or file manager you used.
 3. Open the app. Allow notifications if you want download progress and playback controls in Android's notification area.
 
-The Android app has a phone layout, background playback, and offline downloads. Desktop integrations and window controls can differ or be unavailable.
+The Android app has a phone layout, background playback, and offline downloads. It also runs on Android TV and Google TV, with a layout made for the remote. Desktop integrations and window controls can differ or be unavailable.
 
 ### OpenTubeX Lite
 
-Releases also include smaller **Lite** APKs. Lite leaves out yt-dlp, so it has no downloads, no yt-dlp stream extraction, no playback of links from other sites, and no yt-dlp cookies. It installs as a separate app, `org.opentubex.app.lite`, with its own settings and library, so you can install both. To move your data between them, [export your library](/docs/importing/#back-up-your-library) in one and import it in the other.
+Releases also include smaller **Lite** APKs. Lite leaves out yt-dlp and FFmpeg, so it has no media downloads, no yt-dlp stream extraction, no other platforms such as Twitch or SoundCloud, no playback of links from other sites, and no yt-dlp cookies. It installs as a separate app, `org.opentubex.app.lite`, with its own settings and library, so you can install both. To move your data between them, [export your library](/docs/importing/#back-up-your-library) in one and import it in the other.
 
 ## iOS / iPadOS (experimental)
 
@@ -87,11 +87,11 @@ For updates, use the update offered by the OpenTubeX source in SideStore, or imp
 
 ### Current iOS limitations
 
-The port is experimental. Playback, fullscreen, touch menus, and settings have been tested on a physical iPad, but broader device coverage is still in progress. Authenticated playback, translated audio, app-managed proxies, alternate icons, and closed-app subscription refresh are unavailable on iOS. Track progress in [the iOS port issue](https://github.com/OpenTubeX/OpenTubeX/issues/1279).
+The port is experimental. Playback, fullscreen, touch menus, and settings have been tested on a physical iPad, but broader device coverage is still in progress. On iOS, yt-dlp cookies for age-restricted and members-only videos, translated audio, app-managed proxies, alternate icons, and closed-app subscription refresh are unavailable. Track progress in [the iOS port issue](https://github.com/OpenTubeX/OpenTubeX/issues/1279).
 
 ## Permanent download links
 
-[download.opentubex.org](https://download.opentubex.org) lists a fixed URL for every release file, such as `/linux/appimage-x64` or `/android/apk-universal`. Each URL redirects to the file from the latest release on GitHub, so it keeps working after new versions come out. A new release can take up to five minutes to show up there.
+[download.opentubex.org](https://download.opentubex.org) lists a fixed URL for each main release file, such as `/linux/appimage-x64` or `/android/apk-universal`. Each URL redirects to the file from the latest release on GitHub, so it keeps working after new versions come out. A new release can take up to five minutes to show up there.
 
 ```shell
 curl -fL -o OpenTubeX.AppImage https://download.opentubex.org/linux/appimage-x64

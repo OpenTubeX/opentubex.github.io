@@ -13,7 +13,7 @@ Thumbnails still load directly from YouTube. [Choose a content provider](/docs/p
 
 You need a computer that runs Docker and that your devices can reach.
 
-Use an HTTPS address if you watch on Android or iOS. Android cannot play videos from a server on `http://`. A domain with a reverse proxy works, as does a private network that provides HTTPS certificates, such as Tailscale. The desktop app can also connect to `http://` addresses on your local network.
+Use an HTTPS address if you watch on Android, which cannot play videos from a server on `http://`. A domain with a reverse proxy works, as does a private network that provides HTTPS certificates, such as Tailscale. The desktop app can also connect to `http://` addresses, and the iOS app can on your local network.
 
 ## Start the server
 
@@ -86,9 +86,9 @@ If the reverse proxy runs on the same computer, change the port mapping to `"127
 
 *The server address shown is an example.*
 
-The server URL, username, password, and proxy setting stay on the device. OpenTubeX does not export or sync them, so enter them again on each device.
+The **Preferred API backend** choice, server URL, username, password, and proxy setting stay on the device. OpenTubeX does not export or sync them, so set them up again on each device.
 
-If the connection test fails, it names the problem, such as a wrong password or a missing `CORS_ORIGINS` entry. Correct it and test again.
+If the connection test fails, it names the problem, such as a wrong password or, on Android and iOS, a missing `CORS_ORIGINS` entry. Correct it and test again.
 
 ## Proxy videos through the server
 
@@ -98,6 +98,6 @@ Turn it off only if the server uses the same internet connection as your device.
 
 ## Limitations
 
-Yattee servers do not provide community posts, hashtag pages, Trending, or live chat. Comments and channel tabs cannot be sorted, and search feature filters such as HD or subtitles are hidden. With **Fallback to non-preferred backend on failure** turned on, OpenTubeX loads posts, hashtag pages, Trending, and live chat with the local API, which connects to YouTube directly. With fallback turned off, these pages show a message instead.
+Yattee servers do not provide community posts, hashtag pages, Trending, or live chat. Comments and channel tabs cannot be sorted, and search feature filters such as HD or subtitles are hidden. Channel pages only have the Videos, Shorts, Live, Playlists, and About tabs, and searching a channel shows only the first page of results. With **Fallback to non-preferred backend on failure** turned on, OpenTubeX loads posts, hashtag pages, Trending, and live chat with the local API, which connects to YouTube directly. With fallback turned off, Trending disappears from the navigation, and the other pages show a message instead. The web app has no fallback setting unless the [Local API extension](/docs/self-hosting/#use-the-local-api) is installed.
 
 yattee-server 1.0.10 and earlier do not relay live streams. With those versions, live streams only play with proxying turned off, and only if the server uses the same internet connection as your device.

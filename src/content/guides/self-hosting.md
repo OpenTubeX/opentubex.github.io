@@ -54,8 +54,9 @@ To use a different port, add `OPENTUBEX_PORT=8081` to `.env` and run `podman com
 
 ## Open it from other devices
 
-The server only accepts connections from the computer it runs on. Put an HTTPS service in front of its port to reach it from other devices. The examples use port 8080. If you changed `OPENTUBEX_PORT`, use that port instead:
+By default, the server only accepts connections from the computer it runs on. To reach it from other devices, turn on its HTTPS port or put an HTTPS service in front of its port. The HTTPS service examples use port 8080. If you changed `OPENTUBEX_PORT`, use that port instead:
 
+- **The built-in HTTPS port** needs no other service. In the Compose file, remove the `#` in front of the `"${OPENTUBEX_HTTPS_PORT:-8443}:443"` line, run `podman compose up -d` again, and open `https://<server address>:8443` on any device in your network. The server uses a self-signed certificate, so browsers show a warning that you accept once. To use a different port, add `OPENTUBEX_HTTPS_PORT` to `.env`.
 - **[Tailscale](https://tailscale.com/)** keeps the server private to your own devices. Run `tailscale serve --bg 8080` on the server, then open the `https://….ts.net` address it prints on any device in your tailnet.
 - **[Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/)** gives the server a public address without opening ports. Point a tunnel at `http://localhost:8080`, and protect the address with [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/) so that only you can use it.
 - **A reverse proxy** such as [Caddy](https://caddyserver.com/) works with your own domain. Caddy obtains a certificate on its own:
@@ -84,7 +85,7 @@ The `latest` image follows stable releases. To try nightly builds, change `ghcr.
 Browsers don't let web pages read YouTube's responses, so the web app has no Local API on its own. The [OpenTubeX Local API extension](https://github.com/OpenTubeX/OpenTubeX/tree/development/browser-extension) lets it request YouTube directly from your browser, as the desktop and mobile apps do. Each browser that opens the web app needs the extension:
 
 1. [Download the extension](https://github.com/OpenTubeX/OpenTubeX/releases/latest/download/opentubex-local-api-extension.zip) and install it as its [README](https://github.com/OpenTubeX/OpenTubeX/tree/development/browser-extension#install) describes. It isn't in the browser add-on stores yet.
-2. If you open OpenTubeX on an address other than `localhost`, open the extension's options and add that `https://` address.
+2. Open the extension's options and add the address you open OpenTubeX at: `http://localhost` on the server computer, or its `https://` address.
 3. Reload OpenTubeX.
 4. If you picked Invidious or a Yattee server as **Preferred API backend** earlier, OpenTubeX keeps using it. Change it to **Local API** in the **Video and metadata providers** settings.
 

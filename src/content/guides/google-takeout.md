@@ -49,7 +49,7 @@ You do not need to upload the archive to another website. Creating an export doe
 
 ## Import the ZIP
 
-1. In OpenTubeX, open your profile menu, choose **All settings**, then **Data & storage → Data**.
+1. In OpenTubeX, select your profile icon to open quick settings, choose **All settings**, then **Data & storage → Data**.
 2. Choose **Import YouTube Takeout ZIP** and select the downloaded ZIP.
 3. OpenTubeX detects subscriptions, watch history, search history, and playlists in the archive. Uncheck anything you do not want to import, then choose **Preview changes** to see how many items are new, already present, or skipped.
 4. Choose **Import selected data**.
@@ -76,7 +76,7 @@ You do not need to upload the archive to another website. Creating an export doe
 3. Under **Individual data**, select **Import** in the **Subscriptions** row for `subscriptions/subscriptions.csv`, in the **History** row for `history/watch-history.json`, or in the **Search history** row for `history/search-history.json`.
 4. Check the imported data and refresh the subscription feed.
 
-For a Takeout playlist CSV, select **Import** in the **Playlists** row and select the file in `playlists/` together with `playlists.csv`, which keeps the playlist's original title and description. Use ZIP import for several playlists together.
+For Takeout playlist CSVs, select **Import** in the **Playlists** row and select the files in `playlists/` together with `playlists.csv`, which keeps the playlists' original titles and descriptions. You can select several playlist files at once.
 
 ## If something is missing
 

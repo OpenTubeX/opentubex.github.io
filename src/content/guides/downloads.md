@@ -5,12 +5,12 @@ order: 5
 icon: lucide:hard-drive-download
 ---
 
-The [download comparison](/compare/#offline-downloads) covers FreeTube and OpenTubeX. Downloads need yt-dlp, so they are not available in [OpenTubeX Lite](/docs/installing/#opentubex-lite) or the web demo.
+The [client comparison](/compare/) shows how OpenTubeX's downloads compare with other clients. Downloads need yt-dlp, so they are not available in [OpenTubeX Lite](/docs/installing/#opentubex-lite) or the web demo.
 
 ## Set up downloads
 
 1. Open **Settings → Downloads** and turn on **Enable downloads** if needed.
-2. Choose a **Download folder** you can write to and that has enough free space. On desktop, leaving it blank saves to your system's Downloads folder. The Flatpak and the mobile apps need a folder before they can download.
+2. Choose a **Download folder** you can write to and that has enough free space. On desktop, including the Flatpak, leaving it blank saves to your system's Downloads folder. The mobile apps need a folder before they can download.
 3. On desktop, allow time for any required managed tools to download. OpenTubeX uses yt-dlp and FFmpeg for download tasks; tool options depend on your platform.
 
 <picture>
@@ -25,20 +25,20 @@ The mobile apps use their own storage pickers and download implementations. Gran
 
 ## Download a video or audio
 
-1. Select **Download** below the video, or **Download Video** in a video's menu.
-2. In the download dialog, choose the offered format and quality, or an audio-only option when you want sound without video.
-3. Confirm the download.
+1. Select **Download** below the video, or **Download** in a video's menu.
+2. Pick a template, such as **Video - Best Quality** or **Audio - Best Quality**, to start the download right away.
+3. To choose the format, quality, subtitles, and other options yourself, choose **Customize…** instead, then confirm in the download dialog.
 4. Open **Downloads** from the top bar or profile menu to see progress and queued items.
 
 Downloads need a working connection until they finish. Higher-quality video usually uses more storage. Subtitles can be downloaded when offered for the selected video.
 
 ### Reuse settings with templates
 
-To reuse a set of download options, select **Save Template** next to **Template** in the download dialog and give it a name. Pick it from **Template** next time. To create or edit templates outside the dialog, open **Settings → Downloads → Manage download templates**.
+To reuse a set of download options, select **Save Template** next to **Template** in the download dialog and give it a name. Pick it from **Template** next time, or directly from the **Download** menu. To create or edit templates outside the dialog, open **Settings → Downloads → Manage download templates**.
 
 ### Download new uploads automatically
 
-On desktop and Android, **Settings → Downloads → Manage automatic downloads** picks a download template and filters for each subscribed channel. Matching videos download in the background when subscription feeds refresh. Enabling a channel starts with its next upload. OpenTubeX does not download older videos. You can limit automatic downloads to unmetered networks or to while the device is charging.
+On desktop and Android, **Settings → Downloads → Manage automatic downloads** picks a download template and filters for each subscribed channel. Matching videos download in the background when subscription feeds refresh. Enabling a channel starts with its next upload. OpenTubeX does not download older videos. On Android, you can limit automatic downloads to unmetered networks or to while the device is charging; on desktop, to while it is charging.
 
 ## Download from another site
 
@@ -56,13 +56,13 @@ On desktop and Android, **Settings → Downloads → Manage automatic downloads*
 
 You can also [open the link in the player](/docs/playback/#play-a-link-from-another-site) first and select **Download** below it.
 
-Available formats depend on the site and yt-dlp. A supported playback link does not guarantee every download format will work. On iOS, compatible external-site downloads offer **Play download** inside OpenTubeX. On desktop and Android, open the saved file with a compatible media player. On desktop, use **Show in Folder** to find it.
+Available formats depend on the site and yt-dlp. A supported playback link does not guarantee every download format will work. On iOS, compatible external-site downloads offer **Play download** inside OpenTubeX. On desktop and Android, open the saved file with a compatible media player. On desktop, use **Show in Folder** to find it; on Android, use **Open With…** or **Share** in the item's menu.
 
 ## Play a completed download
 
 1. Open **Downloads** and find a completed item.
 2. Choose **Play download** to watch the saved media. For downloads from other sites, this is only available on iOS; on desktop and Android, open the file in a compatible media player.
-3. On desktop, use **Show in Folder** to locate the file in your file manager.
+3. On desktop, use **Show in Folder** to locate the file in your file manager. On Android, use **Open With…** or **Share** in the item's menu.
 
 Keep the file in its saved location if you want OpenTubeX to find it again. Clearing an entry from the list and removing its file are different actions. On desktop, **Remove File** asks whether to **Move to Trash** or **Delete Permanently**. On Android and iOS, it always deletes the file permanently.
 

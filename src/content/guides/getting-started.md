@@ -11,7 +11,7 @@ icon: lucide:list-video
 2. Submit the search and open a result.
 3. Open the channel name to browse more uploads from that creator.
 
-OpenTubeX keeps your subscriptions and local playlists in the app. You do not need to sign in to YouTube, and these changes do not update your YouTube account.
+OpenTubeX keeps your subscriptions and local playlists in the app. You do not need to sign in to YouTube. Unless you sign in under **Settings → Accounts & sync → YouTube account** and turn on subscription or playlist sync, these changes stay in OpenTubeX.
 
 ## Subscribe to a channel
 
@@ -24,13 +24,13 @@ Already have subscriptions elsewhere? [Import your existing subscriptions](/docs
 
 ## Use profiles
 
-Profiles let you group channels, for example into work and leisure viewing.
+Profiles let you group channels, for example into work and leisure viewing. A separate profile can also keep its own history, playlists, and settings.
 
-1. Open the profile menu from your profile icon.
-2. Use the profile selector to choose or manage a profile.
+1. Select your profile icon to open quick settings.
+2. Select the profile row at the top to choose or manage a profile.
 3. Check which profile is active when viewing your subscriptions.
 
-If a channel appears to be missing, check **All Channels** before importing it again. Feed filters can also hide videos, Shorts, or live content.
+If a channel appears to be missing, check **All Channels** before importing it again. Channels of a separate profile only appear in that profile. Feed filters can also hide videos, Shorts, or live content.
 
 To filter a feed without switching profiles, create a **subscription group** with **New Group** on the **Channels** page. For step-by-step profile creation, groups, and bulk channel management, see [Organize channels with profiles](/docs/profiles/).
 

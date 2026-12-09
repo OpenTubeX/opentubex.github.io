@@ -29,31 +29,32 @@ SponsorBlock uses community-contributed segment timings to identify sponsors and
 | Auto skip | Skips segments in that category automatically. |
 | Prompt to skip | Offers a choice when a segment is reached. |
 | Show in seek bar | Marks the segment without automatically skipping it. |
-| Do nothing | Disables the category's skipping behavior. |
+| Do nothing | Ignores the category: no skipping and no seek bar marks. |
 
 Choose different behaviors for categories such as sponsorships and intros. **Show notice after a segment is skipped** controls the notification; it does not enable or disable skipping itself.
 
-To never skip segments for a channel, add its channel ID under **Excluded channels**. The ID must match exactly.
+To never skip segments for a channel, select **Whitelist channel** in a video's SponsorBlock panel, or add the channel's ID (starting with `UC`) under **Excluded channels**. Both edit the same list. The ID must match exactly.
 
 ## Review a video's segments
 
 To see the segments found for the current video, select **Open SponsorBlock info**, the SponsorBlock button below the video or in the player. From this panel you can:
 
-- **Upvote** or **Downvote** a segment, or skip or mute it on demand.
+- Skip or mute a segment on demand.
+- **Upvote** or **Downvote** a segment when **Enable SponsorBlock submission** is on.
 - Turn **Automatically skip segments** off for the current video only.
-- **Whitelist channel** to stop auto-skipping for that channel's videos.
+- **Whitelist channel** to stop auto-skipping for that channel's videos. This adds the channel to **Excluded channels**.
 
 ## If the wrong part is skipped
 
 1. Check which category is responsible.
-2. For a one-off, open the player's SponsorBlock panel and turn off automatic skipping for that video. If the segment's timing or category is wrong, **Downvote** it there; votes affect the shared SponsorBlock data. Otherwise, change the category to **Prompt to skip** or **Show in seek bar** while investigating.
+2. For a one-off, open the player's SponsorBlock panel and turn off automatic skipping for that video. If the segment's timing or category is wrong and you have turned on submission, **Downvote** it there; votes affect the shared SponsorBlock data. Otherwise, change the category to **Prompt to skip** or **Show in seek bar** while investigating.
 3. Retry the affected section. If needed, temporarily disable SponsorBlock to compare playback.
 
 Segment timing comes from contributors and can be inaccurate. When reporting an OpenTubeX problem, include the public video URL, segment time, category, and chosen behavior.
 
 ## Contributions and identity
 
-**Enable SponsorBlock submission** is separate from enabling playback skipping. Review it under **Advanced options** if you want to contribute. Turning it on shows **Private user ID (optional)**, where you can paste the private ID from the SponsorBlock browser extension. Keep that ID private; it is not something to include in a bug report. Leaving it empty lets the app use its generated ID.
+**Enable SponsorBlock submission** is separate from enabling playback skipping. Review it under **Advanced options** if you want to contribute. Turning it on lets you mark segments in the player and submit them, and vote on segments. It also shows **Private user ID (optional)**, where you can paste the private ID from the SponsorBlock browser extension. Keep that ID private; it is not something to include in a bug report. Leaving it empty lets the app use its generated ID.
 
 ## Other add-ons
 
@@ -61,7 +62,7 @@ In **Settings → Add-ons**, review **Use DeArrow video titles**, **Use DeArrow 
 
 Two more add-ons are there as well:
 
-- **AiSList** hides AI slop channels on a community-maintained blocklist from search, trending, and recommendations, and labels videos from channels on its warnlist. It only applies to results loaded with the Local API.
+- **AiSList:** **Hide channels that post low-effort AI videos** hides AI slop channels on a community-maintained blocklist from search, trending, and recommendations, and labels videos from channels on its warnlist. It only applies to results loaded with the Local API.
 - **Voice-over translation**, on desktop and Android, plays a machine-translated voice-over through the unofficial Yandex service when you request it. It is off by default.
 
 Enabling an add-on makes requests to its service. The [privacy policy](/privacy/#services-the-app-contacts) describes what each service can observe. An add-on outage does not necessarily mean the video provider itself is unavailable.
