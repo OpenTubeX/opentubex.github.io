@@ -52,8 +52,11 @@
 <div class="expressive-code"><figure class="frame is-terminal"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#FF8478;--1:#BD382A">systemctl</span><span style="--0:#DBD7CAEE;--1:#393A34"> </span><span style="--0:#D3B5FF;--1:#7445C2">--user</span><span style="--0:#DBD7CAEE;--1:#393A34"> </span><span style="--0:#91C4FF;--1:#1F63C4">enable</span><span style="--0:#DBD7CAEE;--1:#393A34"> </span><span style="--0:#91C4FF;--1:#1F63C4">podman-restart.service</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF8478;--1:#BD382A">loginctl</span><span style="--0:#DBD7CAEE;--1:#393A34"> </span><span style="--0:#91C4FF;--1:#1F63C4">enable-linger</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="systemctl --user enable podman-restart.serviceloginctl enable-linger"><div></div></button></div></figure></div>
 <p>To use a different port, add <code>OPENTUBEX_PORT=8081</code> to <code>.env</code> and run <code>podman compose up -d</code> again. Browsers keep a separate library for each address, including its port, so <a href="/docs/importing/#find-the-import-and-export-controls">back up your library</a> or <a href="/docs/sync/">sync it</a> before you switch to another port or address.</p>
 <h2 id="open-it-from-other-devices">Open it from other devices</h2>
-<p>The server only accepts connections from the computer it runs on. Put an HTTPS service in front of its port to reach it from other devices. The examples use port 8080. If you changed <code>OPENTUBEX_PORT</code>, use that port instead:</p>
+<p>By default, the server only accepts connections from the computer it runs on. To reach it from other devices, turn on its HTTPS port or put an HTTPS service in front of its port. The HTTPS service examples use port 8080. If you changed <code>OPENTUBEX_PORT</code>, use that port instead:</p>
 <ul>
+<li>
+<p><strong>The built-in HTTPS port</strong> needs no other service. In the Compose file, remove the <code>#</code> in front of the <code>"${OPENTUBEX_HTTPS_PORT:-8443}:443"</code> line, run <code>podman compose up -d</code> again, and open <code>https://&#x3C;server address>:8443</code> on any device in your network. The server uses a self-signed certificate, so browsers show a warning that you accept once. To use a different port, add <code>OPENTUBEX_HTTPS_PORT</code> to <code>.env</code>.</p>
+</li>
 <li>
 <p><strong><a href="https://tailscale.com/">Tailscale</a></strong> keeps the server private to your own devices. Run <code>tailscale serve --bg 8080</code> on the server, then open the <code>https://….ts.net</code> address it prints on any device in your tailnet.</p>
 </li>
@@ -74,7 +77,7 @@
 <p>Browsers don’t let web pages read YouTube’s responses, so the web app has no Local API on its own. The <a href="https://github.com/OpenTubeX/OpenTubeX/tree/development/browser-extension">OpenTubeX Local API extension</a> lets it request YouTube directly from your browser, as the desktop and mobile apps do. Each browser that opens the web app needs the extension:</p>
 <ol>
 <li><a href="https://github.com/OpenTubeX/OpenTubeX/releases/latest/download/opentubex-local-api-extension.zip">Download the extension</a> and install it as its <a href="https://github.com/OpenTubeX/OpenTubeX/tree/development/browser-extension#install">README</a> describes. It isn’t in the browser add-on stores yet.</li>
-<li>If you open OpenTubeX on an address other than <code>localhost</code>, open the extension’s options and add that <code>https://</code> address.</li>
+<li>Open the extension’s options and add the address you open OpenTubeX at: <code>http://localhost</code> on the server computer, or its <code>https://</code> address.</li>
 <li>Reload OpenTubeX.</li>
 <li>If you picked Invidious or a Yattee server as <strong>Preferred API backend</strong> earlier, OpenTubeX keeps using it. Change it to <strong>Local API</strong> in the <strong>Video and metadata providers</strong> settings.</li>
 </ol>

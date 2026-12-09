@@ -32,13 +32,14 @@
 <li>Check <a href="https://github.com/OpenTubeX/OpenTubeX/issues">existing issues</a> for the same error before opening a report.</li>
 </ol>
 <p>For buffering, try a lower quality in the player. With the Local API, <strong>Always use backup media server</strong> in <strong>Settings → Advanced → Providers</strong> can help when YouTube’s assigned server is slow. If you use a proxy or an alternative provider, check whether the problem also happens without that configuration. Note which setting made a difference.</p>
-<p>If search and channel pages work but videos fail, OpenTubeX already tries the other <a href="/docs/providers/#choose-a-stream-extraction-method">stream extraction method</a> by default. The error message also offers <strong>Retry with built-in extraction</strong> or <strong>Retry with yt-dlp extraction</strong>. Include the failing method in your report. To keep a recovery error on screen instead of a brief notification, turn on <strong>Settings → Playback → Pause after playback errors</strong>.</p>
-<p>If the error says YouTube has blocked your IP address, switch to a different VPN or proxy, or try another <a href="/docs/providers/">provider</a>.</p>
+<p>If search and channel pages work but videos fail, OpenTubeX already tries the other <a href="/docs/providers/#choose-a-stream-extraction-method">stream extraction method</a> by default (not in OpenTubeX Lite or the web app). The error message also offers <strong>Retry with built-in extraction</strong> or <strong>Retry with yt-dlp extraction</strong>. Include the failing method in your report. To keep a recovery error on screen instead of a brief notification, turn on <strong>Settings → Playback → Pause after playback errors</strong>.</p>
+<p>If the error says YouTube has blocked your IP address, switch to a different VPN or proxy, or try another <a href="/docs/providers/">provider</a>. If you are signed in to a YouTube account with the Local API, you can also choose <strong>Retry with YouTube account</strong>.</p>
 <h3 id="age-restricted-or-members-only-videos">Age-restricted or members-only videos</h3>
-<p>Age-restricted videos need an age-verified Google account. Members-only videos need a Google account with an active membership to the channel. On desktop and Android, configure cookies under <strong>Settings → Advanced → External software → yt-dlp cookies</strong>, then choose <strong>Try with configured cookies</strong> on the video. Using yt-dlp with a Google account can lead to restrictions on that account.</p>
+<p>Age-restricted videos need an age-verified Google account. With the Local API, sign in under <strong>Settings → Accounts &#x26; sync → YouTube account</strong>, then choose <strong>Retry with YouTube account</strong> on the video, or turn on <strong>Automatically play blocked videos with this account</strong> to skip that step.</p>
+<p>Members-only videos need a Google account with an active membership to the channel. For them, or as an alternative for age-restricted videos on desktop and Android (not OpenTubeX Lite), configure cookies under <strong>Settings → Advanced → External software → yt-dlp cookies</strong>, then choose <strong>Try with configured cookies</strong> on the video. Using yt-dlp with a Google account can lead to restrictions on that account.</p>
 <h2 id="imports-or-subscriptions-look-incomplete">Imports or subscriptions look incomplete</h2>
 <ol>
-<li>Check the active profile and try <strong>All Channels</strong>.</li>
+<li>Check the active profile and try <strong>All Channels</strong>. A separate profile keeps its channels and imports to itself, so switch to it if you use one.</li>
 <li>Review feed filters and refresh the subscription feed.</li>
 <li>For an import, check the success or skipped-item message and confirm that you used a <a href="/docs/importing/">supported format</a>.</li>
 <li>Keep the original export so you can retry or investigate missing entries.</li>
@@ -77,7 +78,7 @@
 <ol>
 <li>Search the <a href="https://github.com/OpenTubeX/OpenTubeX/issues">OpenTubeX issue tracker</a> for your error or symptoms.</li>
 <li>If no existing issue matches, select <strong>New issue</strong> and use the bug-report template.</li>
-<li>Include the OpenTubeX version, operating system/version, installation method, and whether you use a regular release or nightly build. For mobile apps, include the device model.</li>
+<li>Include the OpenTubeX version, operating system/version, installation method, processor architecture, primary API, stream extraction method, and whether you use a regular release or nightly build. For mobile apps, include the device model.</li>
 <li>Write numbered steps that reproduce the problem, what you expected, and what happened instead. Include the affected video URL if it is public and relevant.</li>
 <li>Copy the exact error text and attach a screenshot or short recording if it explains the problem. Mention any settings changes or workarounds you tested.</li>
 <li>For problems that are hard to describe, turn on <strong>Settings → Advanced → System → Diagnostics → Enable diagnostic logging</strong>, reproduce the problem, then choose <strong>Copy report</strong> or <strong>Save report</strong> and attach it.</li>
