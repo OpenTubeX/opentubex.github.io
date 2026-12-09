@@ -225,6 +225,8 @@
   letter-spacing: -0.02em;
 }
 .choice .pkg__body { margin-bottom: 0; }
+/* Nested tabs are not grid items of .choice, so space buttons from the text above them. */
+.choice .sig-tabs .pkg__body + .format-list { margin-top: 0.85rem; }
 .choice .caution { margin-bottom: 0.25rem; }
 .choice .cmd-block { width: 100%; }
 
