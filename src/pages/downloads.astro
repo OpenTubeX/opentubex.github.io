@@ -61,7 +61,7 @@ const platformScript = `(function () {
 const links = (title: string) => downloadGroups.find((group) => group.title === title)?.links ?? [];
 const recommended = (title: string) => links(title).filter((link) => link.preferred);
 const others = (title: string) => links(title).filter((link) => !link.preferred);
-const files = (title: string) => links(title).filter((link) => link.label.startsWith('.'));
+const files = (title: string) => links(title).filter((link) => link.url.includes('/releases/download/'));
 
 const platformTabs = [
 	{ id: 'windows', label: 'Windows', icon: 'simple-icons:windows' },
@@ -343,7 +343,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 										<p class="pkg__body">
 											Download the package and open it with your software store, such as App Center or GNOME Software. It adds the
 											signed <a href={aptRepositoryUrl} rel="noopener noreferrer">APT repository</a>, so OpenTubeX updates with the rest
-											of your system. Most PCs use x64.
+											of your system.
 										</p>
 										<DownloadLinks links={files('Ubuntu / Debian')} label="Debian packages" />
 										<p class="pkg__body pkg__body--follow">Or add the repository from a terminal, then install:</p>
@@ -353,7 +353,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 										<p class="pkg__body">
 											Download the package and open it with your software store, such as GNOME Software or KDE Discover. It adds the
 											signed <a href={rpmRepositoryUrl} rel="noopener noreferrer">RPM repository</a>, so OpenTubeX updates with the rest
-											of your system. Most PCs use x64.
+											of your system.
 										</p>
 										<DownloadLinks links={files('Fedora / Red Hat')} label="Fedora packages" />
 										<p class="pkg__body pkg__body--follow">

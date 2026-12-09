@@ -257,12 +257,12 @@ export const downloadGroups: DownloadGroup[] = [
 				isExternal: true,
 			},
 			{
-				label: '.deb (x64)',
+				label: 'Download for most PCs (x64)',
 				url: downloadUrl(`opentubex_${releaseVersion}_beta_amd64.deb`),
 				icon: 'lucide:package',
 			},
 			{
-				label: '.deb (arm64)',
+				label: 'Download for Arm PCs (arm64)',
 				url: downloadUrl(`opentubex_${releaseVersion}_beta_arm64.deb`),
 				icon: 'lucide:package',
 			},
@@ -286,12 +286,12 @@ export const downloadGroups: DownloadGroup[] = [
 				isExternal: true,
 			},
 			{
-				label: '.rpm (x64)',
+				label: 'Download for most PCs (x64)',
 				url: downloadUrl(`opentubex-${releaseVersion}-beta.amd64.rpm`),
 				icon: 'lucide:package',
 			},
 			{
-				label: '.rpm (arm64)',
+				label: 'Download for Arm PCs (arm64)',
 				url: downloadUrl(`opentubex-${releaseVersion}-beta.arm64.rpm`),
 				icon: 'lucide:package',
 			},
@@ -355,12 +355,12 @@ export const downloadGroups: DownloadGroup[] = [
 		icon: 'simple-icons:appimage',
 		links: [
 			{
-				label: 'AppImage (x64)',
+				label: 'Download for most PCs (x64)',
 				url: downloadUrl(`opentubex-${releaseVersion}-beta-amd64.AppImage`),
 				icon: 'simple-icons:appimage',
 			},
 			{
-				label: 'AppImage (arm64)',
+				label: 'Download for Arm PCs (arm64)',
 				url: downloadUrl(`opentubex-${releaseVersion}-beta-arm64.AppImage`),
 				icon: 'simple-icons:appimage',
 			},
