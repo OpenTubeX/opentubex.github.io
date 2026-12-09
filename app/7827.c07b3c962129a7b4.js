@@ -1,0 +1,1 @@
+"use strict";(self.rspackChunkopentubex=self.rspackChunkopentubex||[]).push([[7827],{24174(e,s,n){let r=(0,n(91750).registerPlugin)("ScreenBrightness",{});n.d(s,{},{ScreenBrightness:r})}}]);

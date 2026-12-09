@@ -1,0 +1,68 @@
+/*!
+    localForage -- Offline Storage, Improved
+    Version 1.10.0
+    https://localforage.github.io/localForage
+    (c) 2013-2017 Mozilla, Apache License 2.0
+*/
+
+/*!
+  * core-base v11.4.24
+  * (c) 2026 kazuya kawaguchi
+  * Released under the MIT License.
+  */
+
+/*!
+  * message-compiler v11.4.24
+  * (c) 2026 kazuya kawaguchi
+  * Released under the MIT License.
+  */
+
+/*!
+  * shared v11.4.24
+  * (c) 2026 kazuya kawaguchi
+  * Released under the MIT License.
+  */
+
+/*!
+  * vue-i18n v11.4.24
+  * (c) 2026 kazuya kawaguchi
+  * Released under the MIT License.
+  */
+
+/*!
+ * vuex v4.1.0
+ * (c) 2022 Evan You
+ * @license MIT
+ */
+
+/*!
+* vue-router v5.6.1
+* (c) 2026 Eduardo San Martin Morote
+* @license MIT
+*/
+
+/*! Capacitor: https://capacitorjs.com/ - MIT License */
+
+/**
+* @vue/reactivity v3.5.46
+* (c) 2018-present Yuxi (Evan) You and Vue contributors
+* @license MIT
+**/
+
+/**
+* @vue/runtime-core v3.5.46
+* (c) 2018-present Yuxi (Evan) You and Vue contributors
+* @license MIT
+**/
+
+/**
+* @vue/runtime-dom v3.5.46
+* (c) 2018-present Yuxi (Evan) You and Vue contributors
+* @license MIT
+**/
+
+/**
+* @vue/shared v3.5.46
+* (c) 2018-present Yuxi (Evan) You and Vue contributors
+* @license MIT
+**/
