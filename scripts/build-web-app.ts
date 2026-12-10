@@ -31,7 +31,9 @@ mustRun(['pnpm', 'install', '--frozen-lockfile', '--ignore-scripts']);
 // but keep the release's list unless the new one has an instance browsers can use.
 const instanceList = 'static/invidious-instances.json';
 mustRun(['git', 'checkout', '--', instanceList]);
-const refreshed = run(['node', '_scripts/getInstances.js']) &&
+// Releases up to v0.38.6-beta keep this script in _scripts itself.
+const instancesScript = existsSync(`${source}/_scripts/generate/instances.js`) ? '_scripts/generate/instances.js' : '_scripts/getInstances.js';
+const refreshed = run(['node', instancesScript]) &&
 	((await Bun.file(`${source}/${instanceList}`).json().catch(() => [])) as { cors?: boolean }[]).some((instance) => instance.cors);
 if (!refreshed) {
 	console.warn("Keeping the release's Invidious instance list");
