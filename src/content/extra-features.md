@@ -250,7 +250,7 @@ mini player shows, and in which order, in the **Mini player** tab of
   <img width="225" height="300" style="max-width: min(100%, 225px); height: auto;" loading="lazy" decoding="async" alt="Watch page at phone width with the player pinned below the top bar" src="https://github.com/user-attachments/assets/460f6fd4-5580-4a82-b17e-31588bac9ecc">
 </picture>
 
-<img width="240" height="450" style="max-width: min(100%, 240px); height: auto;" loading="lazy" decoding="async" alt="Mobile mini player bar with two rows of controls, with only the title and play/pause, and without the title" src="https://github.com/user-attachments/assets/7cb54938-70f1-482b-97f8-b2132f164080">
+<img width="240" height="450" style="max-width: min(100%, 240px); height: auto;" loading="lazy" decoding="async" alt="Three layouts of the mobile mini player bar, top to bottom: two rows with the title and playback buttons, one row with the title and play/pause, and one row with playback buttons and no title" src="https://github.com/user-attachments/assets/7cb54938-70f1-482b-97f8-b2132f164080">
 
 ### YouTube end-screen annotations
 
