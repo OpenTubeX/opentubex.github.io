@@ -36,6 +36,7 @@ The Android path shown is for the device's primary user; other users and work pr
 | --- | --- |
 | `profiles.sqlite` | Profiles and subscriptions |
 | `settings.sqlite` | Application preferences |
+| `sync-snapshot.sqlite` | Your library as of the last sync, which the next sync compares changes against |
 | `playlists.sqlite` | Local playlists and saved videos |
 | `history.sqlite` | Watch history and saved progress |
 | `watch-stats.sqlite` | Watch-time statistics |
@@ -50,7 +51,7 @@ The Android path shown is for the device's primary user; other users and work pr
 | `downloads.json` | Download list and records |
 | `yt-dlp-playback-cache/` | Cached yt-dlp stream information |
 
-Each database can have `-wal` and `-shm` files beside it that hold recent changes. Copy them together, and only while OpenTubeX is closed. A profile created by OpenTubeX 0.36.1 or earlier also keeps its earlier `.db` file for each of these. OpenTubeX imports it once and leaves it unchanged, so an older version can still open it. That older version shows your library as it was when it was imported. On desktop, changes you make there are added back the next time you open the newer version.
+Each database can have `-wal` and `-shm` files beside it that hold recent changes. Copy them together, and only while OpenTubeX is closed. A profile created by OpenTubeX 0.36.1 or earlier also had an earlier `.db` file for each of these. OpenTubeX imports it and deletes it the next time it starts, so your library isn't stored twice. Until then, an older version can still open it and shows your library as it was when it was imported. After that, an older version starts with an empty library. On desktop, items you add there are added back the next time you open the newer version.
 
 Each OpenTubeX profile that [keeps its data separate](/docs/profiles/#keep-data-or-settings-separate) has its own history, watch statistics, recommendations, playlists, and search history databases, named `profile-<hex ID>-history.sqlite` and so on.
 
