@@ -233,8 +233,10 @@ double-clicking it returns to the full player.
 
 On mobile, the bottom player includes playback progress, play/pause, 10-second
 seeking, and previous/next controls when available. Drag the progress line to
-seek, tap or swipe up to reopen the video, or swipe down to close the player.
-An optional compact layout lets you expand the controls when needed.
+seek, tap or swipe up to reopen the video, swipe sideways to play the next or
+previous video, or swipe down to close the player. Choose which buttons each
+mini player shows, and in which order, in the **Mini player** tab of
+**Customize interface**. With fewer buttons, the bottom player fits in one row.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261108T113154Z-mini-player-double-click-dark-dark-79ceccf9f8.webp">
@@ -248,11 +250,7 @@ An optional compact layout lets you expand the controls when needed.
   <img width="225" height="300" style="max-width: min(100%, 225px); height: auto;" loading="lazy" decoding="async" alt="Watch page at phone width with the player pinned below the top bar" src="https://github.com/user-attachments/assets/460f6fd4-5580-4a82-b17e-31588bac9ecc">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/1c4a69fe-1d90-4bf0-8b90-6086835632fb">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/c0c5db79-de43-47fc-a9d0-8418b0034474">
-  <img width="398" height="128" style="max-width: min(100%, 398px); max-height: 128px;" loading="lazy" decoding="async" alt="Compact mobile player expanding and collapsing its controls" src="https://github.com/user-attachments/assets/1c4a69fe-1d90-4bf0-8b90-6086835632fb">
-</picture>
+<img width="240" height="450" style="max-width: min(100%, 240px); height: auto;" loading="lazy" decoding="async" alt="Mobile mini player bar with two rows of controls, with only the title and play/pause, and without the title" src="https://github.com/user-attachments/assets/7cb54938-70f1-482b-97f8-b2132f164080">
 
 ### YouTube end-screen annotations
 
