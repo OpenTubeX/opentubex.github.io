@@ -1770,16 +1770,13 @@ a.version-chip:hover .version-chip__dot {
   margin: 0.15rem 0 0.25rem;
 }
 
-/* Primary download buttons: a red gradient with a light sweep on hover. */
+/* Primary download buttons: a red gradient that lifts on hover. */
 .format-list a {
-  position: relative;
-  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
   min-height: 3.75rem;
   padding: 0.75rem 1.75rem 0.75rem 1.35rem;
-  overflow: hidden;
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 600;
@@ -1801,21 +1798,10 @@ a.version-chip:hover .version-chip__dot {
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
 }
 
-.format-list a::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.3) 48%, transparent 66%);
-  transform: translateX(-110%);
-  transition: transform 0.7s var(--ease);
-}
-
 .format-list a svg {
   width: 1.35rem;
   height: 1.35rem;
   flex: 0 0 auto;
-  transition: transform 0.3s var(--ease);
 }
 
 .format-list a:hover {
@@ -1825,14 +1811,6 @@ a.version-chip:hover .version-chip__dot {
     inset 0 1px 0 rgb(255 255 255 / 0.3),
     inset 0 -2px 0 rgb(0 0 0 / 0.15),
     0 20px 36px -14px var(--accent);
-}
-
-.format-list a:hover::before {
-  transform: translateX(110%);
-}
-
-.format-list a:hover svg {
-  transform: translateY(3px);
 }
 
 .format-list a:focus-visible {
@@ -1849,10 +1827,6 @@ a.version-chip:hover .version-chip__dot {
   text-shadow: none;
   background: color-mix(in srgb, var(--accent) 10%, var(--white));
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 40%, transparent);
-}
-
-.more-downloads .format-list a::before {
-  background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--accent) 18%, transparent) 48%, transparent 66%);
 }
 
 .more-downloads .format-list a svg {
@@ -3013,13 +2987,8 @@ a.version-chip:hover .version-chip__dot {
   html { scroll-behavior: auto; }
 
   .format-list a,
-  .format-list a:hover,
-  .format-list a:hover svg {
+  .format-list a:hover {
     transform: none;
-  }
-
-  .format-list a::before {
-    display: none;
   }
 
   .wave-path--a,
