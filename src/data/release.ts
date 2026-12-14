@@ -88,7 +88,7 @@ export const downloadGroups: DownloadGroup[] = [
 				preferred: true,
 			},
 			{
-				label: 'Download for Arm PCs (arm64)',
+				label: 'Download for ARM PCs (arm64)',
 				url: downloadUrl(`opentubex-${releaseVersion}-beta-setup-arm64.exe`),
 				icon: 'lucide:download',
 				preferred: true,
@@ -262,7 +262,7 @@ export const downloadGroups: DownloadGroup[] = [
 				icon: 'lucide:download',
 			},
 			{
-				label: 'Download for Arm PCs (arm64)',
+				label: 'Download for ARM PCs (arm64)',
 				url: downloadUrl(`opentubex_${releaseVersion}_beta_arm64.deb`),
 				icon: 'lucide:download',
 			},
@@ -291,7 +291,7 @@ export const downloadGroups: DownloadGroup[] = [
 				icon: 'lucide:download',
 			},
 			{
-				label: 'Download for Arm PCs (arm64)',
+				label: 'Download for ARM PCs (arm64)',
 				url: downloadUrl(`opentubex-${releaseVersion}-beta.arm64.rpm`),
 				icon: 'lucide:download',
 			},
@@ -360,7 +360,7 @@ export const downloadGroups: DownloadGroup[] = [
 				icon: 'lucide:download',
 			},
 			{
-				label: 'Download for Arm PCs (arm64)',
+				label: 'Download for ARM PCs (arm64)',
 				url: downloadUrl(`opentubex-${releaseVersion}-beta-arm64.AppImage`),
 				icon: 'lucide:download',
 			},
@@ -452,7 +452,7 @@ export type CpuArchitecture = 'arm' | 'x86' | null;
 /** The single file the hero button downloads, or undefined when the visitor should choose. */
 export function recommendedDownload(os: string | null, arch: CpuArchitecture): DownloadLink | undefined {
 	const labels: Record<string, string> = {
-		Windows: arch === 'arm' ? 'Download for Arm PCs (arm64)' : 'Download for most PCs (x64)',
+		Windows: arch === 'arm' ? 'Download for ARM PCs (arm64)' : 'Download for most PCs (x64)',
 		// Safari and Firefox do not expose the CPU; current Macs use Apple silicon.
 		macOS: arch === 'x86' ? 'Download for Intel Macs' : 'Download for Apple silicon Macs',
 	};
