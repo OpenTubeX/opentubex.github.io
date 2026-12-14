@@ -1780,9 +1780,9 @@ a.version-chip:hover .version-chip__dot {
   letter-spacing: -0.01em;
   color: var(--ink);
   padding: 0.4rem 0.7rem;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
   border-radius: 0.25rem;
-  background: var(--format-bg);
+  background: color-mix(in srgb, var(--accent) 7%, var(--format-bg));
   transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background 0.25s var(--ease);
 }
 
@@ -1790,7 +1790,7 @@ a.version-chip:hover .version-chip__dot {
   width: 0.9rem;
   height: 0.9rem;
   flex: 0 0 auto;
-  opacity: 0.85;
+  color: var(--accent-deep);
 }
 
 .format-list a:hover {
