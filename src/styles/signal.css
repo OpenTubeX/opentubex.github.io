@@ -1760,7 +1760,7 @@ a.version-chip:hover .version-chip__dot {
 .format-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 0.65rem;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1770,33 +1770,110 @@ a.version-chip:hover .version-chip__dot {
   margin: 0.15rem 0 0.25rem;
 }
 
+/* Primary download buttons: a red gradient with a light sweep on hover. */
 .format-list a {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.75rem;
+  min-height: 3.75rem;
+  padding: 0.75rem 1.75rem 0.75rem 1.35rem;
+  overflow: hidden;
   font-family: var(--font-display);
-  font-size: 0.82rem;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--ink);
-  padding: 0.4rem 0.7rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
-  border-radius: 0.25rem;
-  background: color-mix(in srgb, var(--accent) 7%, var(--format-bg));
-  transition: border-color 0.25s var(--ease), color 0.25s var(--ease), background 0.25s var(--ease);
+  text-decoration: none;
+  color: #fff;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.15);
+  border-radius: 0.95rem;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 35%, var(--button-primary-bg)) 0%,
+    var(--button-primary-bg) 35%,
+    var(--button-primary-hover) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -2px 0 rgb(0 0 0 / 0.15),
+    0 14px 30px -14px var(--accent);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.format-list a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.3) 48%, transparent 66%);
+  transform: translateX(-110%);
+  transition: transform 0.7s var(--ease);
 }
 
 .format-list a svg {
-  width: 0.9rem;
-  height: 0.9rem;
+  width: 1.35rem;
+  height: 1.35rem;
   flex: 0 0 auto;
-  color: var(--accent-deep);
+  transition: transform 0.3s var(--ease);
 }
 
 .format-list a:hover {
-  border-color: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -2px 0 rgb(0 0 0 / 0.15),
+    0 20px 36px -14px var(--accent);
+}
+
+.format-list a:hover::before {
+  transform: translateX(110%);
+}
+
+.format-list a:hover svg {
+  transform: translateY(3px);
+}
+
+.format-list a:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
+}
+
+/* Other formats and architectures: the same shape as a tinted outline. */
+.more-downloads .format-list a {
+  min-height: 3rem;
+  padding: 0.6rem 1.3rem 0.6rem 1.05rem;
+  font-size: 0.92rem;
   color: var(--accent-deep);
-  background: var(--white);
+  text-shadow: none;
+  background: color-mix(in srgb, var(--accent) 10%, var(--white));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.more-downloads .format-list a::before {
+  background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--accent) 18%, transparent) 48%, transparent 66%);
+}
+
+.more-downloads .format-list a svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.more-downloads .format-list a:hover {
+  color: var(--accent-deep);
+  background: color-mix(in srgb, var(--accent) 16%, var(--white));
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+@media (max-width: 40rem) {
+  .format-list > li {
+    flex: 1 1 100%;
+  }
+
+  .format-list a {
+    width: 100%;
+  }
 }
 
 .pkg-list {
@@ -2934,6 +3011,16 @@ a.version-chip:hover .version-chip__dot {
 /* ——— Reduced motion ——— */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+
+  .format-list a,
+  .format-list a:hover,
+  .format-list a:hover svg {
+    transform: none;
+  }
+
+  .format-list a::before {
+    display: none;
+  }
 
   .wave-path--a,
   .wave-path--b,
