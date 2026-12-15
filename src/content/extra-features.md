@@ -13,7 +13,7 @@ PeerTube, Rumble and Odysee. Playback speeds can be saved automatically when
 you change them through the player options, or you can leave automatic saving
 off and use the dedicated button below the player to save the current speed for
 that channel manually. One switch in the Channel settings tab of
-Subscriptions settings turns all channel playback settings off without deleting
+Subscription settings turns all channel playback settings off without deleting
 them, and the same tab imports speeds saved by the Youtube Speed By Channel
 userscript.
 
@@ -1111,8 +1111,8 @@ also closes the window in the Tabs tab of General settings.
 
 On desktop and Android, background tabs stay loaded until memory runs low, then
 the least recently used ones unload automatically and keep their back and
-forward history. Adjust or turn this off in General settings. A badge marks
-automatically unloaded tabs.
+forward history. Adjust or turn this off in the Tabs tab of General settings. A
+badge marks automatically unloaded tabs.
 
 On phones, swipe across the header to switch tabs or pull it down to open the
 organizer. The phone tab switcher has search, recently closed tabs, and markers
