@@ -12,9 +12,10 @@ volume for individual channels, including channels on Twitch, SoundCloud,
 PeerTube, Rumble and Odysee. Playback speeds can be saved automatically when
 you change them through the player options, or you can leave automatic saving
 off and use the dedicated button below the player to save the current speed for
-that channel manually. One switch in the Channel settings tab of Playback
-settings turns all channel playback settings off without deleting them, and
-the same tab imports speeds saved by the Youtube Speed By Channel userscript.
+that channel manually. One switch in the Channel settings tab of
+Subscriptions settings turns all channel playback settings off without deleting
+them, and the same tab imports speeds saved by the Youtube Speed By Channel
+userscript.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/bbec3cfc-f1ce-47b1-866a-54c515697d17">
@@ -29,7 +30,7 @@ the same tab imports speeds saved by the Youtube Speed By Channel userscript.
 YouTube Music audio tracks and audio-only formats use a dedicated artwork
 player with an optional animated audio visualizer.
 
-Enable the Music Mode control in Playback settings, then turn it on from the
+Enable the Music Mode control in Player settings, then turn it on from the
 player menu. New videos in that tab start from the beginning at 1×, regardless
 of saved progress or your usual speed. A headphone badge marks the active mode.
 The mode resets when you restart the app. Video cards mark music videos with a
@@ -40,7 +41,7 @@ normal speed.
 
 ### Audio-only listening
 
-Turn on **Hide Video** under Player controls in Playback settings to black out
+Turn on **Hide Video** under Player controls in Player settings to black out
 the picture from the player menu while the video keeps playing. On phones and
 tablets, **Switch to audio formats in the background** plays audio only while
 the app is in the background or the screen is off, which saves data and
@@ -310,7 +311,7 @@ and configurable keyboard shortcuts.
 ### Volume boost, mono audio and loudness normalization
 
 Make quiet videos louder with up to 200% volume. Turn on **Volume Boost** under
-Player controls in Playback settings, then pick a level from the player menu
+Player controls in Player settings, then pick a level from the player menu
 with its slider or presets. The boost applies to the current tab and resets in
 new tabs.
 
@@ -318,14 +319,14 @@ On desktop and Android, **Normalize loudness** turns down videos loaded with
 the Local API that are louder than most, so the volume doesn't jump between
 videos. **Mono audio** plays both audio channels in both ears, for videos
 whose sound only comes out of one side. Turn it on under Player controls in
-Playback settings, then switch it from the player menu. Like the boost, it
+Player settings, then switch it from the player menu. Like the boost, it
 applies to the current tab. These options are not available on iOS.
 
 <img width="401" height="210" style="max-width: min(100%, 401px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/a0096e9a-6dcb-4bc2-8f07-b47f0e7986de" alt="Mono Audio turned on in the player menu">
 
 ### Seek history
 
-Turn on **Remember where you skipped from** in Playback settings to get back
+Turn on **Remember where you skipped from** in Player settings to get back
 to where you were after a mistaken seek. The player menu lists the positions
 you jumped away from with their chapter and how long ago you left them, and
 <kbd>Ctrl</kbd> + <kbd>Z</kbd> and <kbd>Ctrl</kbd> + <kbd>Shift</kbd> +
@@ -427,7 +428,7 @@ to look around; clicking still plays or pauses the video.
 ### Mobile player gestures
 
 Swipe horizontally in fullscreen to seek, with a target-time display and frame
-previews when available. Enable or disable the gesture in Playback settings.
+previews when available. Enable or disable the gesture in Player settings.
 The swipe-to-seek preview can be turned off while keeping the seek-bar
 feedback. In fullscreen, brightness, volume and playback speed swipes show only
 their indicator, without revealing the player controls. Double-tap with two
@@ -445,7 +446,7 @@ Zoom into videos from the player menu with a slider or presets. Press
 <kbd>Z</kbd> to zoom in, <kbd>Shift</kbd> + <kbd>Z</kbd> to zoom out, or hold
 <kbd>Shift</kbd> and drag to pan the visible area.
 
-Turn on **Rotate Video** and **Mirror video** under Player controls in Playback
+Turn on **Rotate Video** and **Mirror video** under Player controls in Player
 settings to add them to the player menu. Rotate videos recorded sideways or
 upside down, also with <kbd>Shift</kbd> + <kbd>R</kbd> and <kbd>Shift</kbd> +
 <kbd>L</kbd>, or mirror the picture to follow dance, workout and instrument
@@ -463,7 +464,7 @@ When a video is available in several codecs, switch between them in the header
 of the resolution menu. **Auto** prefers codecs your device can decode in
 hardware.
 
-On Android, set **Quality limit on metered networks** in Playback settings so
+On Android, set **Quality limit on metered networks** in Player settings so
 videos start at a lower quality on mobile data and other metered networks. You
 can still choose a higher quality in the player.
 
@@ -471,12 +472,12 @@ can still choose a higher quality in the player.
 
 ### Data saver and buffering presets
 
-**Data saver** in Playback settings lowers video quality, thumbnail size and
+**Data saver** in Player settings lowers video quality, thumbnail size and
 buffering with one choice, always or only on metered networks.
 
 To fine-tune buffering, choose how much video loads ahead, how much stays
 loaded for rewinding, and how much must load before playback starts in the
-Buffering section of Playback settings. Pick the Data saver, Default or Smooth
+Buffering section of Player settings. Pick the Data saver, Default or Smooth
 playback preset or adjust the sliders, each with a note on its trade-off
 between data use, memory and start-up delay. Changes apply to the video that is
 already playing.
@@ -484,7 +485,7 @@ already playing.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/785b9841-e787-49f0-87bc-57bba0be5ec6">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/b44efe25-581d-4ab5-9334-01d98257ba0b">
-  <img width="700" height="93" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Data saver setting in Playback" src="https://github.com/user-attachments/assets/785b9841-e787-49f0-87bc-57bba0be5ec6">
+  <img width="700" height="93" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Data saver setting in Player settings" src="https://github.com/user-attachments/assets/785b9841-e787-49f0-87bc-57bba0be5ec6">
 </picture>
 
 <picture>
@@ -1105,12 +1106,12 @@ history and recommendations, and are never restored or synced.
 On desktop, <kbd>Ctrl</kbd> + middle-click unloads a tab without closing it.
 Quick <kbd>Ctrl</kbd> + <kbd>Tab</kbd> presses switch tabs immediately; hold
 <kbd>Ctrl</kbd> to open the tab switcher. Choose a loading bar or classic dot
-for loading tabs and the height of vertical tabs in Appearance settings. In
-General settings, choose whether closing the last tab also closes the window.
+for loading tabs, the height of vertical tabs, and whether closing the last tab
+also closes the window in the Tabs tab of General settings.
 
 On desktop and Android, background tabs stay loaded until memory runs low, then
 the least recently used ones unload automatically and keep their back and
-forward history. Adjust or turn this off in Advanced settings. A badge marks
+forward history. Adjust or turn this off in General settings. A badge marks
 automatically unloaded tabs.
 
 On phones, swipe across the header to switch tabs or pull it down to open the
@@ -1150,7 +1151,7 @@ phones, pinned items appear in the More menu.
 ### Video card shortcuts
 
 On phones, choose separate left and right swipe actions for video cards in
-General settings. Shortcuts include queueing, playlists, bookmarks, watch
+Appearance settings. Shortcuts include queueing, playlists, bookmarks, watch
 history, downloads, copying links, and sharing. Both gestures are off by
 default. Swipe again to undo queue, Play Next, watched and download actions.
 Swipe actions also work in Downloads, and the Bookmark swipe removes a video
@@ -1188,9 +1189,9 @@ D-pad, and scroll with the right stick. The current control receives
 theme-aware focus feedback.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20260831T114548Z-gamepad-navigation-dark-dark-9be08dd476.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20260831T114548Z-gamepad-navigation-light-light-f044bdd7dc.png">
-  <img width="253" height="284" style="max-width: min(100%, 253px); height: auto;" loading="lazy" decoding="async" alt="Gamepad focus feedback in Settings" src="https://github.com/OpenTubeX/media/releases/download/attachments/20260831T114548Z-gamepad-navigation-dark-dark-9be08dd476.png">
+  <source media="(prefers-color-scheme: dark)" srcset="/extra-features/gamepad-navigation-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="/extra-features/gamepad-navigation-light.webp">
+  <img width="252" height="222" style="max-width: min(100%, 252px); height: auto;" loading="lazy" decoding="async" alt="Gamepad focus feedback in Settings" src="/extra-features/gamepad-navigation-dark.webp">
 </picture>
 
 ### Search history, link previews and filters
@@ -1229,9 +1230,9 @@ reset button, and the player menu highlights the Playback speed, Zoom, Volume
 Boost and Theater Mode tiles while they are changed.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/42503723-5f15-4706-998c-37a63abea768">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/cb56dbc1-cedf-4370-8fb4-d3bc9e71cd95">
-  <img width="434" height="300" style="max-width: min(100%, 434px); height: auto;" loading="lazy" decoding="async" alt="General settings with Browsing, Language and region, and System tabs" src="https://github.com/user-attachments/assets/42503723-5f15-4706-998c-37a63abea768">
+  <source media="(prefers-color-scheme: dark)" srcset="/extra-features/general-settings-tabs-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="/extra-features/general-settings-tabs-light.webp">
+  <img width="451" height="300" style="max-width: min(100%, 451px); height: auto;" loading="lazy" decoding="async" alt="General settings with Behavior, Tabs, Notifications, and Language and region tabs" src="/extra-features/general-settings-tabs-dark.webp">
 </picture>
 
 <img width="401" height="144" style="max-width: min(100%, 401px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/9d73c335-f03d-4ea3-b06f-47a25cbfc602" alt="Player menu with the Playback speed tile highlighted at 1.5x">
@@ -1372,32 +1373,33 @@ Open video information, comments, playlists, chapters, live chat, the watch
 queue, or Up Next recommendations in rearrangeable full-screen docks. Drag a
 dock's edge to make it wider or narrower; the width is remembered, and
 double-clicking the edge restores the default. Choose and reorder fullscreen
-action buttons in **Customize interface**, including an optional shortcut to
-the download dialog, and choose which player elements stay visible while
-playback is paused in Player settings. In portrait on phones, panels open as
-full-width bottom sheets that you can drag.
+action buttons in **Customize player** in Player settings, including an
+optional shortcut to the download dialog, and choose which player elements stay
+visible while playback is paused in Player settings. In portrait on phones,
+panels open as full-width bottom sheets that you can drag.
 
 <img width="533" height="300" style="max-width: min(100%, 533px); height: auto;" loading="lazy" decoding="async" src="https://github.com/OpenTubeX/media/releases/download/attachments/20261112T081539Z-fullscreen-dock-width-resize-103c66f62c.webp" alt="Dragging the edge of the fullscreen side panels to make them wider">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/2f2d069e-b86c-4010-8343-b9701c3877bb">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/7c1d17b4-7930-4f2c-a537-1920fcac125f">
-  <img width="410" height="300" style="max-width: min(100%, 410px); max-height: 300px;" loading="lazy" decoding="async" alt="Fullscreen action customizer" src="https://github.com/user-attachments/assets/2f2d069e-b86c-4010-8343-b9701c3877bb">
+  <source media="(prefers-color-scheme: dark)" srcset="/extra-features/fullscreen-actions-customizer-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="/extra-features/fullscreen-actions-customizer-light.webp">
+  <img width="410" height="300" style="max-width: min(100%, 410px); max-height: 300px;" loading="lazy" decoding="async" alt="Fullscreen action customizer" src="/extra-features/fullscreen-actions-customizer-dark.webp">
 </picture>
 
 ### Customize interface
 
-Customize navigation, Quick settings, player controls and fullscreen actions
-on one **Customize interface** page in Appearance settings, with a live preview
-for each. Add, remove and reorder navigation destinations for the desktop
-sidebar and mobile bottom bar. Put each player control on the control bar, in
-the player menu, or nowhere, and reorder the player menu and the tabs of the
-Subscriptions page.
+Customize navigation and Quick settings in the Navigation tab of Appearance
+settings, and player controls and fullscreen actions with **Customize player**
+in Player settings, with a live preview for each. Add, remove and reorder
+navigation destinations for the desktop sidebar and mobile bottom bar. Put each
+player control on the control bar, in the player menu, or nowhere, and reorder
+the player menu. Reorder the tabs of the Subscriptions page with **Customize
+subscription tabs** in Subscription settings.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/87ad1b56-d6b5-479b-8157-057524f2ef2c">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/662c76b3-0572-42b4-bc54-0f2374888a17">
-  <img width="596" height="300" style="max-width: min(100%, 596px); height: auto;" loading="lazy" decoding="async" alt="Control bar tab in Customize interface with the Control bar and Player menu sections and the player preview" src="https://github.com/user-attachments/assets/87ad1b56-d6b5-479b-8157-057524f2ef2c">
+  <img width="596" height="300" style="max-width: min(100%, 596px); height: auto;" loading="lazy" decoding="async" alt="Control bar tab in Customize player with the Control bar and Player menu sections and the player preview" src="https://github.com/user-attachments/assets/87ad1b56-d6b5-479b-8157-057524f2ef2c">
 </picture>
 
 On mobile, keep the bar visible while scrolling, and show labels for all
@@ -1429,9 +1431,9 @@ less powerful devices. Switch between the Material Symbols and Remix Icon packs 
 the interface.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e1892712-bee1-481e-afce-e54383a1d74b">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/6573cbd7-3c0e-485e-815b-0d11af4cf0a4">
-  <img width="700" height="231" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Font Size setting at 150% in the Layout settings" src="https://github.com/user-attachments/assets/e1892712-bee1-481e-afce-e54383a1d74b">
+  <source media="(prefers-color-scheme: dark)" srcset="/extra-features/font-size-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="/extra-features/font-size-light.webp">
+  <img width="700" height="252" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Font Size setting at 150% in the Theme settings" src="/extra-features/font-size-dark.webp">
 </picture>
 
 <picture>

@@ -25,7 +25,7 @@ Support depends on yt-dlp and the site; some links require authentication or are
 
 ## Set your playback defaults
 
-1. Open **Settings → Playback**.
+1. Open **Settings → Player**.
 2. Adjust default quality, **Default playback speed**, or autoplay options to suit your connection and viewing preferences.
 3. If you use subtitles, set your preferred caption language and appearance in the **Captions** tab.
 4. Open another video to check your defaults.
@@ -33,14 +33,14 @@ Support depends on yt-dlp and the site; some links require authentication or are
 <picture>
   <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/player-dark.webp" type="image/webp" />
   <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/player-light.webp" type="image/webp" />
-  <img src="/docs-images/player-light.webp" alt="Playback settings showing data saver, default quality, media format, subtitle, and Ambient Mode preferences." width="1232" height="820" loading="lazy" decoding="async" />
+  <img src="/docs-images/player-light.webp" alt="Player settings on the Playback tab showing data saver, default quality, media format, subtitle, and Ambient Mode preferences." width="1232" height="820" loading="lazy" decoding="async" />
 </picture>
 
-*Desktop Playback settings. Player controls change the current video; settings let you choose defaults.*
+*Desktop Player settings. Player controls change the current video; settings let you choose defaults.*
 
 **Start videos automatically**, **Autoplay recommended videos**, and **Autoplay playlist videos** control different behaviors. Turn off the ones you do not want.
 
-Per-channel settings in the **Channel settings** tab can override your default playback speed, quality, subtitles, and volume for a channel, so check those if one channel behaves differently.
+Per-channel settings in **Settings → Subscriptions → Channel settings** can override your default playback speed, quality, subtitles, and volume for a channel, so check those if one channel behaves differently.
 
 ## Find and customize keyboard shortcuts
 
@@ -63,6 +63,6 @@ Use settings search when you know an option's name but not its category. The [Fe
 
 ## Mobile and Linux differences
 
-On Android and iOS/iPadOS, tap to show player controls. Background playback can continue when you switch apps. To keep playing after the screen locks, leave **Settings → Playback → Continue playback when the screen is locked** on; turn it off to pause when the app is no longer visible. Android's media notification provides playback controls; on iOS/iPadOS, use the lock-screen or Control Center media controls. When you leave the app while a video plays, it enters Picture-in-Picture; turn off **Settings → Playback → Player → Automatically enter Picture-in-Picture** to keep playing in the background without the floating player. If Android playback stops after the screen locks, see [background playback troubleshooting](/docs/troubleshooting/#android-background-playback-stops).
+On Android and iOS/iPadOS, tap to show player controls. Background playback can continue when you switch apps. To keep playing after the screen locks, leave **Settings → Player → Playback → Continue playback when the screen is locked** on; turn it off to pause when the app is no longer visible. Android's media notification provides playback controls; on iOS/iPadOS, use the lock-screen or Control Center media controls. When you leave the app while a video plays, it enters Picture-in-Picture; turn off **Settings → Player → Viewing → Automatically enter Picture-in-Picture** to keep playing in the background without the floating player. If Android playback stops after the screen locks, see [background playback troubleshooting](/docs/troubleshooting/#android-background-playback-stops).
 
 On Linux Wayland, the automatic Picture-in-Picture trigger for minimizing the window only works on KDE Plasma. On other Wayland desktops, use **When the window loses focus or is switched away** instead. Desktop window and external-player options do not all apply to the mobile apps.
