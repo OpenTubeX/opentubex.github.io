@@ -38,6 +38,7 @@ for (const arch of ['x64', 'arm64']) {
 }
 
 add('/linux/pacman-x64', '-amd64.pacman');
+add('/linux/pacman-arm64', '-arm64.pacman');
 add('/ios/ipa-unsigned', '-ios-unsigned.ipa', 'OpenTubeX', 'opentubex-', 'plain');
 add('/tvos/ipa-unsigned', '-tvos-unsigned.ipa', 'OpenTubeX', 'opentubex-', 'plain');
 // The Local API extension's file name has no version.

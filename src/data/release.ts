@@ -348,6 +348,11 @@ export const downloadGroups: DownloadGroup[] = [
 				url: downloadUrl(`opentubex-${releaseVersion}-beta-amd64.pacman`),
 				icon: 'lucide:download',
 			},
+			{
+				label: '.pacman (arm64)',
+				url: downloadUrl(`opentubex-${releaseVersion}-beta-arm64.pacman`),
+				icon: 'lucide:download',
+			},
 		],
 	},
 	{
