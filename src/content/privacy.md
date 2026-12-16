@@ -87,7 +87,7 @@ Each service below can see the listed data. "IP address" means your real address
 You choose where videos come from. Each source sees what you watch and search for.
 
 - **Local extractor.** YouTube/Google sees your IP address, the API requests, media and image requests, video and channel IDs, searches, and timing.
-- **Invidious.** The Invidious operator sees your IP address, what you request and search for, and timing. YouTube usually sees only the instance's IP address. If the instance has video proxying turned off, YouTube sees your IP address for video streams. Translating a comment, description, or post sends its text directly to YouTube.
+- **Invidious.** The Invidious operator sees your IP address, what you request and search for, and timing. YouTube usually sees only the instance's IP address. If the instance has video proxying turned off, YouTube sees your IP address for video streams. Translating a comment, description, post, or chat message sends its text directly to YouTube, unless **Settings → General → Language and region → Translation service** is set to **On this device**.
 - **`yt-dlp` playback and downloads.** YouTube or the site you open, its media servers, and your proxy, if you set one, see your IP address, the pages and media you request, media IDs, formats, and timing. Media servers also receive the headers and cookies needed for the stream. If you configure login cookies, they may identify your account to that site. `yt-dlp` uses the proxy you set in OpenTubeX.
 - **Other platforms.** Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion, media.ccc.de, and their media servers see your IP address, searches, the channels and media you request, and timing. PeerTube searches go to SepiaSearch.
 - **External media links.** Opening a link from another site contacts that site and its media servers directly, even if you use Invidious for YouTube. See [external media playback](/docs/playback/#play-a-link-from-another-site).
@@ -124,6 +124,7 @@ These services are contacted only when you use the feature:
 - The proxy test at ipwho.is, which shows the address and location your proxy reveals.
 - The icons of search engines you enable for the context menu.
 - Cast devices, which receive the media address and details. A Chromecast also loads Google's default media receiver.
+- Translation on this device. The first time you translate a language, the app downloads Mozilla's translation engine and that language's model from firefox.settings.services.mozilla.com and firefox-settings-attachments.cdn.mozilla.net, which see your IP address, the languages, and timing. Mozilla's server refuses Chrome-based browsers, so the desktop and Android apps identify as Firefox for these downloads. The text you translate stays on your device.
 
 ### Proxies, VPNs, and Tor
 
