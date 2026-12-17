@@ -1,1 +1,0 @@
-"use strict";(self.rspackChunkopentubex=self.rspackChunkopentubex||[]).push([[824],{27691(n,t,e){e.d(t,{},{P:async function(n,t){return await fetch(n,t)},c:async function(n,t){return await fetch(n,t)}})}}]);
