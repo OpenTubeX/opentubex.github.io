@@ -504,8 +504,8 @@ Show dislike count using [Return YouTube Dislike](https://returnyoutubedislike.c
 
 ### Follow channels on other platforms
 
-Follow channels on Twitch, SoundCloud, PeerTube, Rumble, Odysee and
-Dailymotion, and conferences on media.ccc.de, without an account. Their uploads
+Follow channels on Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion and
+Bilibili, and conferences on media.ccc.de, without an account. Their uploads
 and live streams appear in a Platforms tab on the Subscriptions page and in the
 New feed, their channels and playlists open in the app, and search covers these
 platforms. The Channels page lists followed channels next to your YouTube
