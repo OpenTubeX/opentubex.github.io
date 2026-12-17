@@ -1583,11 +1583,13 @@ devices](/docs/sync/) for setup, pairing, and recovery limitations.
 Sign in with a YouTube account in **Accounts & sync** settings to comment,
 reply, and edit or delete your own comments, with @mention suggestions, switch
 between your account's channels, and see your YouTube recommendations on Home.
-Comment on posts, vote in polls, answer quizzes, and like or dislike posts.
-Separate switches can keep your subscriptions and playlists in sync with
-YouTube in both directions, including Watch later and Liked videos, add
-watched videos to your YouTube history, let you like and dislike videos, and
-notify you about replies to comments you posted in OpenTubeX. Each sign-in
+Comment on posts, vote in polls, answer quizzes, and like or dislike videos,
+posts, and comments. OpenTubeX remembers what you liked and voted for, and by
+default only shows the likes you made in OpenTubeX. Separate switches can keep your
+subscriptions and playlists in sync with YouTube in both directions, including
+Watch later and Liked videos, add watched videos to your YouTube history, show
+the likes and dislikes you made in other YouTube apps, and notify you about
+replies to comments you posted in OpenTubeX. Each sign-in
 starts with all of them off. You can also import your YouTube watch history.
 
 Videos YouTube blocks for signed-out viewers, for example with an IP block or a
