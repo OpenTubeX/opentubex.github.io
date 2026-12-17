@@ -28,11 +28,11 @@
 <li>Try a second public video. If only one fails, it may be removed, private, region-restricted, or otherwise unavailable. For age-restricted or members-only videos, see <a href="#age-restricted-or-members-only-videos">below</a>.</li>
 <li>Check your connection and restart OpenTubeX.</li>
 <li><a href="/docs/installing/#update-without-starting-over">Update the app</a>. YouTube changes can break extraction in older versions.</li>
-<li>If you changed playback or provider settings, review them under <strong>Playback</strong> and <strong>Advanced</strong>. Try returning the affected option to its default and retry the same video.</li>
+<li>If you changed playback or provider settings, review them under <strong>Player</strong> and <strong>Advanced</strong>. Try returning the affected option to its default and retry the same video.</li>
 <li>Check <a href="https://github.com/OpenTubeX/OpenTubeX/issues">existing issues</a> for the same error before opening a report.</li>
 </ol>
 <p>For buffering, try a lower quality in the player. With the Local API, <strong>Always use backup media server</strong> in <strong>Settings → Advanced → Providers</strong> can help when YouTube’s assigned server is slow. If you use a proxy or an alternative provider, check whether the problem also happens without that configuration. Note which setting made a difference.</p>
-<p>If search and channel pages work but videos fail, OpenTubeX already tries the other <a href="/docs/providers/#choose-a-stream-extraction-method">stream extraction method</a> by default (not in OpenTubeX Lite or the web app). The error message also offers <strong>Retry with built-in extraction</strong> or <strong>Retry with yt-dlp extraction</strong>. Include the failing method in your report. To keep a recovery error on screen instead of a brief notification, turn on <strong>Settings → Playback → Pause after playback errors</strong>.</p>
+<p>If search and channel pages work but videos fail, OpenTubeX already tries the other <a href="/docs/providers/#choose-a-stream-extraction-method">stream extraction method</a> by default (not in OpenTubeX Lite or the web app). The error message also offers <strong>Retry with built-in extraction</strong> or <strong>Retry with yt-dlp extraction</strong>. Include the failing method in your report. To keep a recovery error on screen instead of a brief notification, turn on <strong>Settings → Player → Playback → Pause after playback errors</strong>.</p>
 <p>If the error says YouTube has blocked your IP address, switch to a different VPN or proxy, or try another <a href="/docs/providers/">provider</a>. If you are signed in to a YouTube account with the Local API, you can also choose <strong>Retry with YouTube account</strong>.</p>
 <h3 id="age-restricted-or-members-only-videos">Age-restricted or members-only videos</h3>
 <p>Age-restricted videos need an age-verified Google account. With the Local API, sign in under <strong>Settings → Accounts &#x26; sync → YouTube account</strong>, then choose <strong>Retry with YouTube account</strong> on the video, or turn on <strong>Automatically play blocked videos with this account</strong> to skip that step.</p>
@@ -65,7 +65,7 @@
 <h2 id="android-background-playback-stops">Android background playback stops</h2>
 <ol>
 <li>Confirm that playback works with the app in the foreground.</li>
-<li>In OpenTubeX, check that <strong>Settings → Playback → Continue playback when the screen is locked</strong> is on.</li>
+<li>In OpenTubeX, check that <strong>Settings → Player → Playback → Continue playback when the screen is locked</strong> is on.</li>
 <li>Open Android’s app information for OpenTubeX and review its battery/background usage settings. Allow background activity if Android has restricted it; names vary by device.</li>
 <li>Check notification permission if media controls are missing.</li>
 <li>Test again with the screen locked and note whether the problem happens on Wi-Fi, mobile data, or both.</li>
@@ -81,7 +81,7 @@
 <li>Include the OpenTubeX version, operating system/version, installation method, processor architecture, primary API, stream extraction method, and whether you use a regular release or nightly build. For mobile apps, include the device model.</li>
 <li>Write numbered steps that reproduce the problem, what you expected, and what happened instead. Include the affected video URL if it is public and relevant.</li>
 <li>Copy the exact error text and attach a screenshot or short recording if it explains the problem. Mention any settings changes or workarounds you tested.</li>
-<li>For problems that are hard to describe, turn on <strong>Settings → Advanced → System → Diagnostics → Enable diagnostic logging</strong>, reproduce the problem, then choose <strong>Copy report</strong> or <strong>Save report</strong> and attach it.</li>
+<li>For problems that are hard to describe, turn on <strong>Settings → Advanced → Troubleshooting → Diagnostics → Enable diagnostic logging</strong>, reproduce the problem, then choose <strong>Copy report</strong> or <strong>Save report</strong> and attach it.</li>
 </ol>
 <p>Diagnostic logs stay in memory until you copy or save them, and turning logging off deletes them. Reports leave out cookies, tokens, IP addresses, and URL parameters, but can include IDs of videos you played. Check a report before you share it.</p>
 <p>Remove personal information from screenshots and logs. Do not attach cookies, passwords, sync recovery information, or your full viewing database to a public issue.</p>

@@ -78,15 +78,15 @@
 <p>You choose where videos come from. Each source sees what you watch and search for.</p>
 <ul>
 <li><strong>Local extractor.</strong> YouTube/Google sees your IP address, the API requests, media and image requests, video and channel IDs, searches, and timing.</li>
-<li><strong>Invidious.</strong> The Invidious operator sees your IP address, what you request and search for, and timing. YouTube usually sees only the instance’s IP address. If the instance has video proxying turned off, YouTube sees your IP address for video streams. Translating a comment, description, or post sends its text directly to YouTube.</li>
+<li><strong>Invidious.</strong> The Invidious operator sees your IP address, what you request and search for, and timing. YouTube usually sees only the instance’s IP address. If the instance has video proxying turned off, YouTube sees your IP address for video streams. Translating a comment, description, post, caption, or chat message sends its text directly to YouTube, unless <strong>Settings → General → Language and region → Translation service</strong> is set to <strong>On this device</strong>.</li>
 <li><strong><code>yt-dlp</code> playback and downloads.</strong> YouTube or the site you open, its media servers, and your proxy, if you set one, see your IP address, the pages and media you request, media IDs, formats, and timing. Media servers also receive the headers and cookies needed for the stream. If you configure login cookies, they may identify your account to that site. <code>yt-dlp</code> uses the proxy you set in OpenTubeX.</li>
-<li><strong>Other platforms.</strong> Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion, media.ccc.de, and their media servers see your IP address, searches, the channels and media you request, and timing. PeerTube searches go to SepiaSearch.</li>
+<li><strong>Other platforms.</strong> Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion, Bilibili, media.ccc.de, and their media servers see your IP address, searches, the channels and media you request, and timing. PeerTube searches go to SepiaSearch.</li>
 <li><strong>External media links.</strong> Opening a link from another site contacts that site and its media servers directly, even if you use Invidious for YouTube. See <a href="/docs/playback/#play-a-link-from-another-site">external media playback</a>.</li>
 </ul>
 <h3 id="on-by-default">On by default</h3>
 <p>These requests happen unless you turn them off:</p>
 <ul>
-<li><strong>Update checks.</strong> GitHub sees your IP address, timing, and standard request headers. Turn them off under <strong>Settings → General → System → Check for updates</strong>.</li>
+<li><strong>Update checks.</strong> GitHub sees your IP address, timing, and standard request headers. Turn them off under <strong>Settings → General → Behavior → Check for updates</strong>.</li>
 <li><strong>Internet connectivity checks.</strong> A server hosted by GrapheneOS sees your IP address, timing, and standard request headers such as the User-Agent. The app sends a <code>HEAD</code> request to <code>connectivitycheck.grapheneos.network/generate_204</code> with no cookies, referrer, or body. It checks at startup, when you return to the app, after connection changes, and while recovering from network errors, and retries failed checks while the system reports a connection. Turn them off under <strong>Settings → Privacy → Internet connectivity checks</strong>.</li>
 <li><strong>Twitch live notifications.</strong> The app checks the Twitch channels you follow every few minutes.</li>
 <li><strong><code>yt-dlp</code> and FFmpeg downloads</strong> on desktop and Android. The app downloads missing tools from GitHub when needed. On Linux and macOS, FFmpeg comes from ffmpeg.martin-riedl.de. These servers see your IP address, timing, and your operating system and processor type. <strong>Settings → Advanced → External software → Managed tool updates</strong> controls updates. Desktop updates automatically by default, Android asks first, and you can also choose manual updates only.</li>
@@ -112,6 +112,7 @@
 <li>The proxy test at ipwho.is, which shows the address and location your proxy reveals.</li>
 <li>The icons of search engines you enable for the context menu.</li>
 <li>Cast devices, which receive the media address and details. A Chromecast also loads Google’s default media receiver.</li>
+<li>Translation on this device. The first time you translate between two languages, the app downloads Mozilla’s translation engine and the models for that direction from firefox.settings.services.mozilla.com and firefox-settings-attachments.cdn.mozilla.net, which see your IP address, the languages, and timing. Mozilla’s server refuses Chrome-based browsers, so the desktop and Android apps identify as Firefox for these downloads. The text you translate stays on your device.</li>
 </ul>
 <h3 id="proxies-vpns-and-tor">Proxies, VPNs, and Tor</h3>
 <p>A VPN or Tor hides your IP address from the services you contact. They see the VPN or Tor exit address, what you request, and timing. The VPN provider or Tor network can see connection metadata, depending on your setup.</p>
