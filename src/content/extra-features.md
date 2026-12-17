@@ -1039,8 +1039,7 @@ use the community-maintained [AiSList](https://github.com/Override92/AiSList).
 OpenTubeX hides listed channels from search results, trending, Home
 recommendations and watch-page recommendations. Videos from channels that
 likely post AI-generated content stay visible with a **Possibly AI-generated**
-tag. Subscriptions and channel pages stay unfiltered, and the setting only
-affects results loaded through the Local API.
+tag. Subscriptions and channel pages stay unfiltered.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261025T070559Z-aislist-results-dark-dark-ee595cd33a.png">
