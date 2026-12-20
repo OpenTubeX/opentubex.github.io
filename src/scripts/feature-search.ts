@@ -18,15 +18,24 @@ if (search && form && status && empty) {
 	const catalog = document.querySelector<HTMLElement>('.feature-catalog');
 	const descriptions = new Map<string, string>();
 	let loading: Promise<void> | undefined;
+	let failed = false;
 
 	// Descriptions live on the category pages, so load them only once someone searches.
 	const loadDescriptions = () => {
 		loading ??= fetch('/features/search-index.json')
-			.then((response) => (response.ok ? response.json() : []))
+			.then((response) => {
+				if (!response.ok) throw new Error(`Search index returned ${response.status}`);
+				return response.json();
+			})
 			.then((entries: { slug: string; text: string }[]) => {
 				for (const entry of entries) descriptions.set(entry.slug, normalize(entry.text));
+				failed = false;
 			})
-			.catch(() => {});
+			.catch(() => {
+				// Say so, and retry on the next search.
+				failed = true;
+				loading = undefined;
+			});
 		return loading;
 	};
 
@@ -41,7 +50,8 @@ if (search && form && status && empty) {
 			if (!card.element.hidden) matches++;
 		}
 		for (const group of groups) group.hidden = !group.querySelector('[data-feature]:not([hidden])');
-		status.textContent = terms.length ? `${matches} of ${cards.length} features` : '';
+		const partial = failed ? ', searching names and summaries only' : '';
+		status.textContent = terms.length ? `${matches} of ${cards.length} features${partial}` : '';
 		empty.hidden = matches > 0;
 	};
 

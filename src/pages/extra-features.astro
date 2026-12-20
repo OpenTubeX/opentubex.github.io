@@ -3,7 +3,13 @@ import { featureCategories } from '../data/features';
 import { FEATURES_PATH, legacyAnchorTargets } from '../lib/feature-catalog';
 
 // The features page used to live here as one long page, so links to its headings still arrive here.
-const targets = legacyAnchorTargets(featureCategories);
+const targets = {
+	...legacyAnchorTargets(featureCategories),
+	// Removed entries whose topics the guides still cover.
+	'diagnostic-reports': '/docs/troubleshooting/#report-a-bug',
+	'backup-media-server': '/docs/providers/#when-a-provider-stops-working',
+	'automatic-stream-extraction-fallback': '/docs/providers/#choose-a-stream-extraction-method',
+};
 const canonical = new URL(FEATURES_PATH, Astro.site).href;
 ---
 
@@ -15,8 +21,14 @@ const canonical = new URL(FEATURES_PATH, Astro.site).href;
 		<meta name="robots" content="noindex" />
 		<link rel="canonical" href={canonical} />
 		<script is:inline define:vars={{ targets, fallback: FEATURES_PATH }}>
-			var target = location.hash && targets[decodeURIComponent(location.hash.slice(1))];
-			location.replace(target || fallback);
+			var target = fallback;
+			try {
+				var heading = decodeURIComponent(location.hash.slice(1));
+				if (Object.prototype.hasOwnProperty.call(targets, heading)) target = targets[heading];
+			} catch (error) {
+				// A malformed fragment still forwards to the overview.
+			}
+			location.replace(target);
 		</script>
 		<noscript><meta http-equiv="refresh" content={`0;url=${FEATURES_PATH}`} /></noscript>
 	</head>

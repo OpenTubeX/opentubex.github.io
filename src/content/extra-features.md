@@ -387,7 +387,10 @@ Seek steps for the arrow keys and <kbd>J</kbd>/<kbd>L</kbd> can grow with the pl
 
 ### Skip silence
 
-<!-- summary: Jump over the silent parts of a video. -->
+<!--
+summary: Jump over the silent parts of a video.
+platforms: Desktop, Android, Web
+-->
 
 Jump over detected silent parts of a video. Enable this behavior in Player
 settings, and choose whether new tabs start with it enabled. Not available on
@@ -420,7 +423,10 @@ and configurable keyboard shortcuts.
 
 ### Volume boost, mono audio and loudness normalization
 
-<!-- summary: Make quiet videos louder, even out loud ones, or play mono audio. -->
+<!--
+summary: Make quiet videos louder, even out loud ones, or play mono audio.
+platforms: Desktop, Android, Web
+-->
 
 Make quiet videos louder with up to 200% volume. Turn on **Volume Boost** under
 Player controls in Player settings, then pick a level from the player menu
