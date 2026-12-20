@@ -158,8 +158,9 @@ the current video; opening another video resets the offset.
 ### Caption translation and secondary captions
 
 Choose a preferred caption language, and translate captions into any language
-offered by YouTube. Show a second caption track alongside the main captions,
-for example to read a translation and the original language together. The
+offered by YouTube or on your device. Show a second caption track alongside the
+main captions, for example to read a translation and the original language
+together. The
 auto-translation you pick in the player is kept for later videos. You can also
 load a local SRT or WebVTT file for the current video from the captions menu.
 
@@ -178,9 +179,15 @@ turn on **Dub videos in languages you don't read** in Player settings to play a
 dub in one you read. With the Local API, **Content language** chooses the
 language of YouTube's translations.
 
-Translate comments, video and channel descriptions, and community posts in
-other languages into the app language with a button, or automatically. Choose
-which of them to translate in the Translation section of General settings.
+Translate comments, video and channel descriptions, community posts and live
+chat messages in other languages into the app language with a button, or
+automatically. Choose which of them to translate in the Translation section of
+General settings. Set **Translation service** to **On this device** to
+translate with Mozilla's language models, so no text leaves your device. Each
+language's model downloads the first time you need it, and **Download language
+models** can limit that to translations you start or ask first. Your own Twitch
+chat messages can be sent in the stream's language, and you can edit the
+translation before sending it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/fde70fa0-e223-4077-b521-3fecf9f9e3e5">
@@ -192,6 +199,12 @@ which of them to translate in the Translation section of General settings.
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/912f2e47-9b09-4a97-8262-f0eb63d4bc10">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/be24f851-7fb9-46ab-b616-2ceffab325c5">
   <img width="514" height="300" style="max-width: min(100%, 514px); height: auto;" loading="lazy" decoding="async" alt="Channel page showing the original channel name and description" src="https://github.com/user-attachments/assets/912f2e47-9b09-4a97-8262-f0eb63d4bc10">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/b5033924-3df7-4b12-a310-0755fcc8bd1e">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/d2ce4eed-b227-4e36-8bda-29b5731170a3">
+  <img width="378" height="300" style="max-width: min(100%, 378px); height: auto;" loading="lazy" decoding="async" alt="Live chat with German and Japanese messages translated into English below them" src="https://github.com/user-attachments/assets/b5033924-3df7-4b12-a310-0755fcc8bd1e">
 </picture>
 
 ### Auto Picture-in-Picture
@@ -425,11 +438,12 @@ to look around; clicking still plays or pauses the video.
 
 ### Mobile player gestures
 
-Swipe horizontally in fullscreen to seek, with a target-time display and frame
-previews when available. Enable or disable the gesture in Player settings.
-The swipe-to-seek preview can be turned off while keeping the seek-bar
-feedback. In fullscreen, brightness, volume and playback speed swipes show only
-their indicator, without revealing the player controls. Double-tap with two
+Turn on **Swipe left or right to seek in fullscreen** in Player settings to
+seek with horizontal swipes, with a target-time display and frame previews when
+available. The swipe-to-seek preview can be turned off while keeping the
+seek-bar feedback, and another switch turns off double-tapping the sides of the
+video to skip. In fullscreen, brightness, volume and playback speed swipes show
+only their indicator, without revealing the player controls. Double-tap with two
 fingers to skip to the next chapter or back to the start of the current one.
 Rotating your phone can enter fullscreen automatically; Android also offers an
 option to ignore the system rotation lock for this behavior. On Android, lock
@@ -544,10 +558,18 @@ streaks, and watch in qualities Twitch only offers signed-in viewers, such as
 1440p. Chat can show badges and emotes from Twitch, BetterTTV, FrankerFaceZ and
 7TV, with an emote picker for your messages. Signed in, chat starts with the
 recent messages and highlights the ones meant for you, and you can reply, open
-reply threads, and pick people to mention after typing @. Live streams show
-their title, uptime, category and viewers, and chats that several streams share
-show which channel each message was sent in. Available on desktop and in the
-mobile apps.
+reply threads, and pick people to mention after typing @, emotes after `:` and
+commands after `/`. Chat also shows subscriptions, gifts, raids, cheers and
+announcements, and a viewer's name opens their profile and recent messages.
+Live streams show their title, uptime, category and viewers. Streams that
+several channels stream together name all of them, and chats that several
+streams share show which channel each message was sent in. Available on desktop
+and in the mobile apps.
+
+On desktop, turn on **Play live streams automatically** in the options of a
+followed channel's Following button to play its live streams silently in a
+background tab while OpenTubeX runs, also from the tray, so your account keeps
+its watch streaks.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/27d3b744-253d-4d04-8191-82585835bde6">
@@ -569,10 +591,16 @@ from [RSSHub](https://docs.rsshub.app/), pick an instance, a service and a
 username instead of writing the address yourself. Find podcasts in the Apple
 Podcasts directory, and import or export your feeds as OPML. Feeds refresh
 automatically and together with your subscriptions, new items appear in the New
-feed, and seen marks sync between your devices. Pick a single feed from the
-filter in the RSS tab's header to see only its items. Play episodes with their
-title and cover, add them to the watch queue, mark them as watched, download
-them, or copy their link from their context menu.
+feed, and your feeds and seen marks sync between your devices. Pick a single
+feed from the filter in the RSS tab's header to see only its items. The feed
+manager searches, sorts, renames and reorders your feeds, removes several at
+once, and has a bell for each feed that notifies you about its new items. Feeds
+also appear on the Channels page.
+
+Play episodes with their title, cover, chapters and show notes, add them to the
+watch queue or a playlist, mark them as watched, download them, or copy their
+link from their context menu. Downloaded episodes play without a connection and
+can be removed once you've listened to them.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/b7259fb2-fb84-4982-9229-d24a311de2d3">
@@ -584,6 +612,12 @@ them, or copy their link from their context menu.
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/467ccb78-5aaa-4536-8c27-2e7ef1f31265">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/29b0add3-4a77-4d37-b259-b7deae63e3c3">
   <img width="330" height="300" style="max-width: min(100%, 330px); height: auto;" loading="lazy" decoding="async" alt="Dialog for adding a Twitch feed from RSSHub" src="https://github.com/user-attachments/assets/467ccb78-5aaa-4536-8c27-2e7ef1f31265">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/f7aa6c59-3337-4adb-b3fd-e8f242c048bf">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/8901de6a-b289-4ac3-a92e-83103a5539d7">
+  <img width="421" height="300" style="max-width: min(100%, 421px); height: auto;" loading="lazy" decoding="async" alt="RSS feed manager with search, sorting, a selected feed, notification bells and drag handles" src="https://github.com/user-attachments/assets/f7aa6c59-3337-4adb-b3fd-e8f242c048bf">
 </picture>
 
 <picture>
@@ -613,17 +647,26 @@ Sort subscribed channels into groups, such as Music or Gaming, and select a
 group in the Subscriptions header to filter every feed tab. Give each group an
 icon or any emoji, shown beside its name in the group tabs and the subscribe
 button's group list. Manage groups from the Channels page or a channel's
-subscription settings, and turn off **Show channels in All** to keep a group's
-channels out of the All feed. Subscription imports can sort channels into
-groups from CSV group names or OPML folders. Channels can be sorted by name or
-arranged in a custom order with drag and drop or the arrow keys, and the side
-navigation follows the same order. Groups and the channel order sync with your
-settings.
+subscription settings, or add a channel to a group right after subscribing, and
+turn off **Show channels in All** to keep a group's channels out of the All
+feed. The Channels page's list view shows each channel's groups and last
+upload, and adds several channels to a group, changes their subscription
+settings or unsubscribes from them at once. Subscription imports can sort
+channels into groups from CSV group names or OPML folders. Channels can be
+sorted by name or arranged in a custom order with drag and drop or the arrow
+keys, and the side navigation follows the same order. Groups and the channel
+order sync with your settings.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/ca3bab83-8e71-4503-8a85-fc30e3a3f12d">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/20fe6890-3030-4fc9-880c-d7644ca2574f">
   <img width="700" height="205" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Subscription group chips filtering the Videos feed" src="https://github.com/user-attachments/assets/ca3bab83-8e71-4503-8a85-fc30e3a3f12d">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/d4505bfa-68e3-452d-8e15-601bb075afab">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/ab4ba151-6a38-4620-8303-14efc917118a">
+  <img width="643" height="300" style="max-width: min(100%, 643px); height: auto;" loading="lazy" decoding="async" alt="Channels list view with groups, last uploads and two selected channels" src="https://github.com/user-attachments/assets/d4505bfa-68e3-452d-8e15-601bb075afab">
 </picture>
 
 ### Subscription feed refresh
@@ -680,9 +723,10 @@ lists past notifications with an unread count, including finished downloads,
 available updates and sync problems. Open one in a new tab or mark it as read.
 Notifications you read, remove or clear sync between your devices. Under
 Notifications in General settings, System and in-app is the default. Choose
-System only to always use system notifications without that list, or Off to
-turn notifications off. You can also hide routine notifications that only
-confirm an action.
+In-app only to never show system notifications, with the bell keeping the ones
+you missed, System only to always use system notifications without that list,
+or Off to turn notifications off. You can also hide routine notifications that
+only confirm an action.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/f20f4ab1-5296-4db8-a930-05ca1d41242e">
@@ -915,12 +959,13 @@ the app language, search loaded comments, filter comments from the creator,
 and pin comments locally. The **Timed** sort shows comments about a moment in
 the video as playback reaches it. On mobile, preview the first five loaded
 comments with author avatars below the video, then tap to open the full
-discussion. GIF attachments in comments and replies animate while hovered.
+discussion. GIF attachments in comments and replies animate while hovered, or
+on their own with **Autoplay GIFs in comments** in General settings.
 
 Watch any comment for replies with the bell button next to it, also without a
 YouTube account. Comments you post are watched automatically, and you get a
-notification when the creator hearts one of them. The watched comments are
-listed in General settings.
+notification when the creator hearts one of them or when it reaches 1, 10, 100
+or more likes. The watched comments are listed in General settings.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/5872509f-d167-4b83-8190-9515c525b018">
@@ -1004,7 +1049,9 @@ counts, and Shorts. The Distraction free tab shows each hidden item as a chip,
 grouped by page, so you can fine-tune the selection. You can also hide videos
 you've already watched from search results and recommendations, which autoplay
 then skips, hide search results with fewer views than a minimum you choose,
-and hide the video title in full window and full screen.
+and hide the video title in full window and full screen. To hide a single video
+from search results and recommendations, choose **Hide Video** in its menu; the
+Distraction free tab lists hidden videos so you can show them again.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/bf1bc75a-88e4-4392-9ea2-a5a104bd225a">
@@ -1195,10 +1242,12 @@ theme-aware focus feedback.
 
 Paste a video link into the search bar to see its thumbnail, title, channel,
 and length before you open it; channel links and handles show the channel's
-avatar and name. Links are not sent to the search suggestion service. Revisit
-searches with their filters restored, and use filter chips when searching
-within a channel. Save the same search query with different filters as
-separate presets, and changing the filters on a results page searches again.
+avatar and name. Paste several video links, even mixed with other text, to add
+them all to the queue or a playlist, or open each in a new tab. Links are not
+sent to the search suggestion service. Revisit searches with their filters
+restored, and use filter chips when searching within a channel. Save the same
+search query with different filters as separate presets, and changing the
+filters on a results page searches again.
 Use the arrow beside a recent search or online suggestion to fill the search
 box for editing without submitting it. When YouTube corrects a misspelled
 query, the results say so and link to a search for what you typed.
@@ -1307,9 +1356,18 @@ preview in the custom theme editor.
 
 ### Ambient Mode
 
-Add an ambient glow around the player based on the current video.
+Add an ambient glow around the player based on the current video, and choose
+its strength with a slider in Player settings. **Expanded Ambient Mode** spreads
+the glow across the whole window, where it shows through the navigation and the
+cards around the player.
 
 ![Ambient Mode](https://github.com/user-attachments/assets/3d14f6a5-0ded-4247-9a89-ba71e005b2c3)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="/extra-features/expanded-ambient-mode-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="/extra-features/expanded-ambient-mode-light.webp">
+  <img width="398" height="300" style="max-width: min(100%, 398px); height: auto;" loading="lazy" decoding="async" alt="Watch page with the video's glow showing through the navigation and the video details" src="/extra-features/expanded-ambient-mode-dark.webp">
+</picture>
 
 ### Customizable Home page
 
@@ -1318,9 +1376,12 @@ reminders, and weekly watch activity from configurable Home shelves. Drag
 sections in Customize Home to reorder them. Enable personalized
 recommendations for unwatched videos, ranked locally from viewing activity,
 saved videos and feedback. Choose Familiar, Balanced or Explore discovery,
-hide videos you already saved to a playlist, and reset learned feedback at any
-time. A Distraction free setting hides the reason and feedback buttons under
-each recommendation.
+hide music, videos you already saved to a playlist or channels you subscribe
+to, and reset learned feedback at any time. Up Next can also leave out saved
+videos and subscribed channels from the menu beside its title. Recommended for
+you and YouTube recommendations each have their own tab on Home and show a row
+or their whole feed in the overview. A Distraction free setting hides the
+reason and feedback buttons under each recommendation.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20260828T152427Z-opentubex-home-release-note-dark-dark-2c14b3da84.png">
@@ -1359,8 +1420,9 @@ always or only on metered networks to reduce image data usage.
 
 ### Animated thumbnail previews
 
-Preview videos by hovering over their thumbnails. The animated previews can be
-disabled in Appearance settings.
+Preview videos by hovering over their thumbnails. Set **Thumbnail previews** in
+Appearance settings to **Play videos** to play the video itself, muted and
+without adding it to your watch history, or turn the previews off.
 
 ![Animated thumbnail preview](https://github.com/user-attachments/assets/90d4871b-0add-446e-b4a0-d1461b6d9ca9)
 
@@ -1399,15 +1461,22 @@ subscription tabs** in Subscription settings.
   <img width="596" height="300" style="max-width: min(100%, 596px); height: auto;" loading="lazy" decoding="async" alt="Control bar tab in Customize player with the Control bar and Player menu sections and the player preview" src="https://github.com/user-attachments/assets/87ad1b56-d6b5-479b-8157-057524f2ef2c">
 </picture>
 
-On mobile, keep the bar visible while scrolling, and show labels for all
-destinations, only the current page, or none. You can also keep the phone
-search bar visible in the header. The mobile More menu and context menus open
-as bottom sheets; drag their handles down or tap outside to dismiss them.
+On mobile, keep the bar visible while scrolling, let it float above the page as
+a compact, rounded bar, and show labels for all destinations, only the current
+page, or none. You can also keep the phone search bar visible in the header and
+add back and forward buttons to it. The mobile More menu and context menus
+open as bottom sheets; drag their handles down or tap outside to dismiss them.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/3e859256-a8d0-4b9d-8459-05c33d4840ca">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/ecae69dd-d6a6-4372-b141-7796af240e19">
   <img width="468" height="300" style="max-width: min(100%, 468px); max-height: 300px;" alt="Navigation customization settings" src="https://github.com/user-attachments/assets/3e859256-a8d0-4b9d-8459-05c33d4840ca">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/b43212f8-8626-4312-9a1f-95deb3749ea9">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/8635c38c-b280-4cf3-9c2a-ab82359dd22b">
+  <img width="400" height="300" style="max-width: min(100%, 400px); height: auto;" loading="lazy" decoding="async" alt="Floating bottom navigation bar above a list of videos" src="https://github.com/user-attachments/assets/b43212f8-8626-4312-9a1f-95deb3749ea9">
 </picture>
 
 ### Interface preferences
@@ -1502,9 +1571,10 @@ manage the list in SponsorBlock settings.
 
 Display SponsorBlock community-contributed chapters, including Highlight and
 Hook/Greetings segments, full-video labels and mute segments in the player.
-Hover over a seekbar segment to see its category label, and choose a custom
-color for each segment category. Tooltips let you unskip a segment to replay
-it, skip it again, or decide before a segment is skipped.
+Hover over a seekbar segment to see its category label, and choose a color for
+each segment category from palettes such as Catppuccin or Dracula. Tooltips let
+you unskip a segment to replay it, skip it again, or decide before a segment is
+skipped.
 
 ![SponsorBlock tooltip unskip](https://github.com/user-attachments/assets/299af609-e7f7-4b0d-802e-4062009fc77c)
 ![SponsorBlock category label](https://github.com/user-attachments/assets/177e216b-2eec-4f54-9aa9-ea98f5d89e18)
@@ -1535,7 +1605,8 @@ and <kbd>'</kbd> to open the submission menu. You can change both shortcuts.
 
 ### Encrypted sync
 
-Synchronize subscriptions, playlists, history, saved channel settings,
+Synchronize subscriptions, RSS feeds, channels you follow on other platforms,
+playlists, watch and search history, pinned comments, saved channel settings,
 profiles, tabs, notifications, and settings with end-to-end encryption. New
 accounts get a random 12-word recovery phrase as their privacy passphrase, so
 your data is protected by a passphrase nobody can guess. Self-hosted sync
@@ -1553,10 +1624,11 @@ can also sync across desktop and mobile when notifications are allowed on the
 receiving device.
 
 **Watch stats** sync is enabled by default in **Accounts & sync** settings;
-turn it off to keep statistics on this device. Add another device by scanning a
-QR code or entering a text code without typing the account password or privacy
-passphrase on it. Either device can show the code, so a connected computer
-without a camera can still add a phone. Follow [Sync between
+turn it off to keep statistics on this device. **Search history** sync stays
+off until you turn it on. Add another device by scanning a QR code or entering
+a text code without typing the account password or privacy passphrase on it.
+Either device can show the code, so a connected computer without a camera can
+still add a phone. Follow [Sync between
 devices](/docs/sync/) for setup, pairing, and recovery limitations.
 
 <picture>
@@ -1594,7 +1666,8 @@ starts with all of them off. You can also import your YouTube watch history.
 Videos YouTube blocks for signed-out viewers, for example with an IP block or a
 "not a bot" check, can play with your account: choose **Retry with YouTube
 account** on the error, or turn on **Automatically play blocked videos with
-this account**.
+this account**. Searches that YouTube age-restricts can be retried with your
+account too.
 
 You approve the sign-in on Google's website, so OpenTubeX never sees your
 password, and the sign-in stays on the device without being synced or backed
@@ -1783,6 +1856,12 @@ playlist to download, and follow each running video's progress. Downloaded
 videos show a badge on their thumbnails and play from the saved file instead of
 streaming. On phones and tablets, share downloaded files with other apps.
 
+The download dialog lists the resolutions, audio tracks and subtitle languages
+a video actually has, with an estimated file size for each resolution and audio
+format. Pick several audio tracks to get them in one file, each labeled with its
+language. Turn on **Remove video downloads after watching** in Downloads
+settings to clean up videos you've watched.
+
 Save a video's thumbnail from its menu or the watch page, named with a pattern
 you choose in Downloads settings.
 
@@ -1790,6 +1869,12 @@ you choose in Downloads settings.
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/0cf7325c-3978-4c92-b481-232908a699d2">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/f60a396c-25c3-4c48-afb0-14b385e478e2">
   <img width="700" height="206" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Playlist downloads showing the current video and its position" src="https://github.com/user-attachments/assets/0cf7325c-3978-4c92-b481-232908a699d2">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/f65608d9-5a58-40e9-9537-5db36edd1598">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/5ed2f095-6c84-4b80-991b-558bf177b4f2">
+  <img width="700" height="284" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Download dialog listing a video's resolutions with their estimated sizes, and two picked audio tracks" src="https://github.com/user-attachments/assets/f65608d9-5a58-40e9-9537-5db36edd1598">
 </picture>
 
 <picture>
@@ -1847,7 +1932,9 @@ in the mini player while you keep browsing. On Android, swiping back slides
 the page away and returns to the previous page at the same spot without
 loading it again. Haptic feedback can follow Android's touch feedback setting
 or be turned off. An optional Android app lock asks for your fingerprint, face
-or screen lock when you return to OpenTubeX.
+or screen lock when you return to OpenTubeX. On Android, the update prompt
+installs new versions inside the app, or opens F-Droid or Obtainium if you
+installed OpenTubeX from there.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/7ed21636-5728-4441-8915-4828242781d8">
