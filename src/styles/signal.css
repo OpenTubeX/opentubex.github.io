@@ -1287,25 +1287,25 @@ a.version-chip:hover .version-chip__dot {
   box-shadow: inset 0 0 0 1px rgb(255 98 83 / 0.38), 0 0 22px rgb(255 98 83 / 0.22);
 }
 
-:is(.pillar, .feature-highlights article):nth-child(5n + 2) .pebble {
+:is(.pillar, .feature-highlights article, .feature-group):nth-child(5n + 2) .pebble {
   --pebble-tilt: 10deg;
   width: 3rem;
   height: 3.1rem;
   border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%;
 }
 
-:is(.pillar, .feature-highlights article):nth-child(5n + 3) .pebble {
+:is(.pillar, .feature-highlights article, .feature-group):nth-child(5n + 3) .pebble {
   --pebble-tilt: -2deg;
   width: 2.9rem;
   height: 3.3rem;
   border-radius: 62% 38% 50% 50% / 45% 55% 45% 55%;
 }
 
-:is(.pillar, .feature-highlights article):nth-child(5n + 4) .pebble {
+:is(.pillar, .feature-highlights article, .feature-group):nth-child(5n + 4) .pebble {
   --pebble-tilt: 14deg;
 }
 
-:is(.pillar, .feature-highlights article):nth-child(5n) .pebble {
+:is(.pillar, .feature-highlights article, .feature-group):nth-child(5n) .pebble {
   --pebble-tilt: -14deg;
   width: 3.6rem;
   height: 2.7rem;

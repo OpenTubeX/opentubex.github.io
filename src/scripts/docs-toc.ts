@@ -1,6 +1,6 @@
 export {};
 
-const toc = document.querySelector<HTMLElement>('.docs-layout .page-index');
+const toc = document.querySelector<HTMLElement>('.docs-layout .page-index, .features-layout .page-index');
 const sections = Array.from(toc?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? [])
 	.map((link) => {
 		const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));

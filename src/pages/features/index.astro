@@ -1,0 +1,192 @@
+---
+import SignalLayout from '../../layouts/SignalLayout.astro';
+import PageHeroTitle from '../../components/PageHeroTitle.astro';
+import { Icon } from 'astro-icon/components';
+import { featureCategories, featureCount } from '../../data/features';
+import { featureHighlights } from '../../data/feature-highlights';
+
+// Each category previews its first features; search and the category pages show the rest.
+const PREVIEW_COUNT = 6;
+const features = featureCategories.flatMap((category) => category.features);
+const highlights = featureHighlights.map((highlight) => {
+	const feature = features.find((feature) => feature.title === highlight.feature);
+	if (!feature) throw new Error(`Missing feature heading: ${highlight.feature}`);
+	return { ...highlight, href: feature.href };
+});
+---
+
+<SignalLayout
+	title="YouTube client features for power users – OpenTubeX"
+	description={`${featureCount} OpenTubeX features for power users: encrypted sync, SponsorBlock, Return YouTube Dislike, tabs, downloads, casting, A-B repeat, and channel block lists.`}
+	active="features"
+>
+	<main class="resource-page resource-page--features">
+		<header class="page-hero page-hero--features">
+			<div class="page-hero__signal" aria-hidden="true">
+				<svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+					<g transform="translate(980 160)">
+						<path class="wave-path wave-path--b" d="M-460 20 Q-300 -50 -140 20 T180 20 T460 20"></path>
+						<path class="wave-path wave-path--a" d="M-500 50 Q-320 -20 -140 50 T220 50 T500 50"></path>
+						<path class="wave-path wave-path--b" d="M-380 -30 Q-250 -90 -120 -30 T140 -30 T380 -30"></path>
+						<path class="wave-path wave-path--a" d="M-300 -70 Q-190 -120 -80 -70 T140 -70 T300 -70"></path>
+						<g fill="var(--accent)">
+							<circle cx="-140" cy="20" r="3" opacity="0.65"></circle>
+							<circle cx="0" cy="-30" r="2.5" opacity="0.45"></circle>
+							<circle cx="140" cy="20" r="3" opacity="0.65"></circle>
+						</g>
+					</g>
+				</svg>
+			</div>
+			<div class="page-hero__mesh" aria-hidden="true"></div>
+			<div class="page-hero__content">
+				<p class="page-hero__eyebrow">Features</p>
+				<PageHeroTitle icon="lucide:sparkles">What makes OpenTubeX different</PageHeroTitle>
+				<p class="page-hero__lede">
+					Watch across devices, skip interruptions, and make playback work the way you want.
+				</p>
+				<div class="cta-group">
+					<a class="btn btn--primary" href="#features">
+						<Icon name="lucide:list" aria-hidden="true" />
+						Browse {featureCount} features
+					</a>
+					<a class="btn btn--ghost" href="/downloads/">
+						<Icon name="lucide:download" aria-hidden="true" />
+						Downloads
+					</a>
+				</div>
+			</div>
+		</header>
+
+		<section class="section section--page" aria-labelledby="highlights-heading">
+			<h2 class="section__title" id="highlights-heading">Highlights</h2>
+			<div class="feature-highlights">
+				{highlights.map((highlight) => (
+					<article>
+						<a class="feature-highlights__media" href={highlight.href} tabindex="-1" aria-hidden="true">
+							<picture>
+								<source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset={`/features/images/${highlight.image.name}-dark.webp`} />
+								<source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset={`/features/images/${highlight.image.name}-light.webp`} />
+								<img src={`/features/images/${highlight.image.name}-dark.webp`} width={highlight.image.width} height={highlight.image.height} alt="" loading="lazy" decoding="async" />
+							</picture>
+						</a>
+						<div class="feature-highlights__text">
+							<span class="pebble" aria-hidden="true"><Icon name={`lucide:${highlight.icon}`} /></span>
+							<h3><a href={highlight.href}>{highlight.title}</a></h3>
+							<p>{highlight.body}</p>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section class="section section--features" id="features" aria-labelledby="features-heading">
+			<h2 class="section__title" id="features-heading">Browse by category</h2>
+			<p class="section__intro">{featureCount} features in {featureCategories.length} categories. Search all of them here, or open a category for the details and screenshots.</p>
+
+			<search class="feature-search" hidden>
+				<label for="feature-search">Search features</label>
+				<input id="feature-search" type="search" placeholder="Search names and descriptions" autocomplete="off" />
+				<p role="status" aria-live="polite" data-search-status></p>
+			</search>
+			<p class="feature-search__empty" hidden data-search-empty>No features match your search. Try another term or clear the search.</p>
+
+			<div class="feature-catalog">
+				{featureCategories.map((category) => (
+					<section class="feature-group" aria-labelledby={`category-${category.slug}`} data-feature-group>
+						<header class="feature-group__header">
+							<span class="pebble" aria-hidden="true"><Icon name={`lucide:${category.icon}`} /></span>
+							<div>
+								<h3 id={`category-${category.slug}`}><a href={category.href}>{category.title}</a></h3>
+								<p>{category.summary}</p>
+							</div>
+						</header>
+						<ul class="feature-cards">
+							{category.features.map((feature) => (
+								<li data-feature={feature.slug}>
+									<a href={feature.href}>
+										<strong>{feature.title}</strong>
+										<span>{feature.summary}</span>
+										{feature.platforms.length > 0 && (
+											<ul class="feature-platforms" aria-label="Available on">
+												{feature.platforms.map((platform) => <li>{platform}</li>)}
+											</ul>
+										)}
+									</a>
+								</li>
+							))}
+						</ul>
+						{category.features.length > PREVIEW_COUNT && (
+							<a class="feature-group__all" href={category.href}>
+								See all {category.features.length} {category.title.toLowerCase()} features
+								<Icon name="lucide:arrow-right" aria-hidden="true" />
+							</a>
+						)}
+					</section>
+				))}
+			</div>
+		</section>
+
+		<section class="section section--page" aria-labelledby="feature-request-heading">
+			<h2 class="section__title" id="feature-request-heading">Missing a feature?</h2>
+			<p class="section__intro">Have an idea for something you'd like OpenTubeX to do? Suggest it on GitHub.</p>
+			<div class="cta-group">
+				<a class="btn btn--ghost" href="https://github.com/OpenTubeX/OpenTubeX/issues/new?template=feature_request.yaml" rel="noopener noreferrer">
+					<Icon name="simple-icons:github" aria-hidden="true" />
+					Request a feature
+				</a>
+			</div>
+		</section>
+
+		<section class="strip" aria-labelledby="strip-heading">
+			<div class="strip__inner">
+				<div class="strip__copy">
+					<h2 class="strip__title reveal" id="strip-heading">Take the features with you</h2>
+					<p class="strip__meta reveal">
+						Choose a build for your device or install through your package manager.
+					</p>
+					<div class="cta-group reveal">
+						<a class="btn btn--primary" href="/downloads/">
+							<Icon name="lucide:download" aria-hidden="true" />
+							Go to downloads
+						</a>
+						<a class="btn btn--ghost" href="/">
+							<Icon name="lucide:house" aria-hidden="true" />
+							Back home
+						</a>
+					</div>
+				</div>
+				<div class="strip__signal reveal" aria-hidden="true">
+					<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+						<g fill="none" stroke="var(--on-panel)" stroke-opacity="0.35" stroke-width="1.25" stroke-linecap="round">
+							<path d="M16 75 Q60 35 104 75 T192 75 T280 75">
+								<animate
+									attributeName="d"
+									dur="6s"
+									repeatCount="indefinite"
+									values="M16 75 Q60 35 104 75 T192 75 T280 75;M16 75 Q60 50 104 75 T192 75 T280 75;M16 75 Q60 35 104 75 T192 75 T280 75"
+								></animate>
+							</path>
+							<path d="M24 58 Q70 28 116 58 T208 58" stroke-opacity="0.5" stroke="var(--accent)">
+								<animate
+									attributeName="d"
+									dur="5s"
+									repeatCount="indefinite"
+									values="M24 58 Q70 28 116 58 T208 58;M24 58 Q70 42 116 58 T208 58;M24 58 Q70 28 116 58 T208 58"
+								></animate>
+							</path>
+						</g>
+						<circle cx="104" cy="75" r="4" fill="var(--accent)"></circle>
+						<circle cx="104" cy="75" r="10" fill="none" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="1">
+							<animate attributeName="r" values="8;15;8" dur="3.5s" repeatCount="indefinite"></animate>
+							<animate attributeName="stroke-opacity" values="0.5;0;0.5" dur="3.5s" repeatCount="indefinite"></animate>
+						</circle>
+					</svg>
+				</div>
+			</div>
+		</section>
+	</main>
+</SignalLayout>
+
+<script>
+	import '../../scripts/feature-search';
+</script>
