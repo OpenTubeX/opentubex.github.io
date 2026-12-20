@@ -425,8 +425,9 @@ to look around; clicking still plays or pauses the video.
 
 ### Mobile player gestures
 
-Swipe horizontally in fullscreen to seek, with a target-time display and frame
-previews when available. Enable or disable the gesture in Player settings.
+Turn on swipe-to-seek in Player settings to seek by swiping horizontally in
+fullscreen, with a target-time display and frame previews when available. It is
+off by default.
 The swipe-to-seek preview can be turned off while keeping the seek-bar
 feedback. In fullscreen, brightness, volume and playback speed swipes show only
 their indicator, without revealing the player controls. Double-tap with two
