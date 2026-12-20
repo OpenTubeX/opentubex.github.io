@@ -103,6 +103,28 @@ podman compose -f compose.without-invidious.yaml up -d
 
 It needs no `.env` keys. Browsers without the extension use public Invidious instances instead, as in the web demo. Add `-f compose.without-invidious.yaml` to the other `podman compose` commands in this guide too, such as when you change the port or [update](#update).
 
+## Open YouTube links in the web app
+
+A redirect extension such as [Redirector](https://github.com/einaregilsson/Redirector) can open YouTube links in the web app, both on `opentubex.org/app/` and on your own server. The web app's addresses differ from YouTube's, so each kind of link needs its own rule. Add these rules with the pattern type **Regular Expression**. On your own server, replace `https://opentubex.org/app/` with its address, such as `https://opentubex.example.com/`.
+
+- **Videos**
+  - Pattern: `^https?://(?:www\.|m\.|music\.)?youtube\.com/watch\?(?:.*&)?v=([\w-]{11}).*`
+  - Redirect to: `https://opentubex.org/app/#/watch/$1`
+- **Shorts, live streams, embedded videos, and `youtu.be` links**
+  - Pattern: `^https?://(?:(?:www\.|m\.)?youtube\.com/(?:shorts|live|embed)|youtu\.be)/([\w-]{11}).*`
+  - Redirect to: `https://opentubex.org/app/#/watch/$1`
+- **Playlists**
+  - Pattern: `^https?://(?:www\.|m\.|music\.)?youtube\.com/playlist\?(?:.*&)?list=([^&#]+).*`
+  - Redirect to: `https://opentubex.org/app/#/playlist/$1`
+- **Channels by ID**
+  - Pattern: `^https?://(?:www\.|m\.|music\.)?youtube\.com/channel/([^/?#]+).*`
+  - Redirect to: `https://opentubex.org/app/#/channel/$1`
+- **Channels by handle or name**
+  - Pattern: `^https?://(?:www\.|m\.|music\.)?youtube\.com/(@[^/?#]+|c/[^/?#]+|user/[^/?#]+).*`
+  - Redirect to: `https://opentubex.org/app/#/channel/resolve?url=https://www.youtube.com/$1`
+
+Videos open at the start, even when the link has a start time.
+
 ## Limitations
 
 Without the extension, the web app has no Local API, as in the web demo. It can't fall back to YouTube when Invidious fails, and features that need the Local API are missing. [Choose a content provider](/docs/providers/) explains what each provider supports.
