@@ -7,7 +7,7 @@ const extraSources: Record<string, string[]> = {
 	'/demo/': ['src/data/release.ts'],
 	'/docs/': ['src/content/guides'],
 	'/downloads/': ['src/data/release.ts'],
-	'/extra-features/': ['src/content/extra-features.md'],
+	'/features/': ['src/content/extra-features.md', 'src/data/feature-highlights.ts'],
 	'/compare/': ['src/data/comparisons.ts'],
 	'/privacy/': ['src/content/privacy.md'],
 };
@@ -17,6 +17,7 @@ export function pageSources(pathname: string): string[] {
 	const route = pathname.replace(/^\/|\/$/g, '');
 	const guide = route.match(/^docs\/(.+)$/)?.[1];
 	if (guide) return [`src/content/guides/${guide}.md`];
+	if (/^features\/[^/]+$/.test(route)) return ['src/pages/features/[category].astro', 'src/content/extra-features.md'];
 	const pages = route ? [`src/pages/${route}.astro`, `src/pages/${route}/index.astro`] : ['src/pages/index.astro'];
 	return [...pages, ...(extraSources[pathname] ?? [])];
 }

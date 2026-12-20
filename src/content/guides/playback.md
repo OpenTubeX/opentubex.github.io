@@ -59,7 +59,7 @@ Shortcuts can be customized, so the displayed bindings are the source of truth. 
 
 See the [SponsorBlock guide](/docs/sponsorblock/) for skip behaviors and [Privacy and watch history](/docs/privacy/) for recording controls.
 
-Use settings search when you know an option's name but not its category. The [Features page](/extra-features/) explains additional options such as transcripts and per-channel playback settings.
+Use settings search when you know an option's name but not its category. The [Features page](/features/) explains additional options such as transcripts and per-channel playback settings.
 
 ## Mobile and Linux differences
 
