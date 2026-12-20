@@ -54,16 +54,15 @@ Local playlists are stored by OpenTubeX. They are separate from public YouTube p
 
 ## Open settings
 
-1. Select your profile icon to open the quick settings menu.
-2. Choose **All settings**.
-3. Select a category or use settings search to find an option by name.
+1. Select the gear beside your profile icon at the top right. In the web version, select your profile icon to open quick settings, then choose **All settings**.
+2. Select a category or use settings search to find an option by name.
 
 <picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/quick-settings-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/quick-settings-light.webp" type="image/webp" />
-  <img src="/docs-images/quick-settings-light.webp" alt="OpenTubeX quick settings menu with the All settings gear in the upper-right corner." width="440" height="832" loading="lazy" decoding="async" />
+  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/settings-button-dark.webp" type="image/webp" />
+  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/settings-button-light.webp" type="image/webp" />
+  <img src="/docs-images/settings-button-light.webp" alt="OpenTubeX header with the notification bell, the Settings gear, and the profile icon." width="150" height="60" loading="lazy" decoding="async" />
 </picture>
 
-*Select the gear at the top right of quick settings to open All settings.*
+*Select the gear between the notification bell and your profile icon to open Settings.*
 
 Start with [Playback and settings](/docs/playback/) for captions, autoplay, appearance, and SponsorBlock. [Back up your library](/docs/importing/#back-up-your-library) once you have it set up.

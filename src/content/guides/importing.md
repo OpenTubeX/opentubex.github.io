@@ -7,7 +7,7 @@ icon: lucide:database-backup
 
 ## Find the import and export controls
 
-1. Select your profile icon to open quick settings, then select **All settings**.
+1. Select the gear beside your profile icon to open Settings. In the web version, select your profile icon, then **All settings**.
 2. Select **Data & storage**.
 3. Open the **Data** tab. Choose **Export backup** or **Import backup** for one OpenTubeX ZIP (**Import backup** also takes a NewPipe backup ZIP), or **Import YouTube Takeout ZIP** for a downloaded YouTube archive. For an individual file, use the **Import** and **Export** buttons in the matching row under **Individual data**.
 
