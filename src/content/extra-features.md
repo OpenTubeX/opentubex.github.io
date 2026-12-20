@@ -1859,8 +1859,8 @@ streaming. On phones and tablets, share downloaded files with other apps.
 The download dialog lists the resolutions, audio tracks and subtitle languages
 a video actually has, with an estimated file size for each resolution and audio
 format. Pick several audio tracks to get them in one file, each labeled with its
-language. Turn on **Remove video downloads after watching** in Downloads
-settings to clean up videos you've watched.
+language. Turn on **Remove downloads after watching** in Downloads settings to
+clean up video and audio downloads you've watched.
 
 Save a video's thumbnail from its menu or the watch page, named with a pattern
 you choose in Downloads settings.
