@@ -227,8 +227,9 @@ chat messages in other languages into the app language with a button, or
 automatically. Choose which of them to translate in the Translation section of
 General settings. Set **Translation service** to **On this device** to
 translate with Mozilla's language models, so no text leaves your device. Each
-language's model downloads the first time you need it, and **Download language
-models** can limit that to translations you start or ask first. Your own Twitch
+language's model downloads the first time you translate it yourself, and
+**Download language models** can also download models for automatic
+translations, or ask first. Your own Twitch
 chat messages can be sent in the stream's language, and you can edit the
 translation before sending it.
 
