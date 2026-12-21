@@ -56,7 +56,7 @@ Each device keeps its own open tab set by default, including devices of the same
 
 ## Pair another device
 
-Secure pairing transfers the encryption key from a device already connected to your sync account.
+Secure pairing transfers the encryption key from a device already connected to your sync account. It needs a sync server whose address starts with `https://` and that supports secure pairing; on other servers, sign in with your account password and privacy passphrase instead.
 
 1. On the new device, open **Settings → Accounts & sync → Sync**, enable sync, and select the same **Sync server URL** as the connected device.
 2. Choose **Pair with an existing device**, enter a recognizable **Device name**, and choose **Create pairing code**.
@@ -89,6 +89,8 @@ You can also sign in on the second device with the same server, username, accoun
 **Settings → Accounts & sync → Sync → Devices** lists every device with access to your account, with when it was last active. Use **Rename device** to change a name, or **Revoke access** to sign a lost or retired device out. Revoking a device also deletes its synced tab sets.
 
 **Change password** changes your account password and signs out every other device; the current device stays connected. Sign the other devices in again or [pair them](#pair-another-device). This does not change your privacy passphrase.
+
+A device that was signed out this way, or by **Revoke access**, keeps its privacy key, so signing it in to the same account again needs only the account password. If you revoke a lost device, also change your password so it cannot sign back in.
 
 ## Disconnect or remove the account
 
