@@ -398,11 +398,20 @@ export function startStage(root: HTMLElement) {
 	let picked: { wipe: number; index: number; start: number; y: number; next?: number } | undefined;
 	const WIPE = 450;
 
+	const styles = getComputedStyle(layer);
+	/** How much of the strip with the gesture bar was visible when the address bar last stood still. */
+	let chin = 0;
+	/** How far down the page is visible. Only the visual viewport follows the address bar while it moves, and in Chrome it leaves out what that strip gains or loses until the finger lifts. */
+	function lowerEdge() {
+		if (!visualViewport) return innerHeight;
+		const height = visualViewport.height * visualViewport.scale; const now = parseFloat(styles.getPropertyValue('--chin')) || 0;
+		if (Math.abs(height - innerHeight) < 1) chin = now;
+		return height + now - chin;
+	}
+
 	function update() {
 		const y = Math.max(0, scrollY - top + layerTop);
-		// Only the visual viewport follows the address bar while it moves. The end of the page takes the stage with it.
-		const seen = visualViewport ? visualViewport.height * visualViewport.scale : innerHeight;
-		low = H + Math.max(0, Math.min(seen - layerTop - H, full - H, length - H - y));
+		low = Math.min(lowerEdge() - layerTop, full, H + Math.max(0, length - H - y));
 		for (const element of [refs.bar, refs.aside, refs.stops]) element.style.translate = `0 ${low - H}px`;
 		/** 0 while a section is below the fold, 1 once it fills the stage. */
 		const entered = (id: string) => clamp((y - (scenes[id].top - H)) / H);
