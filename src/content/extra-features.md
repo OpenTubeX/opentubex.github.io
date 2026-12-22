@@ -1367,8 +1367,11 @@ badge marks automatically unloaded tabs.
 On phones, swipe across the header to switch tabs or pull it down to open the
 organizer. The phone tab switcher has search, recently closed tabs, and markers
 for pinned, playing and unloaded tabs. Tab previews and channel avatars stay
-available after a restart and offline; clear them in Storage settings. Mobile
-tabs can be disabled in General settings for a single-page layout.
+available after a restart and offline; clear them in Storage settings.
+
+In the desktop and mobile apps, turn off **Enable tabs** in the Tabs tab of
+General settings to keep a single page: the tab bar hides, and links open in
+the current page.
 
 The [client comparison](/compare/) shows how other clients keep videos open.
 
