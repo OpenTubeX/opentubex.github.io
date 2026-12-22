@@ -385,6 +385,12 @@ export function startStage(root: HTMLElement) {
 	let tween: { from: State | null; to: Device; start: number } = { from: null, to: device, start: -1e9 };
 	const dockState = (): State => ({ ...(tween.from ? between(tween.from, dock(tween.to), clamp((performance.now() - tween.start) / 650)) : dock(tween.to)) });
 
+	/** How many themes have come in, by scrolling. */
+	let wipe = 0;
+	/** A theme picked by its button comes in on top of those at `wipe`, so the ones the page scrolls past don't show. `next` waits for it. */
+	let picked: { wipe: number; index: number; start: number; y: number; next?: number } | undefined;
+	const WIPE = 450;
+
 	function update() {
 		const y = Math.max(0, scrollY - top + layerTop);
 		/** 0 while a section is below the fold, 1 once it fills the stage. */
@@ -411,12 +417,22 @@ export function startStage(root: HTMLElement) {
 		fx.off = power ? mix(power.from, Number(power.off), clamp((performance.now() - power.start) / 260)) : smooth(0.32, 0.46, held('phone')) * (1 - smooth(0, 0.3, entered('mini')));
 		const label = `Turn the screen ${fx.off > 0.5 ? 'on' : 'off'}`;
 		if (refs.powerLabel.textContent !== label) refs.powerLabel.textContent = label;
-		const wipe = clamp(held('themes') / 0.96) * themeShots.length;
+		const now = performance.now();
+		if (picked && now - picked.start > WIPE) {
+			if (picked.next !== undefined) picked = { wipe: picked.index + 1, index: picked.next, start: now, y: scrollY };
+			// It stays until the page has stopped scrolling.
+			else if (scrollY === picked.y) picked = undefined;
+		}
+		if (picked) picked.y = scrollY;
+		wipe = picked?.wipe ?? clamp(held('themes') / 0.96) * themeShots.length;
 		themeShots.forEach((shot, index) => {
-			const edge = 100 - clamp(wipe - index) * 130;
+			const onTop = picked?.index === index;
+			const edge = 100 - (onTop ? smooth(0, WIPE, now - picked!.start) : clamp(wipe - index)) * 130;
+			shot.style.zIndex = onTop ? '1' : '';
 			shot.style.clipPath = edge >= 100 ? 'inset(0 100% 0 0)' : `polygon(${edge + 30}% 0, 101% 0, 101% 101%, ${edge}% 101%)`;
 		});
-		swatches.forEach((swatch, index) => mark(swatch, index === Math.ceil(wipe - 0.5) - 1, swatch.querySelector('button')!));
+		const theme = picked?.next ?? picked?.index ?? Math.ceil(wipe - 0.5) - 1;
+		swatches.forEach((swatch, index) => mark(swatch, index === theme, swatch.querySelector('button')!));
 		const leaving = clamp(entered('wall') * 1.05);
 		if (leaving > 0) {
 			// The window scrolls away with the page. The film stays and settles in the corner.
@@ -464,8 +480,7 @@ export function startStage(root: HTMLElement) {
 			scenes[id].el.classList.toggle('is-off', !show);
 			mark(stops[index], entered(id) > 0.5 && entered(sections[index + 1]) <= 0.5);
 		});
-		const now = performance.now();
-		return now - tween.start < 700 || now - mini.glide.start < 420 || !!power && now - power.start < 300;
+		return !!picked || now - tween.start < 700 || now - mini.glide.start < 420 || !!power && now - power.start < 300;
 	}
 
 	let layerTop = 0; let queued = false;
@@ -488,6 +503,10 @@ export function startStage(root: HTMLElement) {
 	});
 	swatches.forEach((swatch, index) => swatch.addEventListener('click', () => {
 		const { el, height } = scenes.themes;
+		if (picked) picked.next = index === picked.index ? undefined : index;
+		// Nothing lies between neighbors, so scrolling is enough.
+		else if (Math.abs(index + 1 - wipe) > 1) picked = { wipe, index, start: performance.now(), y: scrollY };
+		schedule();
 		scrollTo({ top: el.getBoundingClientRect().top + scrollY - layerTop + (height - H) * 0.96 * ((index + 1) / swatches.length) });
 	}));
 	const os = detectOS(navigator) ?? 'Linux';
