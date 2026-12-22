@@ -563,6 +563,8 @@ const structuredData = {
 	.power:active { width: 2px; }
 	.film { position: absolute; left: 0; top: 0; width: 1000px; height: 418.75px; transform-origin: 0 0; will-change: transform; }
 	.film video { display: block; width: 100%; max-width: none; height: 100%; object-fit: fill; pointer-events: auto; cursor: pointer; }
+	/* The browser's own controls are part of the video there, so the zoom would push them off the screen. */
+	.film video:fullscreen { object-fit: contain; scale: none !important; }
 	.is-live .lift { position: absolute; left: 0; top: 0; width: 1000px; height: 418.75px; border-radius: 28px; box-shadow: 0 25px 88px rgb(0 0 0 / 0.45); transform-origin: 0 0; }
 	.card-toggle { position: absolute; left: 0; top: 0; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 12px; background: #0009; color: #fff; pointer-events: auto; cursor: pointer; }
 	.is-paused .card-toggle { border-radius: 50%; }

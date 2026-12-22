@@ -250,6 +250,9 @@ export function createPlayer(root: HTMLElement, changed: () => void) {
 		button.addEventListener('click', () => { if (video.requestFullscreen) video.requestFullscreen().catch(() => {}); else touch.webkitEnterFullscreen!(); });
 	}
 
+	// Firefox shows no controls there by itself.
+	document.addEventListener('fullscreenchange', () => { video.controls = document.fullscreenElement === video; });
+
 	video.addEventListener('timeupdate', () => {
 		if (dragging || target !== undefined) return;
 		showProgress();

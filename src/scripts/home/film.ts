@@ -496,7 +496,8 @@ export function startStage(root: HTMLElement) {
 	for (const close of all('[data-close]')) close.addEventListener('click', () => { player.close(true); rest(); });
 
 	/* The film itself. Like in the app, a click plays or pauses it. */
-	video.addEventListener('click', player.toggle);
+	// In fullscreen, the browser's own controls react to it.
+	video.addEventListener('click', () => { if (!video.controls) player.toggle(); });
 	new IntersectionObserver(([entry]) => { player.state.visible = entry.isIntersecting; player.sync(); }).observe(layer);
 
 	/* Dragging the mini player. It moves to the side that is closer when it is let go. */

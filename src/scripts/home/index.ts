@@ -7,7 +7,8 @@ const moves = matchMedia(root.dataset.moves!);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const video = root.querySelector('video') as HTMLVideoElement & { webkitDisplayingFullscreen?: boolean };
 let stage: ReturnType<typeof startStage> | undefined;
-let seen = { width: innerWidth, reduced: reduced.matches };
+const now = () => ({ width: innerWidth, height: innerHeight, reduced: reduced.matches });
+let seen = now();
 
 function start() {
 	try {
@@ -22,9 +23,10 @@ function start() {
 function change() {
 	// A film in fullscreen turns with the phone, and the page behind it must not stop it.
 	if (document.fullscreenElement || video.webkitDisplayingFullscreen) return;
-	// Phones hide and show their address bar while scrolling.
-	if (innerWidth === seen.width && reduced.matches === seen.reduced && matchMedia('(hover: none)').matches) return;
-	seen = { width: innerWidth, reduced: reduced.matches };
+	// Phones hide and show their address bar while scrolling. A split screen changes the height by more.
+	const { width, height, reduced: still } = now();
+	if (width === seen.width && Math.abs(height - seen.height) < 130 && still === seen.reduced && matchMedia('(hover: none)').matches) return;
+	seen = now();
 	if (moves.matches === root.classList.contains('is-live')) return;
 	root.classList.toggle('is-live', moves.matches);
 	if (stage) stage.set(moves.matches); else if (moves.matches) start();
@@ -58,5 +60,7 @@ new ResizeObserver(() => {
 
 if (isLive()) start();
 moves.addEventListener('change', change);
+// The window may cross the limit while it is still changing its height.
+addEventListener('resize', change);
 document.addEventListener('fullscreenchange', change);
 video.addEventListener('webkitendfullscreen', change);
