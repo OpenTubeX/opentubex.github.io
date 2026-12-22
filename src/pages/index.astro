@@ -387,6 +387,8 @@ const structuredData = {
 <style>
 	.home {
 		--h: calc(100svh - var(--nav-h));
+		/* What a phone gains when it hides its address bar. */
+		--spare: calc(100lvh - 100svh);
 		--edge: max(1.25rem, 6vw);
 		--app-bg: #fbf9f7;
 		--phone-top: #ffffff;
@@ -506,7 +508,8 @@ const structuredData = {
 	.track { position: absolute; inset: 0; pointer-events: none; }
 	.home:not(.is-live) .track { display: none; }
 	.is-live .track { z-index: 3; }
-	.layer { position: sticky; top: var(--nav-h); height: var(--h); overflow: clip; pointer-events: none; contain: layout paint; }
+	/* Reaches down to the edge of the screen without the address bar. The margin keeps the extra part out of the layout, so it still leaves with the last section. */
+	.layer { position: sticky; top: var(--nav-h); height: calc(var(--h) + var(--spare)); margin-bottom: calc(var(--spare) * -1); overflow: clip; pointer-events: none; contain: layout paint; }
 	/* The app comes in once its picture is there. */
 	.home:not(.is-ready) .layer { visibility: hidden; }
 	.is-ready .layer { animation: arrive 0.9s var(--ease) backwards; }
@@ -568,8 +571,8 @@ const structuredData = {
 	.is-live .lift { position: absolute; left: 0; top: 0; width: 1000px; height: 418.75px; border-radius: 28px; box-shadow: 0 25px 88px rgb(0 0 0 / 0.45); transform-origin: 0 0; }
 	.card-toggle { position: absolute; left: 0; top: 0; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 12px; background: #0009; color: #fff; pointer-events: auto; cursor: pointer; }
 	.is-paused .card-toggle { border-radius: 50%; }
-	/* The mini player bar of the phone app. */
-	.bar { position: absolute; inset: auto 0 0; height: 64px; display: flex; align-items: center; padding-right: 4px; background: var(--phone-top); box-shadow: 0 -4px 18px rgb(0 0 0 / 0.2); font-family: var(--font-app); }
+	/* The mini player bar of the phone app. Like everything at the lower edge, the script moves it down while the address bar is hidden. */
+	.bar { position: absolute; inset: auto 0 var(--spare); height: 64px; display: flex; align-items: center; padding-right: 4px; background: var(--phone-top); box-shadow: 0 -4px 18px rgb(0 0 0 / 0.2); font-family: var(--font-app); }
 	.bar :is(a, button) { pointer-events: auto; }
 	.bar a { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 10px; padding-left: 10px; }
 	.bar__thumb { flex: none; width: 80px; height: 45px; border-radius: 4px; background: #000; }
@@ -579,8 +582,8 @@ const structuredData = {
 	.bar .bar__play { background: color-mix(in srgb, var(--ink) 8%, var(--phone-top)); }
 	.bar__progress { position: absolute; inset: -1px 0 auto; height: 2px; background: color-mix(in srgb, var(--ink) 20%, var(--phone-top)); }
 	.bar__progress i { display: block; height: 100%; background: var(--accent-deep); transform-origin: 0 0; }
-	.is-live .aside { position: absolute; right: 1.5rem; bottom: calc(1.5rem + 134px + 0.9rem); width: 320px; font-size: 0.9rem; line-height: 1.45; text-wrap: balance; color: var(--slate); }
-	.is-live .stops { position: absolute; left: var(--edge); bottom: 1.6rem; display: flex; gap: 1.5rem; }
+	.is-live .aside { position: absolute; right: 1.5rem; bottom: calc(1.5rem + 134px + 0.9rem + var(--spare)); width: 320px; font-size: 0.9rem; line-height: 1.45; text-wrap: balance; color: var(--slate); }
+	.is-live .stops { position: absolute; left: var(--edge); bottom: calc(1.6rem + var(--spare)); display: flex; gap: 1.5rem; }
 	.stops a { position: relative; padding: 0.4rem 0; font-size: 0.875rem; color: var(--slate); }
 	.stops a::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: 0 0; transition: transform 0.3s var(--ease); }
 	.stops a:hover { color: var(--ink); }

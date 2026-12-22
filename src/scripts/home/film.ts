@@ -103,7 +103,11 @@ export function startStage(root: HTMLElement) {
 		};
 	};
 
-	let W = 0; let H = 0; let top = 0; let narrow = false; let docks = true;
+	/** The size of the stage while a phone shows its address bar, and the full height of the layer without it. */
+	let W = 0; let H = 0; let full = 0; let top = 0; let length = 0;
+	/** The lower edge of the screen. It moves with the address bar. */
+	let low = 0;
+	let narrow = false; let docks = true;
 	let device: Device = 'desktop';
 	let scenes: Record<string, { el: HTMLElement; top: number; height: number }> = {};
 	let S: Record<string, State> = {};
@@ -126,9 +130,12 @@ export function startStage(root: HTMLElement) {
 	/** Goes a little too far before it settles. */
 	const bounce = (t: number) => 1 + 2.70158 * (t - 1) ** 3 + 1.70158 * (t - 1) ** 2;
 	function corner(): State {
-		if (narrow) return S.corner;
+		if (narrow) {
+			const { video, frame } = S.corner; const down = low - H;
+			return { ...S.corner, video: { ...video, y: video.y + down }, frame: { ...frame, y: frame.y + down } };
+		}
 		const w = mini.width; const h = w / AR;
-		const rest = { x: mini.left ? GAP : W - GAP - w, y: H - clamp(mini.bottom, GAP, H - GAP - h) - h };
+		const rest = { x: mini.left ? GAP : W - GAP - w, y: low - clamp(mini.bottom, GAP, low - GAP - h) - h };
 		const t = bounce(clamp((performance.now() - mini.glide.start) / 380));
 		const { x, y } = mini.grab ?? { x: mix(mini.glide.x, rest.x, t), y: mix(mini.glide.y, rest.y, clamp(t)) };
 		return { video: { x, y, w }, crop: 0, radius: (10 * w) / CONTROLS.mini, frame: { x, y, w, h }, frameRadius: 9, bezel: 0, show: 0, layers: { lift: 1 }, controls: { mini: 1 } };
@@ -144,7 +151,7 @@ export function startStage(root: HTMLElement) {
 	const order = ['hero', ...[...root.querySelectorAll<HTMLElement>('.scene')].map(({ id }) => id)];
 
 	function measure() {
-		W = layer.clientWidth; H = layer.clientHeight; top = root.offsetTop; narrow = phone.matches;
+		W = layer.clientWidth; full = layer.clientHeight; H = full + parseFloat(getComputedStyle(layer).marginBottom); top = root.offsetTop; length = root.offsetHeight; narrow = phone.matches;
 		for (const [name, element] of Object.entries(pops)) sizes[name] = { w: element.offsetWidth, h: element.offsetHeight };
 		const end = $('.end');
 		dockHeight = H - $('[data-end-copy]').offsetHeight - 52;
@@ -304,7 +311,7 @@ export function startStage(root: HTMLElement) {
 		refs.lift.style.transform = film.style.transform;
 		refs.lift.style.opacity = player.state.closed ? '0' : String(layers.lift ?? 0);
 
-		const inset = (grow: number) => `inset(${f.y - grow}px ${W - f.x - f.w - grow}px ${H - f.y - f.h - grow}px ${f.x - grow}px round ${state.frameRadius + grow}px)`;
+		const inset = (grow: number) => `inset(${f.y - grow}px ${W - f.x - f.w - grow}px ${full - f.y - f.h - grow}px ${f.x - grow}px round ${state.frameRadius + grow}px)`;
 		refs.chassis.style.opacity = String(state.show);
 		refs.bezel.style.clipPath = inset(state.bezel);
 		refs.bezel.style.setProperty('--window', String(layers.window ?? 0));
@@ -393,6 +400,10 @@ export function startStage(root: HTMLElement) {
 
 	function update() {
 		const y = Math.max(0, scrollY - top + layerTop);
+		// Only the visual viewport follows the address bar while it moves. The end of the page takes the stage with it.
+		const seen = visualViewport ? visualViewport.height * visualViewport.scale : innerHeight;
+		low = H + Math.max(0, Math.min(seen - layerTop - H, full - H, length - H - y));
+		for (const element of [refs.bar, refs.aside, refs.stops]) element.style.translate = `0 ${low - H}px`;
 		/** 0 while a section is below the fold, 1 once it fills the stage. */
 		const entered = (id: string) => clamp((y - (scenes[id].top - H)) / H);
 		const early = (t: number) => clamp((t - 0.06) / 0.86);
@@ -536,7 +547,7 @@ export function startStage(root: HTMLElement) {
 			dragged = mini.moved = true;
 			root.classList.add('is-dragging');
 			if (resizing) mini.width = clamp(w + (mini.left ? dx : -dx), 240, 320 + margin * 0.8);
-			else mini.grab = { x: clamp(x + dx, 0, W - w), y: clamp(y + dy, 0, H - h) };
+			else mini.grab = { x: clamp(x + dx, 0, W - w), y: clamp(y + dy, 0, low - h) };
 			schedule();
 		};
 		const drop = ({ type }: Event) => {
@@ -545,7 +556,7 @@ export function startStage(root: HTMLElement) {
 			root.classList.remove('is-dragging');
 			if (!dragged) { if (type === 'pointerup') player.toggle(); return; }
 			if (mini.grab) {
-				mini.left = mini.grab.x + w / 2 < W / 2; mini.bottom = H - mini.grab.y - h;
+				mini.left = mini.grab.x + w / 2 < W / 2; mini.bottom = low - mini.grab.y - h;
 				mini.glide = { ...mini.grab, start: performance.now() }; mini.grab = undefined;
 			}
 			schedule();
@@ -645,6 +656,7 @@ export function startStage(root: HTMLElement) {
 		schedule();
 	};
 	addEventListener('scroll', schedule, { passive: true });
+	visualViewport?.addEventListener('resize', schedule);
 	// Load and decode the screens one by one once the page is there, so scrolling doesn't have to wait for them.
 	const prepare = async () => {
 		const names = new Set<Name>(['tv', 'desktop', 'night', 'themes', 'tabs', 'phone', 'mini']);
