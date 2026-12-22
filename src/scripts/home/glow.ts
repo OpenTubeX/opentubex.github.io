@@ -1,3 +1,4 @@
+import positions from '../../assets/home/positions.json';
 import { clamp } from './math';
 
 /**
@@ -7,8 +8,9 @@ import { clamp } from './math';
 const WIDTH = 48; const HEIGHT = 30; const BLUR = 3;
 /** How strong the two glows are at a strength of 50%. */
 const WINDOW = 0.32; const PLAYER = 0.42;
-/** The player's glow: where it is on the canvas, and how far its soft edge reaches. */
-const around = { x: -19 / 30, y: 101 / 30, w: 1005 / 30, h: 444 / 30, soft: 52 / 30 };
+/** The player's glow: where it is on the canvas, and how far its soft edge reaches. Like in the app, it is a bit larger than the player. */
+const [scale, [left, top, width, height]] = [WIDTH / positions.ambient.window[0], positions.ambient.video];
+const around = { x: (left - width * 0.04) * scale, y: (top - height * 0.05) * scale, w: width * 1.08 * scale, h: height * 1.14 * scale, soft: 52 * scale };
 /** One box edge, blurred. */
 const fade = (distance: number) => 1 / (1 + Math.exp((-1.7 * distance) / around.soft));
 const kernel = Array.from({ length: BLUR * 4 + 1 }, (_, index) => Math.exp(-((index - BLUR * 2) ** 2) / (2 * BLUR ** 2)));

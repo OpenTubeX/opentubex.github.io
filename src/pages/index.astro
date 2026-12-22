@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from 'astro';
 import SignalLayout from '../layouts/SignalLayout.astro';
 import AppShot from '../components/AppShot.astro';
 import HomeMenu from '../components/HomeMenu.astro';
@@ -42,19 +43,20 @@ const parts = [
 	{ color: '#c21a55', from: 37, to: 39.5, label: 'Reminders to like and subscribe', name: 'Interaction Reminder' },
 	{ color: '#1c7fd0', from: 49, to: LENGTH, label: 'End cards and credits', name: 'Endcards/Credits' },
 ];
+const cards = import.meta.glob<ImageMetadata>('../assets/home/wall-*-dark.webp', { eager: true, import: 'default' });
 /** Pairs of complete interface parts. The cards in a row are as wide as their pictures need to end up equally high. */
 const wall = [
 	[
-		{ image: 'hide', ratio: 1300 / 904, phone: true, title: 'Hide what distracts you', text: 'Comments, chat, recommendations and Shorts can go.' },
-		{ image: 'transcript', ratio: 1000 / 1111, title: 'Read along', text: 'Search the transcript, copy it or save it.' },
+		{ image: 'hide', phone: true, title: 'Hide what distracts you', text: 'Comments, chat, recommendations and Shorts can go.' },
+		{ image: 'transcript', title: 'Read along', text: 'Search the transcript, copy it or save it.' },
 	],
 	[
-		{ image: 'download', ratio: 708 / 1227, title: 'Save for offline', text: 'Video, audio or subtitles' },
-		{ image: 'channel', ratio: 1500 / 1033, phone: true, title: 'Settings for each channel', text: 'Speed, subtitles and volume stay the way you left them.' },
+		{ image: 'download', title: 'Save for offline', text: 'Video, audio or subtitles' },
+		{ image: 'channel', phone: true, title: 'Settings for each channel', text: 'Speed, subtitles and volume stay the way you left them.' },
 	],
 	[
-		{ image: 'keys', ratio: 1200 / 954, title: 'Use your own shortcuts', text: 'Change any key. Gamepads work, too.' },
-		{ image: 'wellbeing', ratio: 1400 / 900, phone: true, title: 'Know when to stop', text: 'Set a daily limit, break reminders and a bedtime.' },
+		{ image: 'keys', title: 'Use your own shortcuts', text: 'Change any key. Gamepads work, too.' },
+		{ image: 'wellbeing', phone: true, title: 'Know when to stop', text: 'Set a daily limit, break reminders and a bedtime.' },
 	],
 ];
 const reasons = [
@@ -284,13 +286,16 @@ const structuredData = {
 			</div>
 			{wall.map((row) => (
 				<div class="wall__row">
-					{row.map(({ image, ratio, phone, title, text }) => (
-						<article class={`wall__card wall__card--${image}`} style={`--ratio:${ratio.toFixed(4)}`}>
-							<h3>{title}</h3>
-							<p>{text}</p>
-							<AppShot name={`wall-${image}`} phone={phone && `wall-${image}-phone`} alt="" sizes={sizes.card} />
-						</article>
-					))}
+					{row.map(({ image, phone, title, text }) => {
+						const { width, height } = cards[`../assets/home/wall-${image}-dark.webp`];
+						return (
+							<article class={`wall__card wall__card--${image}`} style={`--ratio:${(width / height).toFixed(4)}`}>
+								<h3>{title}</h3>
+								<p>{text}</p>
+								<AppShot name={`wall-${image}`} phone={phone && `wall-${image}-phone`} alt="" sizes={sizes.card} />
+							</article>
+						);
+					})}
 				</div>
 			))}
 		</section>
