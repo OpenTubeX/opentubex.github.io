@@ -94,8 +94,6 @@
 @property --bg-glow-accent { syntax: '<color>'; inherits: true; initial-value: transparent; }
 @property --bg-glow-accent-soft { syntax: '<color>'; inherits: true; initial-value: transparent; }
 @property --bg-glow-ink { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --wave-a { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --wave-c { syntax: '<color>'; inherits: true; initial-value: transparent; }
 @property --wave-a-soft { syntax: '<color>'; inherits: true; initial-value: transparent; }
 @property --panel-grad-glow { syntax: '<color>'; inherits: true; initial-value: transparent; }
 @property --panel-grad-b { syntax: '<color>'; inherits: true; initial-value: transparent; }
@@ -104,7 +102,7 @@
 @media (prefers-reduced-motion: no-preference) {
   :root:has(.sig-tabs--channel[data-bound="true"]) {
     transition-property: --accent, --accent-deep, --accent-glow, --accent-ring, --accent-link-underline, --bg-glow-accent,
-      --bg-glow-accent-soft, --bg-glow-ink, --wave-a, --wave-c, --wave-a-soft, --panel-grad-glow,
+      --bg-glow-accent-soft, --bg-glow-ink, --wave-a-soft, --panel-grad-glow,
       --panel-grad-b, --button-primary-bg, --button-primary-hover;
     transition-duration: 0.6s;
     transition-timing-function: var(--ease);
@@ -118,8 +116,6 @@
   --accent-link-underline: rgba(47, 124, 246, 0.35);
   --bg-glow-accent: rgba(47, 124, 246, 0.1);
   --bg-glow-accent-soft: rgba(47, 124, 246, 0.07);
-  --wave-a: rgba(47, 124, 246, 0.5);
-  --wave-c: rgba(47, 124, 246, 0.2);
   --wave-a-soft: rgba(47, 124, 246, 0.4);
   --panel-grad-glow: rgba(47, 124, 246, 0.3);
   --panel-grad-b: rgba(20, 28, 46, 0.94);
@@ -133,8 +129,6 @@
   --accent-link-underline: rgba(110, 168, 255, 0.45);
   --bg-glow-accent: rgba(47, 124, 246, 0.12);
   --bg-glow-ink: rgba(47, 124, 246, 0.05);
-  --wave-a: rgba(47, 124, 246, 0.55);
-  --wave-c: rgba(47, 124, 246, 0.28);
   --wave-a-soft: rgba(47, 124, 246, 0.45);
   --panel-grad-glow: rgba(47, 124, 246, 0.28);
   --panel-grad-b: rgba(22, 30, 48, 0.94);

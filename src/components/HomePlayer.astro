@@ -1,0 +1,144 @@
+---
+/**
+ * The app's player controls over the film on the homepage, drawn in the app's own CSS pixels: the player in a 1440 px
+ * wide window and in a narrow one, the player of the phone app, and the mini player. home/film.ts lays them over the film and scales them with it.
+ * home/player.ts makes them work. Buttons without a counterpart on the page are plain spans.
+ */
+import { clock, LENGTH } from '../scripts/home/data';
+import PlayerIcon from './PlayerIcon.astro';
+
+interface Props {
+	/** Example SponsorBlock segments, in seconds. */
+	segments: { name: string; color: string; from: number; to: number }[];
+}
+const { segments } = Astro.props;
+const toggle = { type: 'button', 'data-toggle': true, 'aria-label': 'Pause the film' } as const;
+const seek = { 'data-seek': true, role: 'slider', tabindex: 0, 'aria-label': 'Position in the film', 'aria-valuemin': 0, 'aria-valuemax': Math.floor(LENGTH), 'aria-valuenow': 0 } as const;
+---
+
+{(['player', 'compact', 'phone'] as const).map((kind) => (
+	<div class:list={['chrome', kind]} data-chrome={kind}>
+		<div class="seek" {...seek}>
+			<i class="seek__buffered" data-buffered></i>
+			<i class="seek__played" data-played></i>
+			{segments.map(({ name, color, from, to }) => <i class="seek__part" data-mark={name} style={`left:${from / LENGTH * 100}%;width:${(to - from) / LENGTH * 100}%;background:${color}`}></i>)}
+			<i class="seek__repeat" data-repeat hidden></i>
+			<b data-head></b>
+		</div>
+		{kind === 'phone' ? (
+			<button {...toggle} class="big"><PlayerIcon name="pause" size={52} /><PlayerIcon name="play" size={52} /></button>
+		) : (
+			<button {...toggle} class="round"><PlayerIcon name="pause" size={24} /><PlayerIcon name="play" size={24} /></button>
+		)}
+		{kind === 'player' && (
+			<button type="button" class="round next" data-next aria-label="Next part of the film"><PlayerIcon name="next" size={24} /></button>
+			<span class="round volume" aria-hidden="true"><PlayerIcon name="volume" size={24} /></span>
+		)}
+		<span class="glass time" data-time aria-hidden="true">0:00 / {clock(LENGTH)}</span>
+		<span class="glass tools">
+			{kind === 'player' && <i class="autoplay" aria-hidden="true"><PlayerIcon name="autoplay" size={16} /></i>}
+			<i class="captions" aria-hidden="true"><PlayerIcon name="captions" size={24} /></i>
+			<a class="settings" href="#menu" aria-label="Player settings"><PlayerIcon name="settings" size={24} /></a>
+			<button type="button" data-pip disabled aria-label="Picture-in-Picture"><PlayerIcon name="pip" size={24} /></button>
+			{kind === 'player' && <i aria-hidden="true"><PlayerIcon name="theater" size={24} /></i>}
+			{kind === 'player' && <i aria-hidden="true"><PlayerIcon name="expand" size={24} /></i>}
+			<button type="button" data-fullscreen disabled aria-label="Fullscreen"><PlayerIcon name="fullscreen" size={24} /></button>
+		</span>
+	</div>
+))}
+<div class="chrome mini" data-chrome="mini">
+	<i class="mini__grip" data-grip aria-hidden="true"></i>
+	<i class="mini__handle" aria-hidden="true"></i>
+	<a class="mini__button mini__return" href="#mini" aria-label="Go back to the player"><PlayerIcon name="mini-return" size={14.4} /></a>
+	<button class="mini__button mini__close" type="button" data-close aria-label="Close the mini player"><PlayerIcon name="mini-close" size={14.4} /></button>
+	<span class="mini__button mini__volume" aria-hidden="true"><PlayerIcon name="mini-volume" size={15.6} /></span>
+	<button {...toggle} class="mini__button mini__play"><PlayerIcon name="mini-pause" size={19.2} /><PlayerIcon name="mini-play" size={19.2} /></button>
+	<button type="button" class="mini__button mini__next" data-next aria-label="Next part of the film"><PlayerIcon name="mini-next" size={14.4} /></button>
+	<div class="mini__progress" {...seek}><i data-played></i></div>
+</div>
+<div class="chrome card" data-chrome="card" aria-hidden="true">
+	<span>7:44</span>
+	<div class="card__progress"><i data-played></i></div>
+</div>
+
+<style>
+	.chrome { --played: #e98075; position: absolute; left: 0; top: 0; font-family: var(--font-app); line-height: 1; color: #fff; transform-origin: 0 0; will-change: transform, opacity; contain: layout style; -webkit-user-select: none; user-select: none; }
+	/* Hidden until the script knows which one belongs to the scene. */
+	.chrome { visibility: hidden; }
+	.chrome :is(button, a) { pointer-events: auto; padding: 0; border: 0; color: inherit; cursor: pointer; }
+	.chrome button:disabled { cursor: default; }
+	/* The controls shrink with the film. The area to press doesn't. */
+	.chrome :is(button, a)::after { content: ''; position: absolute; inset: var(--reach, 0px) max(var(--reach, 0px), var(--side, 0px)); }
+	/* Never more than half of the gap to the next button. */
+	.round { --side: -3.5px; } .mini__button { --side: -1px; } .big { --side: -40px; }
+	.chrome :is(button, a, [data-seek]):focus-visible { outline: 2px solid #fff; outline-offset: 1px; box-shadow: 0 0 0 5px #000a; }
+	:global(.home:not(.is-paused) [data-toggle] > svg:last-child), :global(.home.is-paused [data-toggle] > svg:first-child) { display: none; }
+	.chrome i { font-style: normal; }
+
+	.player { width: 930.656px; height: 389.7px; }
+	.compact { --cut: 0px; width: 412px; height: 172.52px; }
+	/* As wide as the film, of which the phone cuts off the sides. */
+	.phone { --cut: 70.72px; width: 553.45px; height: 231.75px; }
+	.mini { width: 360px; height: 150.75px; }
+	.card { width: 515.82px; height: 216px; }
+
+	.chrome [data-seek] { z-index: 1; pointer-events: auto; cursor: pointer; touch-action: pan-y; }
+	/* A larger area to press than the thin line. */
+	.chrome [data-seek]::after { content: ''; position: absolute; inset: -9px 0 -7px; }
+	.seek { position: absolute; left: 15px; right: 15px; bottom: 54.4px; height: 5px; border-radius: 2px; background: #5d5d5d; }
+	.seek > * { position: absolute; top: 0; height: 100%; transform-origin: 0 0; }
+	.seek__buffered, .seek__played { left: 0; width: 100%; background: #969696; border-radius: 2px; }
+	.seek__played { background: var(--played); }
+	.seek__part { opacity: var(--parts, 0); transition: scale 0.2s; }
+	.seek__part.is-off { scale: 1 0; }
+	.seek__repeat { min-width: 2px; background: #fff; box-shadow: 0 0 0 1px #0006; opacity: 0.75; }
+	.seek b { top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0009; }
+
+	/* The app blurs the film behind these. Slightly darker glass looks the same and costs nothing while scrolling. */
+	.round, .glass { position: absolute; bottom: 10px; height: 34px; border-radius: 17px; background: linear-gradient(145deg, #ffffff14, #ffffff05), #10131770; box-shadow: inset 0 1px #ffffff24, inset 0 0 0 1px #ffffff0f; }
+	.round { left: 16px; width: 34px; display: grid; place-items: center; }
+	.next { left: 57px; } .volume { left: 98px; }
+	.time { left: 139px; display: flex; align-items: center; padding: 0 8px; font-size: 13px; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+	.tools { right: 10px; display: flex; }
+	.tools > * { position: relative; width: 48px; display: grid; place-items: center; background: none; }
+	.chrome .settings::after { content: 'HD'; position: absolute; inset: auto; left: 27.5px; top: 3px; padding: 1px 1.5px; border-radius: 2px; background: #f00; font-size: 10px; font-weight: 700; line-height: 1; }
+	.captions::after { content: ''; position: absolute; left: 50%; top: 50%; width: 28px; height: 2.4px; margin: -1.2px -14px; border-radius: 2px; background: #fff; transform: rotate(45deg); }
+	.autoplay::before { content: ''; position: absolute; left: 6px; top: 8px; width: 36px; height: 18px; border-radius: 9px; background: #fff; }
+	.autoplay :global(svg) { position: absolute; left: 25px; top: 9px; color: #0d0d0d; }
+
+	:is(.compact, .phone) .seek { left: calc(var(--cut) + 10px); right: calc(var(--cut) + 10px); bottom: 62px; }
+	:is(.compact, .phone) :is(.round, .glass) { bottom: 11px; height: 40px; border-radius: 20px; }
+	.compact .round { left: 4px; width: 40px; } .compact .time { left: 51px; } .phone .time { left: calc(var(--cut) + 4px); }
+	:is(.compact, .phone) .tools { right: calc(var(--cut) + 4px); } :is(.compact, .phone) .tools > * { width: 56px; }
+	.chrome:is(.compact, .phone) .settings::after { left: 36px; top: 2px; }
+	.big { position: absolute; left: calc(50% - 32px); top: calc(50% - 32px); width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: #0003; }
+	.big :global(svg) { filter: drop-shadow(0 0 6px #0009); }
+
+	.mini { overflow: clip; border-radius: 10px; }
+	.mini__button { position: absolute; display: grid; place-items: center; border-radius: 50%; background: #0000008c; }
+	.chrome button.mini__button:hover, .chrome a.mini__button:hover { background: #000000b3; }
+	.mini__return, .mini__close { top: 8px; width: 26px; height: 26px; }
+	.mini__return { right: 36px; border-radius: 13px 4px 4px 13px; } .mini__close { right: 8px; border-radius: 4px 13px 13px 4px; }
+	.mini__volume { left: 8px; bottom: 16px; width: 28px; height: 28px; }
+	.mini__play { left: 162px; bottom: 12px; width: 36px; height: 36px; border-radius: 16px; }
+	:global(.home.is-paused) .mini__play { border-radius: 50%; }
+	.mini__next { left: 202px; bottom: 16px; width: 28px; height: 28px; }
+	.mini__handle { position: absolute; left: 164px; top: 6px; width: 32px; height: 4px; border-radius: 2px; background: #ffffffb3; box-shadow: 0 0 3px #00000073; }
+	.mini__grip { position: absolute; left: 0; top: 0; width: 18px; height: 18px; background: linear-gradient(to bottom right, #0000 calc(50% - 1px), #ffffffb3 calc(50% - 1px) calc(50% + 1px), #0000 calc(50% + 1px)); }
+	.mini__progress { position: absolute; inset: auto 0 0; height: 3px; background: #ffffff4d; }
+	.mini__progress:hover { height: 6px; }
+	.chrome .mini__progress:focus-visible { height: 9px; outline-offset: -2px; }
+	/* In the corner of the page, it can be dragged and resized. */
+	:global(.home.is-docked) .mini { pointer-events: auto; cursor: grab; touch-action: none; }
+	:global(.home.is-dragging) .mini { cursor: grabbing; }
+	:global(.home.is-docked) .mini__grip { z-index: 1; cursor: nwse-resize; }
+	:global(.home.is-left) .mini__grip { left: auto; right: 0; scale: -1 1; cursor: nesw-resize; }
+	.mini__progress i, .card__progress i { display: block; height: 100%; background: var(--played); transform-origin: 0 0; }
+
+	@media (forced-colors: active) { .seek, .mini__progress, .card__progress { forced-color-adjust: none; } }
+
+	/* In the TV layout's feed, the film fills a 16:9 thumbnail. */
+	.card span { position: absolute; right: 74px; bottom: 8px; padding: 10px 7px; border-radius: 13px; background: #000000b8; font-size: 28px; font-variant-numeric: tabular-nums; }
+	.card__progress { position: absolute; left: 66px; right: 66px; bottom: 0; height: 6px; background: #ffffff4d; }
+	.card__progress i { background: #ff6e5b; }
+</style>

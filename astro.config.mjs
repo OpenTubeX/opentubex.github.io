@@ -64,6 +64,8 @@ export default defineConfig({
 		{ provider: fontProviders.bunny(), name: 'IBM Plex Sans', cssVariable: '--font-body', weights: [400, 500, 600], styles: ['normal'] },
 		{ provider: fontProviders.bunny(), name: 'Space Grotesk', cssVariable: '--font-display', weights: [500, 600, 700], styles: ['normal'] },
 		{ provider: fontProviders.bunny(), name: 'IBM Plex Mono', cssVariable: '--font-mono', weights: [400, 500], styles: ['normal'], fallbacks: ['ui-monospace', 'monospace'] },
+		// The app's own font, for the player controls on the homepage.
+		{ provider: fontProviders.bunny(), name: 'Geist', cssVariable: '--font-app', weights: [400, 600], styles: ['normal'], subsets: ['latin'] },
 	],
 	redirects: {
 		'/download': '/downloads/',

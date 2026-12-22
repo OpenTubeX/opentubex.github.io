@@ -3,7 +3,7 @@ import { getChangelogReleases } from './github-releases';
 
 /** Content that a page renders from outside its own route file. */
 const extraSources: Record<string, string[]> = {
-	'/': ['src/data/release.ts'],
+	'/': ['src/data/release.ts', 'src/content/extra-features.md', 'src/components/HomeMenu.astro', 'src/components/HomePalette.astro', 'src/components/HomePlayer.astro', 'src/assets/home'],
 	'/demo/': ['src/data/release.ts'],
 	'/docs/': ['src/content/guides'],
 	'/downloads/': ['src/data/release.ts'],

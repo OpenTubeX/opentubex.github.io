@@ -1,73 +1,90 @@
 ---
 import SignalLayout from '../layouts/SignalLayout.astro';
-import DownloadPlatform from '../components/DownloadPlatform.astro';
-import { releaseVersion } from '../data/release';
-import '../styles/home.css';
-import { getImage } from 'astro:assets';
+import AppShot from '../components/AppShot.astro';
+import HomeMenu from '../components/HomeMenu.astro';
+import HomePalette from '../components/HomePalette.astro';
+import HomePlayer from '../components/HomePlayer.astro';
+import PlayerIcon from '../components/PlayerIcon.astro';
+import { Font, getImage } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
+import { featureCount } from '../data/features';
+import { releaseVersion } from '../data/release';
+import { LENGTH } from '../scripts/home/data';
+// Refreshed by the "Update Website Screenshots" workflow in the app's repository.
+import feedScreenshot from '../assets/screenshots/opentubex-1-dark.webp';
+import filmPoster from '../assets/home/poster.webp';
 import logoDark from '../assets/logo-dark.svg';
 import logoLight from '../assets/logo-light.svg';
-import shotMainDark from '../assets/screenshots/opentubex-1-dark.webp';
-import shotMainLight from '../assets/screenshots/opentubex-1-light.webp';
-import shotWatchDark from '../assets/screenshots/opentubex-2-dark.webp';
-import shotWatchLight from '../assets/screenshots/opentubex-2-light.webp';
-import shotSettingsDark from '../assets/screenshots/opentubex-3-dark.webp';
-import shotSettingsLight from '../assets/screenshots/opentubex-3-light.webp';
-import shotMainMobileDark from '../assets/screenshots/opentubex-1-mobile-dark.webp';
-import shotMainMobileLight from '../assets/screenshots/opentubex-1-mobile-light.webp';
-import shotWatchMobileDark from '../assets/screenshots/opentubex-2-mobile-dark.webp';
-import shotWatchMobileLight from '../assets/screenshots/opentubex-2-mobile-light.webp';
-import shotSettingsMobileDark from '../assets/screenshots/opentubex-3-mobile-dark.webp';
-import shotSettingsMobileLight from '../assets/screenshots/opentubex-3-mobile-light.webp';
-import promoPoster from '../assets/opentubex-promo-poster.jpg';
-import promoPosterPortrait from '../assets/opentubex-promo-poster-portrait.jpg';
 
-const logoDarkSrc = typeof logoDark === 'string' ? logoDark : logoDark.src;
-const logoLightSrc = typeof logoLight === 'string' ? logoLight : logoLight.src;
+const poster = await getImage({ src: filmPoster, format: 'webp', quality: 80 });
+const stops = [
+	{ id: 'feed', label: 'Feed' },
+	{ id: 'sponsorblock', label: 'SponsorBlock' },
+	{ id: 'menu', label: 'Player' },
+	{ id: 'ambient', label: 'Ambient Mode' },
+	{ id: 'themes', label: 'Themes' },
+	{ id: 'tabs', label: 'Tabs' },
+	{ id: 'phone', label: 'Phone' },
+	{ id: 'mini', label: 'Mini player' },
+];
+/** The app window goes through these while the film plays on. */
+const themes = [
+	{ id: 'nordic', name: 'Nordic', background: '#2e3440', accent: '#f44336' },
+	{ id: 'rose-pine-dawn', name: 'Rosé Pine Dawn', background: '#fffaf3', accent: '#925063' },
+	{ id: 'catppuccin-mocha', name: 'Catppuccin Mocha', background: '#181825', accent: '#f44336' },
+	{ id: 'solarized-light', name: 'Solarized Light', background: '#eee8d5', accent: '#f44336' },
+	{ id: 'everforest-dark', name: 'Everforest Dark Medium', background: '#232a2e', accent: '#f44336' },
+];
+/** Example SponsorBlock segments, in seconds of the film on this page. `name` is what the app's notice calls them. */
+const parts = [
+	{ color: '#2fa63a', from: 9, to: 17, label: 'Sponsors', name: 'Sponsor' },
+	{ color: '#d9c832', from: 25, to: 28.5, label: 'Self-promotion', name: 'Unpaid/Self Promotion' },
+	{ color: '#c21a55', from: 37, to: 39.5, label: 'Reminders to like and subscribe', name: 'Interaction Reminder' },
+	{ color: '#1c7fd0', from: 49, to: LENGTH, label: 'End cards and credits', name: 'Endcards/Credits' },
+];
+/** Pairs of complete interface parts. The cards in a row are as wide as their pictures need to end up equally high. */
+const wall = [
+	[
+		{ image: 'hide', ratio: 1300 / 904, phone: true, title: 'Hide what distracts you', text: 'Comments, chat, recommendations and Shorts can go.' },
+		{ image: 'transcript', ratio: 1000 / 1111, title: 'Read along', text: 'Search the transcript, copy it or save it.' },
+	],
+	[
+		{ image: 'download', ratio: 708 / 1227, title: 'Save for offline', text: 'Video, audio or subtitles' },
+		{ image: 'channel', ratio: 1500 / 1033, phone: true, title: 'Settings for each channel', text: 'Speed, subtitles and volume stay the way you left them.' },
+	],
+	[
+		{ image: 'keys', ratio: 1200 / 954, title: 'Use your own shortcuts', text: 'Change any key. Gamepads work, too.' },
+		{ image: 'wellbeing', ratio: 1400 / 900, phone: true, title: 'Know when to stop', text: 'Set a daily limit, break reminders and a bedtime.' },
+	],
+];
+const reasons = [
+	{ icon: 'lucide:lock-keyhole', title: 'End-to-end encrypted sync', body: 'OpenTubeX encrypts selected library data before syncing it. Only you hold the key. The sync server is open source and self-hostable.', href: 'https://github.com/OpenTubeX/sync-server', link: 'See the code', about: 'of the sync server' },
+	{ icon: 'lucide:eye-off', title: 'Private by default', body: 'OpenTubeX does not profile you. No analytics, no fingerprinting, no silent telemetry.', href: '/privacy/', link: 'Read more', about: 'about privacy' },
+	{ icon: 'lucide:code-xml', title: 'Open source, auditable', body: 'Inspect the code, fork it, and verify the claims for yourself.', href: 'https://github.com/OpenTubeX/OpenTubeX', link: 'See the code', about: 'of OpenTubeX' },
+];
+/** `os` matches detectOS(), plus TV. */
+const platforms = [
+	{ device: 'desktop', os: 'Windows', name: 'Windows', note: 'Installer or portable, x64 and ARM', icon: 'simple-icons:windows', href: '/downloads/#download-windows' },
+	{ device: 'desktop', os: 'macOS', name: 'macOS', note: 'Apple silicon and Intel', icon: 'simple-icons:apple', href: '/downloads/#download-macos' },
+	{ device: 'desktop', os: 'Linux', name: 'Linux', note: 'Flatpak, Snap, APT, RPM, Arch, Nix, AppImage', icon: 'simple-icons:linux', href: '/downloads/#download-linux' },
+	{ device: 'phone', os: 'Android', name: 'Android', note: 'F-Droid, Obtainium or APK', icon: 'simple-icons:android', href: '/downloads/#download-android' },
+	{ device: 'phone', os: 'iOS', name: 'iPhone and iPad', note: 'Experimental, you sign it yourself', icon: 'lucide:tablet-smartphone', href: '/downloads/#download-ios-ipados' },
+	{ device: 'tv', os: 'TV', name: 'Android TV and Google TV', note: 'The Android app, with its TV layout', icon: 'lucide:tv', href: '/downloads/#download-android' },
+];
 
-const screenshots = [
-	{
-		id: 'main',
-		label: 'Feed',
-		icon: 'lucide:list',
-		dark: shotMainDark,
-		light: shotMainLight,
-		mobileDark: shotMainMobileDark,
-		mobileLight: shotMainMobileLight,
-		alt: 'OpenTubeX subscription feed',
-	},
-	{
-		id: 'watch',
-		label: 'Watching',
-		icon: 'lucide:circle-play',
-		dark: shotWatchDark,
-		light: shotWatchLight,
-		mobileDark: shotWatchMobileDark,
-		mobileLight: shotWatchMobileLight,
-		alt: 'OpenTubeX watching a video',
-	},
-	{
-		id: 'settings',
-		label: 'Settings',
-		icon: 'lucide:sliders-horizontal',
-		dark: shotSettingsDark,
-		light: shotSettingsLight,
-		mobileDark: shotSettingsMobileDark,
-		mobileLight: shotSettingsMobileLight,
-		alt: 'OpenTubeX settings',
-	},
-] as const;
+/** Small or short windows, and visitors who don't want motion, get still captures instead of the stage. */
+const moves = '(prefers-reduced-motion: no-preference) and (((min-width: 861px) and (min-height: 540px)) or ((max-width: 860px) and (min-height: 620px)))';
 
-// Phones show portrait captures of the Android app in a phone frame.
-const mobileShotMedia = '(max-width: 640px)';
-const screenshotVariants = [
-	{ viewport: mobileShotMedia, sizes: '14.5rem', widths: [232, 464, 696, 928], images: { light: 'mobileLight', dark: 'mobileDark' } },
-	{ viewport: undefined, sizes: '(max-width: 960px) 680px, (max-width: 1160px) 52vw, 600px', widths: [366, 732, 1098, 1464], images: { light: 'light', dark: 'dark' } },
-] as const;
-// Browsers without AV1 decoding, such as Safari on older Apple hardware, fall back to the MP4.
-const promoWebmType = 'video/webm; codecs="av01.0.08M.08, opus"';
-const optimizedPromoPoster = await getImage({ src: promoPoster, format: 'webp' });
-const optimizedPromoPosterPortrait = await getImage({ src: promoPosterPortrait, format: 'webp' });
+/** How wide the captures appear. Zoomed ones are wider than the screen. */
+const sizes = {
+	still: '(max-width: 860px) 90vw, 60vw',
+	watch: '(max-width: 860px) 140vw, min(98vw, 2145px)',
+	window: '(max-width: 860px) 140vw, min(66vw, 1440px)',
+	tabs: '(max-width: 860px) 210vw, min(98vw, 2145px)',
+	tv: '(max-width: 860px) 90vw, min(59vw, 1240px)',
+	phone: '(max-width: 860px) 50vw, 420px',
+	card: '(max-width: 860px) 85vw, 40vw',
+};
 const organizationId = new URL('/#organization', Astro.site).href;
 const structuredData = {
 	'@context': 'https://schema.org',
@@ -88,7 +105,7 @@ const structuredData = {
 			description: 'An open-source YouTube client for power users, with privacy in mind.',
 			url: Astro.site?.href,
 			downloadUrl: new URL('/downloads/', Astro.site).href,
-			screenshot: new URL(shotMainDark.src, Astro.site).href,
+			screenshot: new URL(feedScreenshot.src, Astro.site).href,
 			applicationCategory: 'MultimediaApplication',
 			operatingSystem: 'Windows, macOS, Linux, Android, iOS, iPadOS',
 			softwareVersion: releaseVersion,
@@ -103,25 +120,6 @@ const structuredData = {
 		},
 	],
 };
-const optimizedScreenshots = await Promise.all(screenshots.map(async (shot) => ({
-	...shot,
-	sources: await Promise.all(screenshotVariants.flatMap(({ viewport, sizes, widths, images }) =>
-		(['light', 'dark'] as const).flatMap((theme) =>
-			(['avif', 'webp'] as const).map(async (format) => ({
-				theme,
-				format,
-				viewport,
-				sizes,
-				image: await getImage({
-					src: shot[images[theme]],
-					widths: [...widths],
-					format,
-					quality: 'mid',
-				}),
-			})),
-		),
-	)),
-})));
 ---
 
 <SignalLayout
@@ -129,491 +127,536 @@ const optimizedScreenshots = await Promise.all(screenshots.map(async (shot) => (
 	description="OpenTubeX is an open-source YouTube client for power users. Encrypted sync, SponsorBlock, downloads, tabs, and no tracking."
 	active="home"
 >
-	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-	<main id="top" class="home">
-		<section class="hero" aria-labelledby="hero-heading">
-			<div class="hero__signal" aria-hidden="true">
-				<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-					<defs>
-						<radialGradient id="signalGlow" cx="62%" cy="42%" r="45%">
-							<stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35"></stop>
-							<stop offset="55%" stop-color="var(--accent)" stop-opacity="0.08"></stop>
-							<stop offset="100%" stop-color="var(--glow-stop)" stop-opacity="0"></stop>
-						</radialGradient>
-					</defs>
-					<ellipse class="wave-glow" cx="920" cy="380" rx="520" ry="280"></ellipse>
-					<g transform="translate(980 360)">
-						<path class="wave-path wave-path--c" d="M-420 0 Q-280 -90 -140 0 T140 0 T420 0"></path>
-						<path class="wave-path wave-path--b" d="M-460 40 Q-300 -70 -140 40 T180 40 T460 40"></path>
-						<path class="wave-path wave-path--a" d="M-500 80 Q-320 -40 -140 80 T220 80 T500 80"></path>
-						<path class="wave-path wave-path--c" d="M-380 -40 Q-250 -120 -120 -40 T140 -40 T380 -40"></path>
-						<path class="wave-path wave-path--b" d="M-340 -80 Q-220 -150 -100 -80 T140 -80 T340 -80"></path>
-						<path class="wave-path wave-path--a" d="M-300 -120 Q-190 -180 -80 -120 T140 -120 T300 -120"></path>
-						<path class="wave-path wave-path--c" d="M-260 120 Q-160 40 -60 120 T140 120 T260 120"></path>
-						<path class="wave-path wave-path--b" d="M-220 160 Q-130 90 -40 160 T140 160 T220 160"></path>
-						<g class="wave-grid" stroke="var(--wave-grid)" stroke-width="1" fill="none">
-							<line x1="-280" y1="-200" x2="-280" y2="220"></line>
-							<line x1="-140" y1="-220" x2="-140" y2="240"></line>
-							<line x1="0" y1="-240" x2="0" y2="260"></line>
-							<line x1="140" y1="-220" x2="140" y2="240"></line>
-							<line x1="280" y1="-200" x2="280" y2="220"></line>
-						</g>
-						<g fill="var(--accent)">
-							<circle cx="-140" cy="0" r="3.5" opacity="0.7"></circle>
-							<circle cx="0" cy="-40" r="2.5" opacity="0.5"></circle>
-							<circle cx="140" cy="0" r="3.5" opacity="0.7"></circle>
-							<circle cx="280" cy="40" r="2.5" opacity="0.45"></circle>
-							<circle cx="-280" cy="40" r="2.5" opacity="0.45"></circle>
-						</g>
-					</g>
-					<path
-						class="wave-path wave-path--a"
-						d="M-40 620 Q180 540 400 620 T840 620 T1280 620 T1600 620"
-						opacity="0.5"></path>
-					<path
-						class="wave-path wave-path--b"
-						d="M-80 680 Q160 600 400 680 T880 680 T1360 680 T1720 680"
-						opacity="0.4"></path>
-					<path
-						class="wave-path wave-path--c"
-						d="M-120 740 Q140 680 400 740 T920 740 T1440 740 T1800 740"
-						opacity="0.35"></path>
-				</svg>
+	<Fragment slot="head">
+		<Font cssVariable="--font-app" />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+	</Fragment>
+	<main class="home" id="top" data-moves={moves}>
+		<script is:inline>
+			// The sections get their final height before the first paint. scripts/home does the rest.
+			(function () {
+				var main = document.currentScript.parentElement;
+				if (!matchMedia(main.dataset.moves).matches) return;
+				main.classList.add('is-live');
+				// Without the rest, only the version with still pictures works.
+				addEventListener('load', function () { if (!('stage' in main.dataset)) main.classList.remove('is-live'); });
+			})();
+		</script>
+		<section class="hero" data-scene="hero" aria-labelledby="hero-title">
+			<div class="hero__copy">
+				<picture>
+					<source data-logo-theme="dark" media="(prefers-color-scheme: dark)" srcset={logoDark.src} type="image/svg+xml" />
+					<img class="hero__logo" src={logoLight.src} alt="OpenTubeX" width="420" height="137" />
+				</picture>
+				<h1 id="hero-title">Watch YouTube.<br /><span>Make it yours.</span></h1>
+				<p>An open-source YouTube client for power users, with privacy in mind.</p>
+				<div class="actions">
+					<a class="btn btn--primary" href="/downloads/"><Icon name="lucide:download" aria-hidden="true" />Download now</a>
+					<a class="hero__follow" href="#feed">See what it can do <Icon name="lucide:arrow-down" aria-hidden="true" /></a>
+				</div>
 			</div>
+			<figure class="still"><AppShot name="watch" sizes={sizes.still} alt="The watch page with the player, the video details and a playlist" /></figure>
+		</section>
 
-			<div class="hero__content">
-				<div class="hero__copy">
-					<picture>
-						<source data-logo-theme="dark" media="(prefers-color-scheme: dark)" srcset={logoDarkSrc} type="image/svg+xml" />
-						<img class="hero__logo" src={logoLightSrc} alt="OpenTubeX" width="420" height="137" />
-					</picture>
-					<h1 class="hero__headline" id="hero-heading">Watch YouTube.<br /><span>Make it yours.</span></h1>
-					<p class="hero__lede">
-						An open-source YouTube client for power users, with privacy in mind
-					</p>
-					<div class="cta-group">
-						<a class="btn btn--primary" href="/downloads/" data-os-download>
-							<Icon name="lucide:download" aria-hidden="true" />
-							<span data-os-download-label>Download now</span>
-						</a>
-						<a class="btn btn--ghost" href="#pillars">
-							<Icon name="lucide:compass" aria-hidden="true" />
-							Why OpenTubeX
-						</a>
+		<section class="scene scene--left" id="feed" data-scene="feed" aria-labelledby="feed-title" style="--len:1.35">
+			<div class="pin">
+				<div class="copy">
+					<h2 id="feed-title">Follow channels without an account</h2>
+					<p>Your feed shows what they post, newest first. Bring your subscriptions over from YouTube or another app.</p>
+					<ul class="also">
+						<li><Icon name="lucide:hard-drive" aria-hidden="true" />Your subscriptions stay on your device</li>
+						<li><Icon name="lucide:rss" aria-hidden="true" />Add Twitch, SoundCloud, PeerTube and more</li>
+						<li><Icon name="lucide:tv" aria-hidden="true" />Works with a remote, like here on a TV</li>
+					</ul>
+				</div>
+				<figure class="still"><AppShot name="tv-feed" sizes={sizes.still} alt="The subscription feed in the TV layout, with a navigation rail and large video cards" /></figure>
+			</div>
+		</section>
+
+		<section class="scene scene--right" id="sponsorblock" data-scene="sponsorblock" aria-labelledby="sponsorblock-title" style="--len:1.75">
+			<div class="pin">
+				<div class="copy">
+					<h2 id="sponsorblock-title">Jump over the sponsor</h2>
+					<p>Turn on SponsorBlock and the player skips the parts that other viewers marked. One click brings a part back.</p>
+					<ul class="also also--parts">
+						{parts.map(({ color, from, to, label, name }) => (
+							<li><span class="part" style={`--part:${color}`} data-button data-part={name} data-from={from} data-to={to}>{label}</span></li>
+						))}
+					</ul>
+					<p class="fine">Spring has no sponsor, so these parts are examples.<span class="try"> Turn one off, or drag the seek bar into it.</span></p>
+				</div>
+				<figure class="still"><AppShot name="sponsorblock" sizes={sizes.still} alt="The player with colored segments on the seek bar and the notice Sponsor Skipped" /></figure>
+			</div>
+		</section>
+
+		<section class="scene scene--right" id="menu" data-scene="menu" aria-labelledby="menu-title" style="--len:1.35">
+			<div class="pin">
+				<div class="copy">
+					<h2 id="menu-title">Set the player up for this video</h2>
+					<p>Slow a tutorial down, loop the hard part, zoom in on a detail, or let the video stop when you fall asleep.</p>
+					<ul class="also">
+						<li><Icon name="lucide:skip-forward" aria-hidden="true" />Skip silent parts</li>
+						<li><Icon name="lucide:captions" aria-hidden="true" />Show captions in two languages</li>
+						<li><Icon name="lucide:list-video" aria-hidden="true" />Repeat a chapter</li>
+					</ul>
+					<p class="fine try">This menu works. Try <button type="button" class="text-button" data-press="speed">another speed</button> or <button type="button" class="text-button" data-press="zoom">zoom in</button>.</p>
+				</div>
+				<figure class="still"><AppShot name="player-menu" sizes={sizes.still} alt="The player menu with speed, resolution, sleep timer, Ambient Mode, zoom and loop" /></figure>
+			</div>
+		</section>
+
+		<section class="scene scene--right scene--dark" id="ambient" data-scene="ambient" aria-labelledby="ambient-title" style="--len:1.6">
+			<div class="pin">
+				<div class="copy">
+					<h2 id="ambient-title">Let the film light up the app</h2>
+					<p>Ambient Mode spreads the colors of the video over the whole window, and they change with every shot. You choose how strong the glow is.</p>
+					<div class="strength try">
+						<label for="strength">Ambient Mode strength</label>
+						<output for="strength" data-strength-value>100%</output>
+						<input id="strength" type="range" min="0" max="100" step="5" value="100" data-strength />
 					</div>
 				</div>
-				<div class="hero__preview" id="screenshots">
-					<div class="shot-stage" data-shot-stage data-image-gallery>
-						<figure class="laptop" aria-label="OpenTubeX app preview">
-							<div class="laptop__lid">
-								<div class="laptop__bezel">
-									<span class="laptop__camera" aria-hidden="true"></span>
-									<div class="laptop__screen">
-										{
-											optimizedScreenshots.map((shot, index) => (
-												<picture>
-													{shot.sources.map(({ theme, format, viewport, sizes, image }) => (
-														<source
-															data-shot-theme={theme}
-															data-shot-viewport={viewport}
-															media={[viewport, `(prefers-color-scheme: ${theme})`].filter(Boolean).join(' and ')}
-															type={`image/${format}`}
-															srcset={image.srcSet.attribute}
-															sizes={sizes}
-														/>
-													))}
-													<img
-														class:list={['laptop__shot', { 'is-active': index === 0 }]}
-														src={shot.dark.src}
-														width={shot.dark.width}
-														height={shot.dark.height}
-														alt={shot.alt}
-														data-shot={shot.id}
-														style={`--shot-position: ${index}`}
-														data-full-src={shot.dark.src}
-														data-full-src-dark={shot.dark.src}
-														data-full-src-light={shot.light.src}
-														data-full-width={shot.dark.width}
-														data-full-height={shot.dark.height}
-														data-full-src-mobile-dark={shot.mobileDark.src}
-														data-full-src-mobile-light={shot.mobileLight.src}
-														data-full-size={`${shot.dark.width}x${shot.dark.height}`}
-														data-full-size-mobile={`${shot.mobileDark.width}x${shot.mobileDark.height}`}
-														aria-hidden={index === 0 ? 'false' : 'true'}
-														loading={index === 0 ? 'eager' : 'lazy'}
-														fetchpriority={index === 0 ? 'high' : 'auto'}
-														decoding="async"
-														draggable="false"
-													/>
-												</picture>
-											))
-										}
-										<video
-											class="laptop__shot laptop__video"
-											data-shot="promo"
-											style={`--shot-position: ${screenshots.length}`}
-											controls
-											playsinline
-											preload="none"
-											data-poster={optimizedPromoPoster.src}
-											data-poster-portrait={optimizedPromoPosterPortrait.src}
-											width="1920"
-											height="1080"
-											aria-label="OpenTubeX promo video"
-											aria-hidden="true"
-											tabindex="-1"
-											inert
-										>
-											<source src="/videos/opentubex-promo-portrait.webm" type={promoWebmType} media={mobileShotMedia} />
-											<source src="/videos/opentubex-promo-portrait.mp4" type="video/mp4" media={mobileShotMedia} />
-											<source src="/videos/opentubex-promo.webm" type={promoWebmType} />
-											<source src="/videos/opentubex-promo.mp4" type="video/mp4" />
-											<a href="/videos/opentubex-promo.mp4">Download the OpenTubeX promo video</a>.
-										</video>
-									</div>
-								</div>
-							</div>
-							<div class="laptop__hinge" aria-hidden="true"></div>
-							<div class="laptop__base" aria-hidden="true">
-								<span class="laptop__notch"></span>
-							</div>
-							<div class="laptop__shadow" aria-hidden="true"></div>
-						</figure>
+				<figure class="still"><AppShot name="ambient" sizes={sizes.still} alt="The watch page lit by the orange and blue of the film" /></figure>
+			</div>
+		</section>
 
-						<div class="shot-tabs" role="group" aria-label="Preview views">
-							{
-								screenshots.map((shot, index) => (
-									<button
-										type="button"
-										class:list={['shot-tabs__tab', { 'is-active': index === 0 }]}
-										aria-pressed={index === 0 ? 'true' : 'false'}
-										data-shot-tab={shot.id}
-									>
-										<Icon name={shot.icon} aria-hidden="true" />
-										{shot.label}
-									</button>
-								))
-							}
-							<button type="button" class="shot-tabs__tab" aria-pressed="false" data-shot-tab="promo">
-								<Icon name="lucide:clapperboard" aria-hidden="true" />
-								In action
-							</button>
+		<section class="scene scene--right" id="themes" data-scene="themes" aria-labelledby="themes-title" style="--len:2.1">
+			<div class="pin">
+				<div class="copy">
+					<h2 id="themes-title">Make it look like yours</h2>
+					<p>Pick one of 40+ themes, install one from the community, or mix your own colors.</p>
+					<ol class="swatches" data-swatches>
+						{themes.map(({ name, background, accent }) => <li><span class="swatch" data-button style={`--bg:${background};--accent-color:${accent}`}><i aria-hidden="true"></i>{name}</span></li>)}
+					</ol>
+				</div>
+				<figure class="still"><AppShot name="theme-catppuccin-mocha" sizes={sizes.still} alt="The watch page in the Catppuccin Mocha theme" /></figure>
+			</div>
+		</section>
+
+		<section class="scene scene--right" id="tabs" data-scene="tabs" aria-labelledby="tabs-title" style="--len:1.75">
+			<div class="pin">
+				<div class="copy">
+					<h2 id="tabs-title">Browse in tabs, find things with Ctrl+K</h2>
+					<p>Keep videos and channels open next to each other. The command palette finds tabs, settings and saved videos while you type.</p>
+					<ul class="also">
+						<li><Icon name="lucide:pin" aria-hidden="true" />Pin, group and color tabs</li>
+						<li><Icon name="lucide:hat-glasses" aria-hidden="true" />Open incognito tabs</li>
+					</ul>
+					<p class="fine try"><button type="button" class="text-button" data-open-palette>Open the command palette</button><span class="with-keys">, or press <kbd>Ctrl</kbd> <kbd>K</kbd> anywhere on this page</span>.</p>
+				</div>
+				<figure class="still"><AppShot name="tabs" sizes={sizes.still} alt="The app with six tabs open" /></figure>
+			</div>
+		</section>
+
+		<section class="scene scene--phone" id="phone" data-scene="phone" aria-labelledby="phone-title" style="--len:1.7">
+			<div class="pin">
+				<div class="copy">
+					<h2 id="phone-title">Turn the screen off and keep listening</h2>
+					<p>On your phone, videos play on in the background.</p>
+					<button type="button" class="power-button try" data-power><PlayerIcon name="power" size={20} /><span>Turn the screen off</span></button>
+					<p class="listening" data-listening aria-hidden="true"><span class="listening__bars"><i></i><i></i><i></i><i></i></span>Spring is still playing<b data-now></b></p>
+				</div>
+				<div class="copy copy--second">
+					<ul class="also">
+						<li><Icon name="lucide:download" aria-hidden="true" />Download videos for offline</li>
+						<li><Icon name="lucide:timer" aria-hidden="true" />Set a sleep timer</li>
+						<li><Icon name="lucide:lock-keyhole" aria-hidden="true" />Continue on your computer with encrypted sync</li>
+					</ul>
+				</div>
+				<figure class="still still--phone"><AppShot name="phone-watch" sizes="17rem" alt="The watch page in the Android app" /></figure>
+			</div>
+		</section>
+
+		<section class="scene scene--left" id="mini" data-scene="mini" aria-labelledby="mini-title" style="--len:1.35">
+			<div class="pin">
+				<div class="copy">
+					<h2 id="mini-title">Look for the next one while this one plays</h2>
+					<p>The video moves to the corner when you scroll down, open your feed or switch tabs. Picture-in-Picture keeps it above your other apps.</p>
+				</div>
+				<figure class="still"><AppShot name="mini" sizes={sizes.still} alt="The mini player in the corner of the subscription feed" /></figure>
+			</div>
+		</section>
+
+		<section class="wall" data-scene="wall" aria-labelledby="wall-title">
+			<div class="head">
+				<h2 id="wall-title">There are {featureCount} features. Here are six more.</h2>
+				<a class="btn btn--ghost" href="/features/"><Icon name="lucide:sparkles" aria-hidden="true" />See all {featureCount}</a>
+			</div>
+			{wall.map((row) => (
+				<div class="wall__row">
+					{row.map(({ image, ratio, phone, title, text }) => (
+						<article class={`wall__card wall__card--${image}`} style={`--ratio:${ratio.toFixed(4)}`}>
+							<h3>{title}</h3>
+							<p>{text}</p>
+							<AppShot name={`wall-${image}`} phone={phone && `wall-${image}-phone`} alt="" sizes={sizes.card} />
+						</article>
+					))}
+				</div>
+			))}
+		</section>
+
+		<section class="reasons" aria-labelledby="reasons-title">
+			<div class="head">
+				<h2 id="reasons-title">None of it tracks you</h2>
+				<a class="btn btn--ghost" href="/compare/"><Icon name="lucide:columns-2" aria-hidden="true" />Compare clients</a>
+			</div>
+			<ul>
+				{reasons.map(({ icon, title, body, href, link, about }) => (
+					<li>
+						<Icon name={icon} aria-hidden="true" />
+						<h3>{title}</h3>
+						<p>{body} <a href={href} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}>{link}<span class="sr-only"> {about}</span></a></p>
+					</li>
+				))}
+			</ul>
+		</section>
+
+		<section class="end" id="download" data-scene="end" aria-labelledby="end-title">
+			<div class="pin">
+				<div class="end__copy" data-end-copy>
+					<div class="end__head">
+						<h2 id="end-title">Ready to install?</h2>
+						<div class="actions">
+							<a class="btn btn--primary" href="/downloads/"><Icon name="lucide:download" aria-hidden="true" />Go to downloads</a>
+							<a class="btn btn--ghost" href="/demo/"><Icon name="lucide:monitor-play" aria-hidden="true" />Try the web demo</a>
 						</div>
 					</div>
-				</div>
-			</div>
-			<script is:inline>
-				// Hold the hero entrance until its images are decoded, so the laptop never opens on an empty screen.
-				(function () {
-					var hero = document.currentScript.closest('.hero');
-					var reveal = function () { hero.classList.remove('is-loading'); };
-					hero.classList.add('is-loading');
-					Promise.all(Array.prototype.map.call(hero.querySelectorAll('.hero__logo, .laptop__shot.is-active'), function (img) {
-						return new Promise(function (resolve) {
-							if (img.complete) return resolve();
-							img.addEventListener('load', resolve, { once: true });
-							img.addEventListener('error', resolve, { once: true });
-						}).then(function () { return img.decode(); }).catch(function () {});
-					})).then(reveal);
-					window.setTimeout(reveal, 2500);
-				})();
-			</script>
-		</section>
-
-		<section class="section" id="pillars" aria-labelledby="pillars-heading">
-			<p class="section__eyebrow reveal">Why OpenTubeX</p>
-			<h2 class="section__title reveal" id="pillars-heading">Five reasons to switch</h2>
-			<p class="section__intro reveal">Keep your viewing private and set up the player to suit you.</p>
-
-			<div class="pillars">
-				<article class="pillar">
-					<span class="pillar__mark" aria-hidden="true">
-						<span class="pebble"><Icon name="lucide:lock-keyhole" /></span>
-						<span class="pillar__index">01</span>
-					</span>
-					<div>
-						<h3 class="pillar__title">End-to-end encrypted sync</h3>
-						<p class="pillar__body">
-							OpenTubeX encrypts selected library data before syncing it. Only you hold the key. The{' '}
-							<a href="https://github.com/OpenTubeX/sync-server" rel="noopener noreferrer">sync server is open source and self-hostable</a>.
-						</p>
-					</div>
-				</article>
-				<article class="pillar">
-					<span class="pillar__mark" aria-hidden="true">
-						<span class="pebble"><Icon name="lucide:eye-off" /></span>
-						<span class="pillar__index">02</span>
-					</span>
-					<div>
-						<h3 class="pillar__title">Private by default</h3>
-						<p class="pillar__body">
-							OpenTubeX does not profile you. No analytics, no fingerprinting, no silent telemetry.
-						</p>
-					</div>
-				</article>
-				<article class="pillar">
-					<span class="pillar__mark" aria-hidden="true">
-						<span class="pebble"><Icon name="lucide:layers" /></span>
-						<span class="pillar__index">03</span>
-					</span>
-					<div>
-						<h3 class="pillar__title">Feature-rich</h3>
-						<p class="pillar__body">
-							Tabs, SponsorBlock, Auto PiP, transcripts, downloads, Ambient Mode, and{' '}
-							<a href="/features/">many more features</a>.
-						</p>
-					</div>
-				</article>
-				<article class="pillar">
-					<span class="pillar__mark" aria-hidden="true">
-						<span class="pebble"><Icon name="lucide:sliders-horizontal" /></span>
-						<span class="pillar__index">04</span>
-					</span>
-					<div>
-						<h3 class="pillar__title">Built to customize</h3>
-						<p class="pillar__body">
-							Themes, shortcuts, per-channel playback settings, layout tweaks, and deep settings let you shape the
-							client around how you actually watch.
-						</p>
-					</div>
-				</article>
-				<article class="pillar">
-					<span class="pillar__mark" aria-hidden="true">
-						<span class="pebble"><Icon name="lucide:code-xml" /></span>
-						<span class="pillar__index">05</span>
-					</span>
-					<div>
-						<h3 class="pillar__title">Open source, auditable</h3>
-						<p class="pillar__body">
-							Inspect <a href="https://github.com/OpenTubeX/OpenTubeX" rel="noopener noreferrer">the code</a>, fork it, and verify the claims for yourself.
-						</p>
-					</div>
-				</article>
-			</div>
-			<p class="section__intro reveal"><a href="/compare/">See how OpenTubeX compares</a>.</p>
-		</section>
-
-
-		<section class="download" id="download" aria-labelledby="download-heading">
-			<div class="download__inner">
-				<div class="download__copy">
-					<h2 class="download__title reveal" id="download-heading">Ready to install?</h2>
-					<p class="download__meta reveal">
-						Choose a download for your device or install with your package manager.
-					</p>
-					<div class="cta-group reveal">
-						<a class="btn btn--primary" href="/downloads/" data-os-download>
-							<Icon name="lucide:download" aria-hidden="true" />
-							<span data-os-download-label>Go to downloads</span>
-						</a>
-						<a class="btn btn--ghost" href="/features/">
-							<Icon name="lucide:sparkles" aria-hidden="true" />
-							Explore features
-						</a>
-					</div>
-				</div>
-				<div class="download__signal reveal" aria-hidden="true">
-					<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
-						<g fill="none" stroke="var(--on-panel)" stroke-opacity="0.35" stroke-width="1.25" stroke-linecap="round">
-							<path d="M16 75 Q60 35 104 75 T192 75 T280 75">
-								<animate
-									attributeName="d"
-									dur="6s"
-									repeatCount="indefinite"
-									values="M16 75 Q60 35 104 75 T192 75 T280 75;M16 75 Q60 50 104 75 T192 75 T280 75;M16 75 Q60 35 104 75 T192 75 T280 75"
-								></animate>
-							</path>
-							<path d="M24 58 Q70 28 116 58 T208 58" stroke-opacity="0.5" stroke="var(--accent)">
-								<animate
-									attributeName="d"
-									dur="5s"
-									repeatCount="indefinite"
-									values="M24 58 Q70 28 116 58 T208 58;M24 58 Q70 42 116 58 T208 58;M24 58 Q70 28 116 58 T208 58"
-								></animate>
-							</path>
-						</g>
-						<circle cx="104" cy="75" r="4" fill="var(--accent)"></circle>
-						<circle cx="104" cy="75" r="10" fill="none" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="1">
-							<animate attributeName="r" values="8;15;8" dur="3.5s" repeatCount="indefinite"></animate>
-							<animate attributeName="stroke-opacity" values="0.5;0;0.5" dur="3.5s" repeatCount="indefinite"></animate>
-						</circle>
-					</svg>
+					<ul class="platforms">
+						{platforms.map(({ device, os, name, note, icon, href }) => (
+							<li>
+								<a href={href} data-device={device} data-os={os}>
+									<Icon name={icon} aria-hidden="true" />
+									<strong>{name}</strong>
+									<span>{note}</span>
+									<Icon class="platforms__go" name="lucide:arrow-right" aria-hidden="true" />
+								</a>
+							</li>
+						))}
+					</ul>
 				</div>
 			</div>
 		</section>
+
+		{/* The stage. It covers the sections above and stays on the screen while they scroll by. */}
+		<div class="track"><div class="layer" data-layer>
+			<div class="room" data-room aria-hidden="true"><canvas width="48" height="48" data-halo></canvas></div>
+			<div class="back" data-back aria-hidden="true"><AppShot name="feed" alt="" sizes={sizes.window} /></div>
+			<div class="chassis" data-chassis aria-hidden="true">
+				<svg class="stand" data-stand viewBox="0 0 1000 90"><path d="M440 0h120l10 62h90a8 8 0 0 1 8 8v8H332v-8a8 8 0 0 1 8-8h90z" /></svg>
+				<div class="bezel" data-bezel></div>
+			</div>
+			<div class="screen" data-screen aria-hidden="true">
+				<div class="shot shot--black" data-black></div>
+				<div class="shot shot--tv" data-shot-layer="tv"><AppShot name="tv-feed" alt="" sizes={sizes.tv} /></div>
+				<div class="shot shot--window" data-shot-layer="desktop"><AppShot name="watch" alt="" sizes={sizes.watch} fetchpriority="high" /></div>
+				<div class="shot shot--window night" data-shot-layer="night"><canvas width="48" height="30" data-glow></canvas><AppShot name="ambient-ui" alt="" sizes={sizes.window} /></div>
+				<div class="shot shot--window shot--themes" data-shot-layer="themes">{themes.map(({ id }) => <AppShot name={`theme-${id}`} alt="" sizes={sizes.window} data-theme-shot />)}</div>
+				<div class="shot shot--window" data-shot-layer="tabs"><AppShot name="tabs" alt="" sizes={sizes.tabs} /></div>
+				<div class="shot shot--phone" data-shot-layer="phone"><AppShot name="phone-watch" alt="" sizes={sizes.phone} fetchpriority="high" /></div>
+				<div class="shot shot--window" data-shot-layer="mini"><AppShot name="feed" alt="" sizes={sizes.window} /></div>
+				<div class="off" data-off></div>
+			</div>
+			<div class="bar" data-bar>
+				<i class="bar__progress" aria-hidden="true"><i data-played></i></i>
+				<a href="#mini" aria-label="Go back to the player"><i class="bar__thumb"></i><span><strong>Spring - Blender Open Movie</strong>Blender Studio</span></a>
+				<button type="button" class="bar__play" data-toggle aria-label="Pause the film"><PlayerIcon name="mini-pause" size={28.8} /><PlayerIcon name="mini-play" size={28.8} /></button>
+				<button type="button" data-close aria-label="Close the mini player"><PlayerIcon name="mini-close" size={28.8} /></button>
+			</div>
+			<div class="lift" data-lift aria-hidden="true"></div>
+			<div class="film" data-film>
+				<video data-webm="/videos/spring.webm" data-mp4="/videos/spring.mp4" data-mp4-small="/videos/spring-small.mp4" poster={poster.src} width="1280" height="536" muted loop playsinline preload="auto" tabindex="-1" aria-label="Scenes from Spring, an open movie by Blender Studio"></video>
+				<i class="film__off" data-film-off aria-hidden="true"></i>
+			</div>
+			<HomePlayer segments={parts} />
+			<div class="pops">
+				<div class="dim" data-dim></div>
+				<HomeMenu />
+				<HomePalette />
+			</div>
+			<button type="button" class="power" data-power data-power-key tabindex="-1" aria-hidden="true"></button>
+			<button type="button" class="card-toggle" data-card-toggle data-toggle aria-label="Pause the film"><PlayerIcon name="mini-pause" size={19.2} /><PlayerIcon name="mini-play" size={19.2} /></button>
+			<p class="aside" data-aside>The app's mini player stays with you like this, too. Drag it to the other side.</p>
+			<nav class="stops" data-stops aria-label="On this page">
+				{stops.map(({ id, label }) => <a href={`#${id}`} data-stop={id}>{label}</a>)}
+			</nav>
+		</div></div>
 	</main>
-
-	<script is:inline>
-		(function () {
-			var stage = document.querySelector('[data-shot-stage]');
-			if (!stage) return;
-
-			var tabs = Array.prototype.slice.call(stage.querySelectorAll('[data-shot-tab]'));
-			var shots = Array.prototype.slice.call(stage.querySelectorAll('[data-shot]'));
-			var screenshotTabs = tabs.filter(function (tab) { return tab.getAttribute('data-shot-tab') !== 'promo'; });
-			var video = stage.querySelector('video');
-			var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-			var portraitPromo = window.matchMedia(video.querySelector('source[media]').media);
-			var rotationTimer;
-			var manuallySelected = false;
-			var screen = stage.querySelector('.laptop__screen');
-			var swipe = null;
-			var suppressClick = false;
-
-			function activate(id) {
-				tabs.forEach(function (tab) {
-					var on = tab.getAttribute('data-shot-tab') === id;
-					tab.classList.toggle('is-active', on);
-					tab.setAttribute('aria-pressed', on ? 'true' : 'false');
-				});
-				shots.forEach(function (shot) {
-					var on = shot.getAttribute('data-shot') === id;
-					shot.classList.toggle('is-active', on);
-					shot.setAttribute('aria-hidden', on ? 'false' : 'true');
-					shot.tabIndex = on ? 0 : -1;
-				});
-				video.inert = id !== 'promo';
-				if (video.inert) video.pause();
-			}
-
-			// Phones get the portrait cut. Both cuts share a timeline, so playback continues across a switch.
-			function syncPromoFormat(event) {
-				video.poster = video.getAttribute(portraitPromo.matches ? 'data-poster-portrait' : 'data-poster');
-				if (!event) return;
-				var time = video.currentTime;
-				var playing = !video.paused;
-				video.load();
-				if (!time) return;
-				video.preload = 'metadata';
-				video.addEventListener('loadedmetadata', function () {
-					video.currentTime = time;
-					if (playing) video.play();
-				}, { once: true });
-			}
-
-			// Software AV1 decoding stutters on some laptops, so only devices that
-			// decode it efficiently, usually in hardware, keep the smaller WebM.
-			function dropInefficientWebm() {
-				video.querySelectorAll('source[type^="video/webm"]').forEach(function (source) { source.remove(); });
-				syncPromoFormat(true);
-			}
-
-			function pauseRotation() {
-				window.clearTimeout(rotationTimer);
-			}
-
-			function scheduleRotation() {
-				pauseRotation();
-				if (manuallySelected || swipe || reducedMotion.matches || document.hidden || stage.matches(':hover, :focus-within')) return;
-				rotationTimer = window.setTimeout(function () {
-					var current = screenshotTabs.findIndex(function (tab) { return tab.classList.contains('is-active'); });
-					activate(screenshotTabs[(current + 1) % screenshotTabs.length].getAttribute('data-shot-tab'));
-					scheduleRotation();
-				}, 3000);
-			}
-
-			tabs.forEach(function (tab) {
-				tab.addEventListener('click', function () {
-					manuallySelected = true;
-					pauseRotation();
-					activate(tab.getAttribute('data-shot-tab'));
-				});
-			});
-
-			screen.addEventListener('pointerdown', function (event) {
-				if (!event.isPrimary || event.button !== 0 || swipe || video.classList.contains('is-active')) return;
-				var width = shots[0].getBoundingClientRect().width;
-				var shotStyle = getComputedStyle(shots[0]);
-				var transform = new DOMMatrixReadOnly(shotStyle.transform);
-				swipe = {
-					id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false,
-					width: width, start: -transform.m41 / parseFloat(shotStyle.width),
-				};
-				suppressClick = false;
-				pauseRotation();
-			});
-			screen.addEventListener('pointermove', function (event) {
-				if (!swipe || event.pointerId !== swipe.id) return;
-				var dx = event.clientX - swipe.x;
-				var dy = event.clientY - swipe.y;
-				if (!swipe.dragging && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
-					swipe.dragging = true;
-					stage.classList.add('is-dragging');
-					screen.setPointerCapture(event.pointerId);
-				}
-				if (swipe.dragging) {
-					var position = Math.max(0, Math.min(tabs.length - 1, swipe.start - dx / swipe.width));
-					stage.style.setProperty('--shot-index', position);
-				}
-			});
-			function endSwipe() {
-				if (!swipe) return;
-				var pointerId = swipe.id;
-				suppressClick = suppressClick || swipe.dragging;
-				swipe = null;
-				stage.classList.remove('is-dragging');
-				stage.style.removeProperty('--shot-index');
-				if (screen.hasPointerCapture(pointerId)) screen.releasePointerCapture(pointerId);
-				scheduleRotation();
-			}
-			screen.addEventListener('pointerup', function (event) {
-				if (!swipe || event.pointerId !== swipe.id) return;
-				var dx = event.clientX - swipe.x;
-				var dy = event.clientY - swipe.y;
-				suppressClick = swipe.dragging;
-				if (swipe.dragging && Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
-					var current = tabs.findIndex(function (tab) { return tab.classList.contains('is-active'); });
-					var next = Math.round(swipe.start - dx / swipe.width);
-					if (next === current) next += dx < 0 ? 1 : -1;
-					next = Math.max(0, Math.min(tabs.length - 1, next));
-					manuallySelected = true;
-					activate(tabs[next].getAttribute('data-shot-tab'));
-					if (screen.contains(document.activeElement)) {
-						shots[next].focus({ preventScroll: true });
-					}
-				}
-				endSwipe();
-			});
-			screen.addEventListener('pointercancel', function (event) {
-				if (swipe && event.pointerId === swipe.id) endSwipe();
-			});
-			screen.addEventListener('lostpointercapture', function (event) {
-				if (event.target === screen && swipe && event.pointerId === swipe.id) endSwipe();
-			});
-			screen.addEventListener('pointerleave', function () {
-				if (swipe && !swipe.dragging) {
-					endSwipe();
-				}
-			});
-			screen.addEventListener('click', function (event) {
-				if (!suppressClick || event.detail === 0) return;
-				event.preventDefault();
-				event.stopImmediatePropagation();
-				suppressClick = false;
-			}, true);
-
-			stage.addEventListener('mouseenter', pauseRotation);
-			stage.addEventListener('mouseleave', scheduleRotation);
-			stage.addEventListener('focusin', pauseRotation);
-			stage.addEventListener('focusout', function () { queueMicrotask(scheduleRotation); });
-			document.addEventListener('visibilitychange', scheduleRotation);
-			reducedMotion.addEventListener('change', scheduleRotation);
-			portraitPromo.addEventListener('change', syncPromoFormat);
-			window.addEventListener('pagehide', pauseRotation);
-			window.addEventListener('pageshow', scheduleRotation);
-			syncPromoFormat();
-			if (navigator.mediaCapabilities) {
-				navigator.mediaCapabilities.decodingInfo({
-					type: 'file',
-					video: { contentType: 'video/webm; codecs="av01.0.08M.08"', width: 1920, height: 1080, bitrate: 2500000, framerate: 30 },
-				}).then(function (info) {
-					if (!info.powerEfficient) dropInefficientWebm();
-				}, dropInefficientWebm);
-			} else {
-				dropInefficientWebm();
-			}
-			scheduleRotation();
-		})();
-	</script>
-	<DownloadPlatform />
+	<p class="credit"><a href="https://studio.blender.org/projects/spring/" rel="noopener noreferrer">Spring</a> is an open movie by Blender Studio, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a>. This page plays a shortened cut of it. The other videos in the pictures are from the channels Blender and Blender Studio.</p>
 </SignalLayout>
+
+<style>
+	.home {
+		--h: calc(100svh - var(--nav-h));
+		--edge: max(1.25rem, 6vw);
+		--app-bg: #fbf9f7;
+		--phone-top: #ffffff;
+		--window-edge: #cfc9c5;
+		--case: #0b0b0c;
+		position: relative;
+		font-size: 1rem;
+	}
+	:global([data-theme='dark']) .home { --app-bg: #141414; --phone-top: #1a1a1a; --window-edge: #3a3a3a; --case: #26262a; }
+	h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
+	h2 { font-size: clamp(1.9rem, 3.35vw, 3.5rem); line-height: 1.02; }
+	.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+
+	.hero { position: relative; z-index: 4; min-height: var(--h); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem 4rem; align-items: center; padding: 3rem var(--edge); }
+	.hero__logo { display: block; width: clamp(15rem, 25vw, 26rem); height: auto; margin: -0.6rem 0 clamp(1.4rem, 3.6svh, 2.6rem); }
+	.hero h1 { font-size: clamp(2.6rem, 4.75vw, 5.6rem); line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+	.hero h1 span { color: var(--accent-deep); }
+	.hero p { max-width: 26em; margin: 1.4rem 0 1.9rem; font-size: clamp(1.05rem, 1.3vw, 1.35rem); line-height: 1.5; color: var(--ink-soft); }
+	.hero__follow { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.7rem 0.2rem; font-weight: 500; }
+	.hero__follow:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+	.hero__follow svg { width: 1.05rem; height: 1.05rem; }
+	.is-live .hero { height: var(--h); padding-block: 0; pointer-events: none; }
+	.is-live .hero__copy { max-width: calc(46vw - var(--edge) * 1.6 - 1.5rem); pointer-events: auto; opacity: var(--in, 1); }
+
+	/* Static sections */
+	.pin { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 2rem 4rem; align-items: center; padding: 4.5rem var(--edge); }
+	.scene--right .copy { order: 2; }
+	.scene--right .pin { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); }
+	.copy > p { text-wrap: pretty; margin-top: 1.1rem; font-size: clamp(1.08rem, 1.22vw, 1.4rem); line-height: 1.55; color: var(--ink-soft); }
+	.also { display: grid; gap: 0.85rem; margin-top: 1.7rem; font-size: clamp(1rem, 1.08vw, 1.2rem); }
+	.also li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.8rem; font-weight: 500; line-height: 1.4; }
+	.also svg { width: 1.2rem; height: 1.2rem; margin-top: 0.1rem; color: var(--accent-deep); }
+	.also--parts { gap: 0.35rem; }
+	.also--parts li { display: block; }
+	.part, .swatch { border: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-align: left; -webkit-user-select: none; user-select: none; }
+	.part { display: inline-grid; grid-template-columns: 1.25rem auto; align-items: center; gap: 0.8rem; padding: 0.25rem 0; transition: color 0.2s; }
+	.part::before { content: ''; height: 0.5rem; border-radius: 99px; background: var(--part); box-shadow: inset 0 0 0 1.5px var(--part); transition: background-color 0.2s; }
+	button:is(.part, .swatch, .text-button):not(:disabled) { cursor: pointer; }
+	button.part:not(:disabled):hover::before { scale: 1 1.4; }
+	.part[aria-pressed='false'] { color: var(--slate); text-decoration: line-through; }
+	.part[aria-pressed='false']::before { background: none; }
+	.text-button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.25em; }
+	.fine { margin-top: 1.3rem; font-size: 0.85rem !important; color: var(--slate) !important; }
+	kbd { padding: 0.1rem 0.4rem; border: 1px solid var(--ghost-border); border-radius: 0.3rem; background: color-mix(in srgb, var(--ink) 6%, transparent); font: 500 0.8em/1.4 var(--font-body); color: var(--ink); }
+	/* The app's slider. */
+	.strength { display: grid; grid-template-columns: 1fr auto; margin-top: 1.5rem; font-weight: 500; }
+	.strength output { font-variant-numeric: tabular-nums; }
+	.strength input { grid-column: 1 / -1; --at: 1; --x: calc(2px + (100% - 4px) * var(--at)); --rail: linear-gradient(to right, #ff6e5b calc(var(--x) - 6px), #0000 0 calc(var(--x) + 6px), #ffffff2e 0); display: block; width: 100%; height: 40px; margin: 0; appearance: none; background: none; cursor: pointer; touch-action: pan-y; }
+	.strength input::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: var(--rail); }
+	.strength input::-moz-range-track { height: 12px; border-radius: 6px; background: var(--rail); }
+	.strength input::-webkit-slider-thumb { appearance: none; width: 4px; height: 28px; margin-top: -8px; border-radius: 2px; background: #ff6e5b; }
+	.strength input::-moz-range-thumb { width: 4px; height: 28px; border: 0; border-radius: 2px; background: #ff6e5b; }
+	.power-button { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.4rem; padding: 0.55rem 1.1rem 0.55rem 0.9rem; border: 1.5px solid var(--ghost-border); border-radius: 0.7rem; background: none; color: var(--ink); font: 600 0.95rem/1.3 var(--font-display); cursor: pointer; transition: border-color 0.2s; }
+	.power-button:hover { border-color: var(--accent); }
+	.swatches { list-style: none; display: grid; gap: 0.35rem; margin-top: 1.5rem; }
+	.swatch { display: flex; align-items: center; gap: 0.75rem; width: 100%; padding: 0.3rem 0; color: var(--slate); transition: color 0.2s; }
+	.swatch:hover { color: var(--ink); }
+	.swatches i { flex: none; width: 2.4rem; height: 1.5rem; border-radius: 0.35rem; background: linear-gradient(90deg, var(--bg) 62%, var(--accent-color) 62%); box-shadow: 0 0 0 1px var(--ghost-border); transition: box-shadow 0.2s; }
+	.swatches .is-on .swatch { color: var(--ink); } .swatches .is-on i { box-shadow: 0 0 0 2px var(--mist), 0 0 0 4px var(--accent); }
+	.home:not(.is-live) .try { display: none; }
+	@media (hover: none) { .with-keys { display: none; } }
+	/* Headings only take the focus to show the keyboard where it goes on. */
+	h1, h2 { outline: none; }
+	.still { margin: 0; }
+	.still :global(img) { width: 100%; max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 24px 60px #0004; }
+	.still--phone :global(img) { width: min(17rem, 100%); margin-inline: auto; border-radius: 28px; }
+	.scene--phone .pin { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+	.scene--phone .still { grid-column: 2; grid-row: 1 / span 2; }
+	.scene--phone .copy { align-self: end; }
+	.scene--phone .copy--second { grid-column: 1; align-self: start; }
+	.copy--second .also { margin-top: 0; }
+
+	.wall, .reasons { position: relative; z-index: 1; padding-inline: var(--edge); }
+	.wall { padding-top: clamp(4rem, 12svh, 8rem); }
+	.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; }
+	.wall h2 { max-width: 15em; }
+	/* Padding is the flex basis, so the free width goes to the pictures by their ratio. That makes them equally high without cropping. */
+	.wall__row { --pad: 1.5rem; display: flex; gap: 1rem; margin-top: 1rem; }
+	.head + .wall__row { margin-top: 2.5rem; }
+	.wall__card { flex: var(--ratio) 1 calc(var(--pad) * 2); min-width: 0; display: flex; flex-direction: column; padding: var(--pad); border-radius: 1.2rem; background: #ece7e4; }
+	:global([data-theme='dark']) .wall__card { background: #0b0b0b; box-shadow: inset 0 0 0 1px #ffffff14; }
+	.wall h3 { font-size: 1.35rem; line-height: 1.15; }
+	.wall p { margin: 0.4rem 0 1.5rem; color: var(--ink-soft); line-height: 1.4; }
+	.home .wall__card :global(picture) { margin-top: auto; }
+	.home .wall__card :global(img) { width: 100%; height: auto; }
+	@media (min-width: 861px) {
+		/* The right side stays free for the mini player. When that changes sides, so does the free space. */
+		.is-live :is(.wall, .reasons) { padding-right: calc(320px + 1.5rem + 2.5rem); translate: var(--shift, 0) 0; transition: translate 0.45s var(--ease); }
+	}
+	.reasons { padding-block: clamp(4rem, 12svh, 7rem) 3rem; }
+	.reasons > * { max-width: 52rem; }
+	.reasons ul { margin-top: 2.2rem; }
+	.reasons li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) minmax(0, 1.35fr); gap: 0.35rem 1rem; align-items: baseline; padding: 1.6rem 0; border-top: 1px solid var(--line); }
+	.reasons li:last-child { border-bottom: 1px solid var(--line); }
+	.reasons li > svg { width: 1.35rem; height: 1.35rem; color: var(--accent-deep); align-self: start; margin-top: 0.25rem; }
+	.reasons h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.025em; }
+	.reasons li p { color: var(--ink-soft); line-height: 1.55; }
+
+	.end { position: relative; z-index: 2; }
+	.end .pin { display: block; }
+	.end__head h2 { margin-bottom: 1.4rem; }
+	.platforms { margin-top: 1.8rem; }
+	.platforms li { border-top: 1px solid var(--line); }
+	.platforms li:last-child { border-bottom: 1px solid var(--line); }
+	.platforms a { position: relative; display: grid; grid-template-columns: 1.4rem minmax(0, 1fr) 1.1rem; column-gap: 0.95rem; align-items: center; padding: 0.68rem 0.75rem 0.68rem 0.5rem; transition: padding 0.2s var(--ease); }
+	.platforms a > svg:first-child { grid-row: span 2; width: 1.25rem; height: 1.25rem; }
+	.platforms strong { font-weight: 600; line-height: 1.35; }
+	.platforms span { grid-column: 2; font-size: 0.9rem; line-height: 1.4; color: var(--slate); }
+	.platforms__go { grid-column: 3; grid-row: 1 / span 2; width: 1.1rem; height: 1.1rem; opacity: 0.45; }
+	.platforms a::before { content: ''; position: absolute; left: -0.25rem; top: 0; bottom: 0; width: 3px; background: var(--accent); transform: scaleY(0); transition: transform 0.25s var(--ease); }
+	.platforms a:is(:hover, :focus-visible, .is-on)::before { transform: none; }
+	.platforms a:is(:hover, :focus-visible) .platforms__go { opacity: 1; }
+	.credit { position: relative; z-index: 1; padding: 1.25rem max(1.25rem, 6vw); font-size: 0.85rem; color: var(--slate); }
+
+	/* With motion: the layer stays on screen, the sections scroll over it. */
+	.track { position: absolute; inset: 0; pointer-events: none; }
+	.home:not(.is-live) .track { display: none; }
+	.is-live .track { z-index: 3; }
+	.layer { position: sticky; top: var(--nav-h); height: var(--h); overflow: clip; pointer-events: none; contain: layout paint; }
+	/* The app comes in once its picture is there. */
+	.home:not(.is-ready) .layer { visibility: hidden; }
+	.is-ready .layer { animation: arrive 0.9s var(--ease) backwards; }
+	@keyframes arrive { from { opacity: 0; transform: translateY(2.5rem); } }
+	.back { position: absolute; left: 0; top: 0; width: 1440px; border-radius: 16px; overflow: clip; transform-origin: 0 0; background: var(--app-bg); box-shadow: 0 0 0 1.5px var(--window-edge), 0 40px 80px rgb(0 0 0 / 0.3); }
+	.home .back :global(img) { width: 100%; max-width: none; height: auto; }
+	.is-live .still { display: none; }
+	.room, .pops { display: none; }
+	.is-live .room { display: block; position: absolute; inset: 0; background: #0b0909; opacity: 0; overflow: hidden; }
+	.room canvas { position: absolute; left: 0; top: 0; width: 480px; height: 480px; max-width: none; transform-origin: 0 0; }
+	/* Like in the app: the window's own background, the light of the film, and the interface with see-through cards on top. */
+	.night { background: radial-gradient(80% 50% at 15% 10%, #f341321a, #0000 55%), radial-gradient(60% 45% at 90% 20%, #f341320d, #0000 50%), radial-gradient(70% 40% at 50% 100%, #f3413212, #0000 55%), linear-gradient(165deg, #1e1716, #111 40%, #0c0c0c); }
+	.night canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+	.home .night :global(img) { position: relative; }
+	/* A display that is off: black glass with a faint reflection. */
+	.off { position: absolute; inset: 0; background: linear-gradient(112deg, #ffffff12, #ffffff05 34%, #0000 34.4%) #040404; opacity: 0; }
+	.film__off { position: absolute; inset: 0; background: #040404; opacity: 0; }
+	.listening { display: none; }
+	.is-live .copy > .listening { display: flex; align-items: center; gap: 0.7rem; margin-top: 1.5rem; font-size: 1rem; font-weight: 500; color: var(--ink); opacity: 0; }
+	.listening b { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--slate); }
+	.listening__bars { display: flex; align-items: center; gap: 3px; height: 1.3rem; }
+	.listening__bars i { width: 3px; height: 100%; border-radius: 2px; background: var(--accent); animation: listening 0.9s ease-in-out infinite alternate; }
+	.listening__bars i:nth-child(2) { animation-duration: 0.65s; } .listening__bars i:nth-child(3) { animation-duration: 1.1s; } .listening__bars i:nth-child(4) { animation-duration: 0.75s; }
+	@keyframes listening { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+	.is-live .pops { display: block; position: absolute; inset: 0; -webkit-user-select: none; user-select: none; }
+	.dim { position: absolute; inset: 0; background: #000; opacity: 0; }
+	.pops > :global([data-pop]) { position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; transform-origin: 0 0; will-change: transform, opacity; }
+	.pops > :global([data-pop='menu']) { filter: drop-shadow(0 14px 24px #0008); }
+	.pops > :global(.is-open:not([data-pop='notice'])), .pops > :global(.is-open[data-pop='notice'] .is-shown) { pointer-events: auto; }
+	.shot--themes :global(img) { position: absolute; left: 0; top: 0; }
+	.home.is-dark { --window-edge: #3a3a3a; }
+	.is-live .scene--dark .copy, .is-dark .stops a { color: #fff; } .is-live .scene--dark .copy > p { color: #ffffffd6; }
+	.is-live .chassis { position: absolute; inset: 0; filter: drop-shadow(0 26px 34px rgb(0 0 0 / 0.28)); }
+	:global([data-theme='dark']) .is-live .chassis { filter: drop-shadow(0 26px 40px rgb(0 0 0 / 0.6)); }
+	.is-live :is(.bezel, .screen) { position: absolute; inset: 0; }
+	.is-live .bezel { background: color-mix(in srgb, var(--window-edge) calc(var(--window, 0) * 100%), var(--case)); }
+	.is-live .screen { background: var(--app-bg); }
+	.stand { position: absolute; left: 0; top: 0; width: 1000px; max-width: none; height: 90px; fill: color-mix(in srgb, var(--case) 80%, #000); transform-origin: 0 0; }
+	.shot { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
+	/* The screens load one by one, so the one that is needed first comes first. */
+	.shot[data-shot-layer]:not(.is-loaded) { display: none; }
+	@media (min-width: 861px) { .home .shot[data-shot-layer='desktop'] { display: block; } }
+	@media (max-width: 860px) { .home .shot[data-shot-layer='phone'] { display: block; } }
+	.shot--black { inset: 0; background: #000; }
+	.shot--tv { width: 1920px; }
+	.shot--window { width: 1440px; }
+	.shot--phone { width: 412px; }
+	.shot--phone::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 60px; background: var(--phone-top); }
+	.shot--phone::after { content: ''; position: absolute; left: 50%; top: -20px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #000; box-shadow: 0 0 0 1px #8883; }
+	.home .shot :global(img) { width: 100%; max-width: none; height: auto; }
+	/* The key on the side of the phone. */
+	.power { position: absolute; left: 0; top: 0; width: 4px; height: 62px; padding: 0; border: 0; border-radius: 0 3px 3px 0; background: var(--case); box-shadow: inset 0 0 0 0.5px #ffffff26; pointer-events: auto; cursor: pointer; transform-origin: 0 0; }
+	.power::after { content: ''; position: absolute; inset: -12px -26px -12px -12px; }
+	.power:active { width: 2px; }
+	.film { position: absolute; left: 0; top: 0; width: 1000px; height: 418.75px; transform-origin: 0 0; will-change: transform; }
+	.film video { display: block; width: 100%; max-width: none; height: 100%; object-fit: fill; pointer-events: auto; cursor: pointer; }
+	.is-live .lift { position: absolute; left: 0; top: 0; width: 1000px; height: 418.75px; border-radius: 28px; box-shadow: 0 25px 88px rgb(0 0 0 / 0.45); transform-origin: 0 0; }
+	.card-toggle { position: absolute; left: 0; top: 0; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 12px; background: #0009; color: #fff; pointer-events: auto; cursor: pointer; }
+	.is-paused .card-toggle { border-radius: 50%; }
+	/* The mini player bar of the phone app. */
+	.bar { position: absolute; inset: auto 0 0; height: 64px; display: flex; align-items: center; padding-right: 4px; background: var(--phone-top); box-shadow: 0 -4px 18px rgb(0 0 0 / 0.2); font-family: var(--font-app); }
+	.bar :is(a, button) { pointer-events: auto; }
+	.bar a { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 10px; padding-left: 10px; }
+	.bar__thumb { flex: none; width: 80px; height: 45px; border-radius: 4px; background: #000; }
+	.bar span { min-width: 0; display: grid; gap: 2px; font-size: 12px; line-height: 16px; color: var(--slate); }
+	.bar strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; line-height: 18px; color: var(--ink); }
+	.bar button { flex: none; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 24px; background: none; color: var(--ink); cursor: pointer; }
+	.bar .bar__play { background: color-mix(in srgb, var(--ink) 8%, var(--phone-top)); }
+	.bar__progress { position: absolute; inset: -1px 0 auto; height: 2px; background: color-mix(in srgb, var(--ink) 20%, var(--phone-top)); }
+	.bar__progress i { display: block; height: 100%; background: var(--accent-deep); transform-origin: 0 0; }
+	.is-live .aside { position: absolute; right: 1.5rem; bottom: calc(1.5rem + 134px + 0.9rem); width: 320px; font-size: 0.9rem; line-height: 1.45; text-wrap: balance; color: var(--slate); }
+	.is-live .stops { position: absolute; left: var(--edge); bottom: 1.6rem; display: flex; gap: 1.5rem; }
+	.stops a { position: relative; padding: 0.4rem 0; font-size: 0.875rem; color: var(--slate); }
+	.stops a::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: 0 0; transition: transform 0.3s var(--ease); }
+	.stops a:hover { color: var(--ink); }
+	.stops a.is-on { color: var(--ink); }
+	.stops a.is-on::after { transform: none; }
+
+	.is-live .scene { position: relative; z-index: 4; height: calc(var(--h) * var(--len)); pointer-events: none; scroll-margin-top: var(--nav-h); }
+	.is-live .scene .pin { position: sticky; top: var(--nav-h); height: var(--h); display: block; padding: 0; }
+	.is-live .copy { position: absolute; left: var(--edge); top: 46%; width: min(25vw, 28rem); transform: translateY(-50%); opacity: var(--in, 1); }
+	.is-live .scene:not(.is-off) .copy > * { pointer-events: auto; }
+	.is-live .scene--right .copy { left: auto; right: var(--edge); }
+	.is-live .copy--second { left: auto; right: var(--edge); }
+	.is-live .copy--second .also { margin-top: 0; gap: 1.3rem; }
+	.is-live .end { height: calc(var(--h) * 1.45); }
+	.is-live .end .pin { position: sticky; top: var(--nav-h); min-height: var(--h); display: grid; align-items: center; padding: 1.5rem var(--edge); }
+	.is-live .end__copy { width: min(34vw, 30rem); }
+
+	@media (max-width: 860px) {
+		h2 { font-size: clamp(1.8rem, 7.6vw, 2.6rem); }
+		.pin, .scene--right .pin, .scene--phone .pin { grid-template-columns: minmax(0, 1fr); }
+		.scene--right .copy { order: 0; }
+		.scene--phone .still, .scene--phone .copy--second { grid-column: 1; grid-row: auto; }
+		.hero { grid-template-columns: minmax(0, 1fr); align-items: start; padding-top: clamp(1.4rem, 3.5svh, 2.6rem); }
+		.is-live .hero { padding-top: clamp(1.4rem, 3.5svh, 2.6rem); }
+		.hero__logo { width: min(15rem, 62vw); margin: -0.4rem 0 1.1rem; }
+		.hero h1 { font-size: clamp(2.4rem, 11vw, 4rem); }
+		.hero p { margin: 0.9rem 0 1.3rem; }
+		.is-live .hero__follow, .back { display: none; }
+		.is-live .hero__copy { max-width: none; }
+		.reasons li { grid-template-columns: 2.2rem minmax(0, 1fr); }
+		.reasons li p { grid-column: 2; }
+		.is-live .scene { z-index: 2; }
+		/* The dark room covers the page, so this text goes in front of it. */
+		.is-live .scene--dark { z-index: 4; }
+		.end .actions .btn { flex: 1 1 0; width: auto; padding-inline: 0.5rem; font-size: 0.88rem; white-space: nowrap; }
+		.end .actions { flex-wrap: nowrap; gap: 0.6rem; }
+		.is-live .scene .pin { padding: var(--copy-top, 55%) var(--edge) 0; }
+		.is-live .copy, .is-live .scene--right .copy { position: static; width: auto; max-width: 34rem; margin-inline: auto; transform: none; }
+		.is-live .copy--second .also { margin-top: 1.1rem; gap: 0.6rem; }
+		.is-live .copy > p { font-size: 1.05rem; line-height: 1.5; margin-top: 0.7rem; }
+		.is-live .also { margin-top: 1.1rem; gap: 0.6rem; font-size: 0.95rem; }
+		.is-live .fine { margin-top: 0.9rem; }
+		.is-live .swatches { grid-template-columns: auto auto; justify-content: space-between; margin-top: 1rem; font-size: 0.9rem; }
+		.is-live .swatches li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+		.is-live .swatch { gap: 0.55rem; white-space: nowrap; }
+		.is-live .swatches i { width: 2rem; }
+		/* The text starts right below the device, so its shadow must not reach that far. */
+		.home.is-live .layer .chassis { filter: drop-shadow(0 8px 12px rgb(0 0 0 / 0.3)); }
+		.wall__row { --pad: 1.2rem; flex-direction: column; gap: 0.8rem; margin-top: 0.8rem; } .head + .wall__row { margin-top: 1.8rem; }
+		.wall__card { flex: none; }
+		.home .wall__card--download :global(img) { width: min(100%, 15rem); margin-inline: auto; }
+		.is-live .stops, .is-live .aside { display: none; }
+		.is-live .end .pin { align-items: end; padding-block: 1rem 1.25rem; }
+		.is-live .end__copy { width: auto; }
+		.is-live .end__head h2 { margin-bottom: 0.9rem; }
+		.is-live .platforms { margin-top: 1rem; }
+		.is-live .platforms a { padding-block: 0.38rem; }
+		.is-live .platforms span { font-size: 0.82rem; }
+		.is-live .end:not(.has-dock) { height: auto; }
+		.is-live .end:not(.has-dock) .pin { position: static; min-height: 0; padding-block: 3rem 7rem; }
+	}
+	@media (max-width: 860px) and (max-height: 740px) {
+		.is-live .copy :is(.also, .fine) { display: none; }
+	}
+	@media (max-width: 340px) {
+		.is-live .swatches { font-size: 0.8rem; }
+		.is-live .swatches i { width: 1.4rem; height: 1.2rem; }
+	}
+	@media (max-width: 380px) {
+		.end .actions { flex-wrap: wrap; }
+		.end .actions .btn { flex-basis: 100%; }
+	}
+	/* These colors carry a meaning, so they stay in high contrast modes. */
+	@media (forced-colors: active) {
+		.part::before, .swatches i, .strength input, .bar__progress, .listening__bars { forced-color-adjust: none; }
+	}
+</style>
+
+<script>
+	import '../scripts/home';
+</script>
