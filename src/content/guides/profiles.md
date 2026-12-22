@@ -68,7 +68,7 @@ Groups, such as Music or Gaming, filter the channels of the current profile. Eve
 2. Enter a **Group Name**, choose its channels, and select **Create**.
 3. In **Subscriptions** or **Channels**, select a group chip to show only its channels; select **All** to show everything again.
 
-Once a group exists, the **New Group** and **Edit Group** buttons appear next to the chips on both pages. Use **Edit Group** to change or delete the selected group. Deleting a group keeps its channels subscribed. Turn off **Show channels in All** in a group to hide channels that are only in that group from the **All** subscription feed. You can also add a channel to a group from its **Subscription settings**.
+Once a group exists, the **New Group** and **Edit Group** buttons appear next to the chips on both pages. On phones, **Subscriptions** keeps the chips on one line instead: the groups that don't fit, **New Group**, and **Edit Group** open from the button at the end of the line. Use **Edit Group** to change or delete the selected group. Deleting a group keeps its channels subscribed. Turn off **Show channels in All** in a group to hide channels that are only in that group from the **All** subscription feed. You can also add a channel to a group from its **Subscription settings**.
 
 ## Back up profiles
 
