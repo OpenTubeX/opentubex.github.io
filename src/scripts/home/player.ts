@@ -26,10 +26,10 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 	};
 	let source: Promise<string> | undefined;
 	const use = (url: string) => { video.src = url; root.classList.toggle('is-sd', url === video.dataset.mp4Small); };
-	const load = async () => {
-		await (source ??= pickSource());
-		// Another one may have been picked in the menu meanwhile.
-		const url = await source;
+	const load = async (): Promise<void> => {
+		const picked = source ??= pickSource(); const url = await picked;
+		// Another one was picked in the menu meanwhile.
+		if (source !== picked) return load();
 		if (!video.src) use(url);
 	};
 	const plays = () => state.playing && state.visible && !state.closed;
