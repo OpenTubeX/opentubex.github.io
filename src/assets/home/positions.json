@@ -1,7 +1,11 @@
 {
   "ambient": {"window":[1440,900],"video":[18,120,930.66,389.7]},
   "feed": {"window":[1440,900],"video":[136,203,303,170.44]},
-  "mini": {"window":[1440,900],"video":[1064,733,360,151]},
+  "phone-ambient": {"window":[412,892],"video":[0,60,412,231.75]},
+  "phone-download": {"window":[412,892],"video":[0,60,412,231.75]},
+  "phone-feed": {"window":[412,892],"video":[22,82,174,97.88]},
+  "phone-tabs": {"window":[412,892],"video":[14,94,184,103.5]},
+  "phone-theme": {"window":[412,892],"video":[0,60,412,231.75]},
   "phone-watch": {"window":[412,892],"video":[0,60,412,231.75]},
   "tabs": {"window":[1440,900],"video":[18,120,930.66,389.7]},
   "theme": {"window":[1440,900],"video":[18,120,930.66,389.7]},

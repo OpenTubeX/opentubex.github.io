@@ -5,7 +5,7 @@ interface Command { group: string; label: string; detail?: string; words?: strin
 type Themes = { apply: (preference: string) => void; preference: () => string };
 
 /** The app's command palette. Here, its tabs are the scenes of the page. */
-export function createPalette(root: HTMLElement, element: HTMLElement, player: Player, stage: { open: () => boolean; close: () => void; strength: (value: number) => void; visit: (section: HTMLElement) => void }) {
+export function createPalette(root: HTMLElement, element: HTMLElement, player: Player, stage: { open: () => boolean; close: () => void; ambient: (strength: number) => void; visit: (section: HTMLElement) => void }) {
 	const input = element.querySelector('input')!; const list = element.querySelector<HTMLElement>('[role="listbox"]')!;
 	const theme = () => (window as unknown as { otxTheme: Themes }).otxTheme;
 	const visit = (href: string) => () => { location.href = href; };
@@ -21,7 +21,7 @@ export function createPalette(root: HTMLElement, element: HTMLElement, player: P
 		{ group: 'Local videos', label: 'Spring - Blender Open Movie', detail: 'Play from the start', run: () => { player.seek(0); player.setPlaying(true); scene('menu')(); } },
 		...setting('Settings', 'Theme', [['Dark', () => theme().apply('dark'), 'night black'], ['Light', () => theme().apply('light'), 'day white'], ['Like the system', () => theme().apply('auto'), 'auto']]),
 		...setting('Settings', 'Playback speed', SPEEDS.map((speed) => [`${speed}x`, () => player.setSpeed(speed), 'fast slow'])),
-		...setting('Settings', 'Ambient Mode strength', [30, 60, 100].map((value) => [`${value}%`, () => { stage.strength(value); scene('ambient')(); }, 'glow light'])),
+		...setting('Settings', 'Ambient Mode strength', [30, 60, 100].map((value) => [`${value}%`, () => stage.ambient(value), 'glow light'])),
 		{ group: 'Pages', label: 'Download OpenTubeX', words: 'install windows macos linux android ios tv', run: visit('/downloads/') },
 		{ group: 'Pages', label: 'Try the web demo', run: visit('/demo/') },
 		{ group: 'Pages', label: 'See all features', run: visit('/features/') },
