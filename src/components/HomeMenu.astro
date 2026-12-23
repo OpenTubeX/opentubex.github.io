@@ -1,35 +1,88 @@
 ---
-/** The player menu and the SponsorBlock notice of the app, in its own CSS pixels. home/player.ts makes them work. */
+/**
+ * The player menu and the SponsorBlock notice of the app, in its own CSS pixels. home/player.ts makes them work.
+ * On phones, the menu is the sheet of the phone app, which covers the player. home/film.ts opens and closes it.
+ */
+import { showZoom, SPEEDS, TIMERS, ZOOMS } from '../scripts/home/data';
 import PlayerIcon from './PlayerIcon.astro';
 
+/** Those with `opens` lead to the view of the same name. */
 const tiles = [
-	{ icon: 'audio', label: 'Audio Tracks', value: 'Original', opens: true },
-	{ icon: 'captions', label: 'Captions (c)', value: 'Off', opens: true },
-	{ id: 'speed', icon: 'speed', label: 'Playback speed', value: '1x', opens: true },
-	{ icon: 'resolution', label: 'Resolution', value: '1080p', opens: true },
-	{ id: 'sleep', icon: 'sleep', label: 'Sleep timer', value: 'Off', opens: true },
-	{ icon: 'ambient', label: 'Ambient Mode', value: 'Off', href: '#ambient' },
-	{ id: 'zoom', icon: 'zoom', label: 'Zoom', value: 'Off', opens: true },
-	{ id: 'loop', icon: 'loop', label: 'Loop', value: 'On', active: true },
-	{ id: 'repeat', icon: 'repeat', label: 'Set repeat start', value: 'Off' },
+	{ id: 'audio', label: 'Audio Tracks', value: 'Original', opens: true },
+	{ id: 'captions', label: 'Captions (c)', value: 'Off', opens: true },
+	{ id: 'speed', label: 'Playback speed', value: '1x', opens: true },
+	{ id: 'resolution', label: 'Resolution', value: 'Auto', opens: true },
+	{ id: 'sleep', label: 'Sleep timer', value: 'Off', opens: true },
+	{ id: 'ambient', label: 'Ambient Mode', value: 'Off', href: '#ambient' },
+	{ id: 'zoom', label: 'Zoom', value: 'Off', opens: true },
+	{ id: 'loop', label: 'Loop', value: 'On', pressed: true },
+	{ id: 'repeat', label: 'Set repeat start', value: 'Off' },
+	{ id: 'repeat-clear', label: 'Clear A-B repeat range', hidden: true },
 ] as const;
+const levels = [
+	{ id: 'speed', label: 'Playback speed', min: 0.1, max: 3, step: 0.05, value: 1, text: '1.00x', presets: SPEEDS.map((speed) => [speed, speed % 0.5 ? speed : speed.toFixed(1)]) },
+	{ id: 'sleep', label: 'Sleep timer', min: 5, max: 120, step: 5, value: 5, text: '5 minutes', presets: TIMERS.map((minutes) => [minutes, `${minutes} min`]) },
+	{ id: 'zoom', label: 'Zoom', min: 1, max: 3, step: 0.05, value: 1, text: 'Off', presets: ZOOMS.map((zoom) => [zoom, showZoom(zoom)]) },
+];
+/** The film has no sound and no captions, and comes in two sizes. */
+const choices = [
+	{ id: 'audio', label: 'Audio Tracks', options: ['Original'], chosen: 'Original' },
+	{ id: 'captions', label: 'Captions (c)', options: ['Off'], chosen: 'Off' },
+	{ id: 'resolution', label: 'Resolution', options: ['720p', '540p', 'Auto'], chosen: 'Auto' },
+];
 ---
 
 <div class="menu" data-pop="menu" role="group" aria-label="Player menu">
-	{tiles.map((tile) => {
-		const Tag = 'id' in tile ? 'button' : 'href' in tile ? 'a' : 'span';
-		return (
-			<Tag
-				type={'id' in tile ? 'button' : undefined}
-				href={'href' in tile ? tile.href : undefined}
-				class:list={['menu__tile', { 'is-active': 'active' in tile, 'menu__tile--opens': 'opens' in tile, 'menu__tile--crossed': tile.icon === 'captions' }]}
-				data-tile={'id' in tile ? tile.id : undefined}
-				aria-hidden={'id' in tile || 'href' in tile ? undefined : 'true'}
-			>
-				<PlayerIcon name={tile.icon} size={20} /><b>{tile.label}</b><small>{tile.value}</small>
-			</Tag>
-		);
-	})}
+	<button type="button" class="menu__close" data-menu-close aria-label="Close"><PlayerIcon name="mini-close" size={24} /></button>
+	<div class="menu__view menu__view--main is-shown" data-view="main">
+		{tiles.map((tile) => {
+			const Tag = 'href' in tile ? 'a' : 'button';
+			return (
+				<Tag
+					type={'href' in tile ? undefined : 'button'}
+					href={'href' in tile ? tile.href : undefined}
+					class:list={['menu__tile', { 'is-active': 'pressed' in tile, 'menu__tile--opens': 'opens' in tile, 'menu__tile--crossed': tile.id === 'captions' }]}
+					data-tile={tile.id}
+					data-opens={'opens' in tile ? tile.id : undefined}
+					aria-haspopup={'opens' in tile ? 'true' : undefined}
+					aria-pressed={'pressed' in tile ? 'true' : undefined}
+					hidden={'hidden' in tile}
+				>
+					<PlayerIcon name={tile.id} size={20} /><b>{tile.label}</b>{'value' in tile && <small>{tile.value}</small>}
+				</Tag>
+			);
+		})}
+	</div>
+	{levels.map(({ id, label, min, max, step, value, text, presets }) => (
+		<div class="menu__view" data-view={id} role="group" aria-label={label}>
+			<button type="button" class="menu__back" data-menu-back aria-label="Back"><PlayerIcon name="back" size={18} /><span>{label}</span></button>
+			<div class="menu__body">
+				<div class="menu__value" data-level-text aria-hidden="true">{text}</div>
+				<div class="menu__slider">
+					<button type="button" data-step="-1" aria-label="Decrease" disabled={value === min && id !== 'sleep'}>−</button>
+					<input type="range" min={min} max={max} step={step} value={value} aria-label={label} aria-valuetext={text} style={`--at:${(value - min) / (max - min)}`} />
+					<button type="button" data-step="1" aria-label="Increase">+</button>
+				</div>
+				<div class:list={['menu__presets', { 'menu__presets--row': id === 'speed' }]}>
+					{presets.map(([preset, name]) => <button type="button" data-preset={preset} aria-pressed={String(preset === value && id !== 'sleep')}>{name}</button>)}
+				</div>
+				{id === 'sleep' && (
+					<div class="menu__options">
+						<button type="button" class="menu__option" data-sleep-end aria-pressed="false">End of video</button>
+						<button type="button" class="menu__option" data-sleep-cancel hidden>Cancel timer</button>
+					</div>
+				)}
+			</div>
+		</div>
+	))}
+	{choices.map(({ id, label, options, chosen }) => (
+		<div class="menu__view" data-view={id} role="group" aria-label={label}>
+			<button type="button" class="menu__back" data-menu-back aria-label="Back"><PlayerIcon name="back" size={18} /><span>{label}</span></button>
+			<div class="menu__body menu__options">
+				{options.map((option) => <button type="button" class="menu__option" data-option={option} aria-pressed={String(option === chosen)}>{option}</button>)}
+			</div>
+		</div>
+	))}
 </div>
 <div class="notice-place" data-pop="notice">
 	<div class="notice" data-notice role="status">
@@ -42,16 +95,76 @@ const tiles = [
 </div>
 
 <style>
-	.menu { width: 400px; padding: 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; border: 1px solid #ffffff24; border-radius: 14px; background: linear-gradient(170deg, #232120, #111 70%); color: #fff; font-family: var(--font-app); }
-	.menu__tile { position: relative; overflow: clip; height: 63px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 6px 2px; border: 0; border-radius: 10px; background: #ffffff12; color: inherit; font: inherit; text-align: center; }
-	.menu__tile b { font-size: 11.5px; font-weight: 400; line-height: 1.25; white-space: nowrap; }
+	/* The views lie on top of each other, so the tallest one always has room. Each is a panel of its own at the lower edge, where the app anchors its menu. */
+	.menu { --primary: #ff6e5b; width: 400px; display: grid; align-items: end; color: #fff; font-family: var(--font-app); -webkit-tap-highlight-color: transparent; }
+	.menu__view { grid-area: 1 / 1; min-height: 211px; display: flex; flex-direction: column; padding: 6px; border: 1px solid #ffffff24; border-radius: 14px; background: linear-gradient(170deg, #232120, #111 70%); }
+	.menu__view:not(.is-shown) { visibility: hidden; }
+	/* A submenu rises from slightly smaller, and on the way back, the menu settles from slightly larger. */
+	.menu__view.is-shown { --from: 0.96; animation: view-zoom 0.3s cubic-bezier(0.2, 0, 0, 1); }
+	.menu__view--main.is-shown { --from: 1.04; }
+	@keyframes view-zoom { from { scale: var(--from); } }
+	:where(.menu button) { border: 0; color: inherit; font: inherit; cursor: pointer; }
+
+	.menu__view--main { display: grid; grid-template-columns: repeat(4, 1fr); align-content: start; gap: 4px; }
+	.menu__tile { position: relative; overflow: clip; min-height: 63px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 6px 2px; border-radius: 10px; background: #ffffff12; color: inherit; text-align: center; transition: background-color 0.15s; }
+	.menu__tile[hidden] { display: none; }
+	.menu__tile b { font-size: 11.5px; font-weight: 400; line-height: 1.2; }
 	.menu__tile small { font-size: 10px; line-height: 1.3; font-variant-numeric: tabular-nums; color: #ffffffb0; white-space: nowrap; }
 	.menu__tile--opens::after { content: ''; position: absolute; right: 0; bottom: 0; border: solid #0000; border-width: 11px 0 0 11px; border-bottom: 11px solid #ffffff70; border-top: 0; }
 	.menu__tile--crossed::before { content: ''; position: absolute; left: 50%; top: 16px; width: 23px; height: 2px; margin-left: -11.5px; border-radius: 2px; background: #fff; box-shadow: 0 1.5px #252423; transform: rotate(45deg); }
-	:is(button, a).menu__tile { cursor: pointer; transition: background-color 0.15s; }
-	:is(button, a).menu__tile:is(:hover, :focus-visible) { background: #ffffff33; }
-	.menu__tile.is-active { background: color-mix(in srgb, #ff6e5b 32%, #0000); }
-	button.menu__tile.is-active:is(:hover, :focus-visible) { background: color-mix(in srgb, #ff6e5b 48%, #0000); }
+	.menu__tile:is(:hover, :focus-visible) { background: #ffffff33; }
+	.menu__tile.is-active { background: color-mix(in srgb, var(--primary) 32%, #0000); }
+	.menu__tile.is-active:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--primary) 48%, #0000); }
+
+	.menu__back { flex: none; position: relative; height: 36px; padding: 0 10px 6px; border-bottom: 1px solid #fff3; background: none; font-size: 14px; }
+	.menu__back :global(svg) { position: absolute; left: 10px; top: 6px; }
+	.menu__body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 4px; }
+	.menu__value { padding: 10px 0; font-size: 22px; font-weight: 500; line-height: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+	.menu__slider { display: flex; align-items: center; gap: 6px; padding: 0 10px; }
+	.menu__slider button { flex: none; position: relative; width: 28px; height: 28px; padding: 0; border: 1px solid #ffffff80; border-radius: 50%; background: none; font-size: 14px; line-height: 1; transition: border-color 0.15s, opacity 0.15s; }
+	.menu__slider button::after { content: ''; position: absolute; inset: -6px -3px -6px -8px; }
+	.menu__slider button:hover { border-color: #fff; }
+	.menu__slider button:disabled { opacity: 0.3; border-color: #ffffff80; cursor: default; }
+	.menu__slider input { --x: calc(6px + (100% - 12px) * var(--at)); --rail: linear-gradient(to right, #fff var(--x), #ffffff8a 0); flex: 1; min-width: 0; height: 40px; margin: -6px 0; appearance: none; background: none; cursor: pointer; touch-action: pan-y; }
+	.menu__slider input::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: var(--rail); }
+	.menu__slider input::-moz-range-track { height: 4px; border-radius: 4px; background: var(--rail); }
+	.menu__slider input::-webkit-slider-thumb { appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: #fff; }
+	.menu__slider input::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #fff; }
+	.menu__slider input:focus-visible { outline: 0; }
+	.menu__slider input:focus-visible::-webkit-slider-thumb { outline: 2px solid #fff; outline-offset: 3px; }
+	.menu__slider input:focus-visible::-moz-range-thumb { outline: 2px solid #fff; outline-offset: 3px; }
+	.menu__presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 14px 10px 10px; }
+	.menu__presets button { height: 30px; padding: 0 14px; border: 1px solid #0000; border-radius: 20px; background: #ffffff1a; font-size: 14px; transition: background-color 0.15s, border-color 0.15s; }
+	.menu__presets--row button { flex: 1 1 0; padding: 0 4px; }
+	.menu__presets button:is(:hover, :focus-visible) { background: #ffffff33; }
+	.menu__presets button[aria-pressed='true'] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 32%, #0000); }
+	.menu__options { display: flex; flex-flow: row wrap; place-content: center; gap: 4px; }
+	.menu__option { width: 90px; height: 40px; padding: 6px 4px; border-radius: 10px; background: #ffffff12; font-size: 11px; transition: background-color 0.15s; }
+	.menu__option[hidden] { display: none; }
+	.menu__option:is(:hover, :focus-visible) { background: #ffffff33; }
+	.menu__option[aria-pressed='true'] { background: color-mix(in srgb, var(--primary) 32%, #0000); }
+	.menu__close { display: none; }
+
+	/* As wide as the compact controls and as high as the film. Only the part below the header scrolls. */
+	@media (max-width: 860px) {
+		.menu { position: relative; width: 412px; height: 172.52px; align-items: stretch; overflow: clip; border-radius: 5.3px; background: linear-gradient(145deg, #ffffff1a, #ffffff05), #000000ad; box-shadow: inset 0 1px #ffffff29; -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15); }
+		.menu__close { position: absolute; z-index: 1; right: 0; top: 0; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; background: none; }
+		.menu__view { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+		.menu__view:not(.menu__view--main).is-shown { animation: none; }
+		.menu__view--main.is-shown, .is-shown > .menu__body { animation: view-fade 0.15s ease-out, view-zoom 0.3s cubic-bezier(0.2, 0, 0, 1); }
+		.menu__view--main, .menu__body { min-height: 0; margin-bottom: 8px; padding: 8px; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: #fff6 #0000; }
+		.menu__view--main { margin-top: 48px; gap: 6px; }
+		.menu__tile { min-height: 68px; padding: 2px; }
+		.menu__tile--crossed::before { top: 18px; }
+		.menu__back { display: flex; align-items: center; gap: 10px; height: 48px; margin: 0 8px; padding: 0 40px 0 4px; font-size: 13.33px; }
+		.menu__back :global(svg) { position: static; }
+		/* Centered with margins, which are 0 for a view that has to scroll, so its top stays in reach. */
+		.menu__body:not(.menu__options) { justify-content: flex-start; }
+		.menu__body:not(.menu__options) > :first-child { margin-top: auto; }
+		.menu__body:not(.menu__options) > :last-child { margin-bottom: auto; }
+		.menu__options { gap: 6px; }
+	}
+	@keyframes view-fade { from { opacity: 0; } }
 
 	:is(.menu, .notice) :is(button, a):focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 

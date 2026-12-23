@@ -1,35 +1,36 @@
-import { clock, LENGTH, SPEEDS } from './data';
+import { clock, LENGTH, showZoom } from './data';
 import { clamp } from './math';
 
 /** Where its three parts start. */
 const CUTS = [0, 15.04, 33.54];
-const ZOOMS = [1, 1.25, 1.5, 2];
-/** Minutes. */
-const TIMERS = [0, 1, 5];
 
-const next = <T>(list: T[], value: T) => list[(list.indexOf(value) + 1) % list.length];
-
-/** Everything the player controls on the homepage do. `changed` runs when something moved that the page has to place. */
-export function createPlayer(root: HTMLElement, changed: () => void) {
+/** Everything the player controls on the homepage do. `changed` runs when something moved that the page has to place, and `pointed` when a point of the A-B repeat was set. */
+export function createPlayer(root: HTMLElement, changed: () => void, pointed: (keyboard: boolean) => void) {
 	const all = <T extends HTMLElement = HTMLElement>(selector: string) => [...root.querySelectorAll<T>(selector)];
 	const video = root.querySelector('video')!;
 
 	/* Play and pause */
 	const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
 	const state = { playing: !saveData, visible: true, closed: false, zoom: 1, noticed: false };
+	/** Picked in the menu. */
+	let quality = 'Auto';
 	/** AV1 is much smaller. This film is small enough to decode it without special hardware. */
 	const pickSource = async () => {
+		if (quality === '540p') return video.dataset.mp4Small!;
 		const info = await navigator.mediaCapabilities?.decodingInfo({
 			type: 'file',
 			video: { contentType: 'video/webm; codecs="av01.0.05M.08"', width: 1280, height: 536, bitrate: 310_000, framerate: 24 },
 		}).catch(() => undefined);
 		if (info?.supported && info.smooth) return video.dataset.webm!;
-		return matchMedia('(max-width: 860px)').matches ? video.dataset.mp4Small! : video.dataset.mp4!;
+		return quality === 'Auto' && matchMedia('(max-width: 860px)').matches ? video.dataset.mp4Small! : video.dataset.mp4!;
 	};
 	let source: Promise<string> | undefined;
-	const load = async () => {
-		const url = await (source ??= pickSource());
-		if (!video.src) video.src = url;
+	const use = (url: string) => { video.src = url; root.classList.toggle('is-sd', url === video.dataset.mp4Small); };
+	const load = async (): Promise<void> => {
+		const picked = source ??= pickSource(); const url = await picked;
+		// Another one was picked in the menu meanwhile.
+		if (source !== picked) return load();
+		if (!video.src) use(url);
 	};
 	const plays = () => state.playing && state.visible && !state.closed;
 	const sync = async () => {
@@ -41,7 +42,7 @@ export function createPlayer(root: HTMLElement, changed: () => void) {
 	const toggles = all('[data-toggle]');
 	function setPlaying(playing: boolean) {
 		// At its end, the film starts again.
-		if (playing && !video.loop && video.currentTime > length() - 0.2) seek(0);
+		if (playing && video.currentTime > length() - 0.2) seek(0);
 		state.playing = playing;
 		root.classList.toggle('is-paused', !playing);
 		for (const toggle of toggles) toggle.setAttribute('aria-label', playing ? 'Pause the film' : 'Play the film');
@@ -150,11 +151,11 @@ export function createPlayer(root: HTMLElement, changed: () => void) {
 		changed();
 	}
 	function jump(part: Part) {
-		const last = part.to > length() - 0.5;
+		const last = part.to > length() - 0.5; const over = last && !video.loop;
 		// Without the loop, the film is over after the credits.
-		allowed = last && !video.loop ? part : undefined;
-		if (allowed) setPlaying(false);
-		seek(last && video.loop ? 0 : part.to);
+		allowed = over ? part : undefined;
+		if (over) finish();
+		seek(last && !over ? 0 : part.to);
 		showNotice(part);
 	}
 	/** Skips the part the film is in, unless it was brought back or is being repeated. */
@@ -163,7 +164,7 @@ export function createPlayer(root: HTMLElement, changed: () => void) {
 		const at = video.currentTime;
 		if (allowed && (at < allowed.from - 0.3 || at >= allowed.to - 0.1)) allowed = undefined;
 		const part = parts.find(({ on, from, to }) => on && at >= from && at < to - 0.1);
-		const repeated = part && repeat.to !== undefined && repeat.from! >= part.from - 0.1 && repeat.to <= part.to;
+		const repeated = part && repeat.on && repeat.to !== undefined && repeat.from! >= part.from - 0.1 && repeat.to <= part.to;
 		if (part && part !== allowed && !repeated) jump(part);
 	}
 	notice.querySelector('[data-notice-undo]')!.addEventListener('click', () => {
@@ -185,50 +186,167 @@ export function createPlayer(root: HTMLElement, changed: () => void) {
 		watch();
 	});
 
-	/* The player menu */
-	const tiles = Object.fromEntries(all<HTMLButtonElement>('[data-tile]').map((tile) => [tile.dataset.tile!, tile]));
+	/* The player menu. Like in the app, its tiles lead to views of their own. */
+	const views = Object.fromEntries(all('[data-view]').map((view) => [view.dataset.view!, view]));
+	const tiles = Object.fromEntries(all('[data-tile]').map((tile) => [tile.dataset.tile!, tile]));
+	let view = 'main';
+	/** Shows a view of the menu. `focus` hands the focus on, for the keyboard. */
+	function showView(name: string, focus = false) {
+		const from = view;
+		if (name !== from) {
+			view = name;
+			views[from].classList.remove('is-shown');
+			views[name].classList.add('is-shown');
+			// On phones, a view scrolls, and starts at its top.
+			for (const scroller of [views[name], ...views[name].children]) scroller.scrollTop = 0;
+		}
+		if (focus) (name === 'main' ? tiles[from] : views[name].querySelector<HTMLElement>('input, [aria-pressed="true"]'))?.focus({ preventScroll: true });
+	}
+	const back = ({ detail }: UIEvent) => showView('main', !detail);
+	for (const tile of all('[data-opens]')) tile.addEventListener('click', ({ detail }) => showView(tile.dataset.opens!, !detail));
+	for (const button of all('[data-press]')) button.addEventListener('click', ({ detail }) => showView(button.dataset.press!, !detail));
+	for (const button of all('[data-menu-back]')) button.addEventListener('click', back);
+	for (const [name, element] of Object.entries(views)) if (name !== 'main') element.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
+		event.preventDefault();
+		showView('main', true);
+	});
 	function setTile(name: string, value: string, active: boolean, label?: string) {
 		tiles[name].querySelector('small')!.textContent = value;
 		tiles[name].classList.toggle('is-active', active);
 		if (label) tiles[name].querySelector('b')!.textContent = label;
 	}
+	/** A view with a slider, buttons for its steps, and presets, which lead back to the menu. `late` waits for the end of a drag. */
+	function createLevel(name: string, show: (value: number) => string, pick: (value: number) => void, late = false) {
+		const slider = views[name].querySelector('input')!; const text = views[name].querySelector('[data-level-text]')!;
+		const steps = [...views[name].querySelectorAll<HTMLButtonElement>('[data-step]')]; const presets = [...views[name].querySelectorAll<HTMLButtonElement>('[data-preset]')];
+		const [min, max, step] = [slider.min, slider.max, slider.step].map(Number);
+		function preview(value: number) {
+			slider.style.setProperty('--at', String((value - min) / (max - min)));
+			slider.ariaValueText = text.textContent = show(value);
+		}
+		let current: number | undefined;
+		slider.addEventListener('input', () => (late ? preview : pick)(slider.valueAsNumber));
+		// Unchanged after a swipe was taken back.
+		if (late) slider.addEventListener('change', () => { if (slider.valueAsNumber !== (current ?? min)) pick(slider.valueAsNumber); });
+		// A swipe that starts on the slider moves it before the browser knows that it scrolls the view.
+		let before = min;
+		slider.addEventListener('pointerdown', () => { before = slider.valueAsNumber; });
+		slider.addEventListener('pointercancel', () => { if (late) update(current); else pick(before); });
+		// Rounded, because 1.1 + 0.05 isn't quite 1.15.
+		for (const button of steps) button.addEventListener('click', () => pick(Number(clamp((current ?? slider.valueAsNumber) + Number(button.dataset.step) * step, min, max).toFixed(2))));
+		for (const button of presets) button.addEventListener('click', (event) => { pick(Number(button.dataset.preset)); back(event); });
+		function update(value?: number) {
+			current = value;
+			slider.value = String(value ?? min);
+			preview(value ?? min);
+			// A disabled button can't keep the focus.
+			if (steps[value === min ? 0 : value === max ? 1 : -1]?.matches(':focus-visible')) slider.focus({ preventScroll: true });
+			steps[0].disabled = value === min; steps[1].disabled = value === max;
+			for (const preset of presets) preset.ariaPressed = String(Number(preset.dataset.preset) === value);
+		}
+		return update;
+	}
+	const showSpeed = createLevel('speed', (speed) => `${speed.toFixed(2)}x`, setSpeed);
 	function setSpeed(speed: number) {
 		video.defaultPlaybackRate = video.playbackRate = speed;
+		showSpeed(speed);
 		setTile('speed', `${speed}x`, speed !== 1);
 	}
-	tiles.speed.addEventListener('click', () => setSpeed(next(SPEEDS, video.playbackRate)));
-	tiles.zoom.addEventListener('click', () => {
-		state.zoom = next(ZOOMS, state.zoom);
-		setTile('zoom', state.zoom === 1 ? 'Off' : `${state.zoom * 100}%`, state.zoom !== 1);
+	const showLevel = createLevel('zoom', showZoom, (zoom) => {
+		state.zoom = zoom;
+		showLevel(zoom);
+		setTile('zoom', showZoom(zoom), zoom !== 1);
 		changed();
 	});
-	tiles.loop.addEventListener('click', () => { video.loop = !video.loop; setTile('loop', video.loop ? 'On' : 'Off', video.loop); });
-	video.addEventListener('ended', () => setPlaying(false));
-	for (const button of all<HTMLButtonElement>('[data-press]')) button.addEventListener('click', () => tiles[button.dataset.press!].click());
-	let minutes = 0; let sleepAt = 0; let sleeping = 0;
-	tiles.sleep.addEventListener('click', () => {
-		minutes = next(TIMERS, minutes); sleepAt = performance.now() + minutes * 60_000;
+
+	/** The film stops after some minutes of playing, or at its end. */
+	let sleep: number | 'end' | undefined; let rest = 0; let counted = 0; let sleeping = 0; let loop = true;
+	const showTimer = createLevel('sleep', (minutes) => `${minutes} minutes`, setSleep, true);
+	const untilEnd = root.querySelector<HTMLButtonElement>('[data-sleep-end]')!; const cancel = root.querySelector<HTMLButtonElement>('[data-sleep-cancel]')!;
+	function setSleep(to?: number | 'end') {
+		sleep = to; counted = performance.now();
+		showTimer(to === 'end' ? undefined : to);
+		untilEnd.ariaPressed = String(to === 'end'); cancel.hidden = to === undefined;
+		video.loop = loop && to !== 'end';
 		clearInterval(sleeping);
-		const show = () => {
-			const rest = Math.max(0, Math.ceil((sleepAt - performance.now()) / 1000));
-			if (minutes && !rest) { minutes = 0; clearInterval(sleeping); setPlaying(false); }
-			setTile('sleep', minutes ? clock(rest) : 'Off', !!minutes);
+		if (typeof to !== 'number') { setTile('sleep', to ? 'End of video' : 'Off', !!to); return; }
+		rest = to * 60_000;
+		// Like in the app, it waits while the film is paused. Browsers can also pause it in a tab in the background.
+		const count = () => {
+			const now = performance.now();
+			if (plays() && !video.paused) rest -= now - counted;
+			counted = now;
+			if (rest > 0) setTile('sleep', `${clock(Math.ceil(rest / 1000))} remaining`, true); else { setSleep(); setPlaying(false); }
 		};
-		show();
-		if (minutes) sleeping = setInterval(show, 1000);
+		count();
+		sleeping = setInterval(count, 1000);
+	}
+	untilEnd.addEventListener('click', (event) => { setSleep('end'); back(event); });
+	cancel.addEventListener('click', (event) => { setSleep(); back(event); });
+	/** The film has reached its end and doesn't go on. */
+	function finish() { setPlaying(false); if (sleep === 'end') setSleep(); }
+	video.addEventListener('ended', finish);
+	tiles.loop.addEventListener('click', () => {
+		loop = !loop; video.loop = loop && sleep !== 'end';
+		setTile('loop', loop ? 'On' : 'Off', loop);
+		tiles.loop.ariaPressed = String(loop);
 	});
-	/** A-B repeat. The first press sets the start, the second one the end, and the third one clears both. */
-	const repeat: { from?: number; to?: number } = {}; const ranges = all('[data-repeat]');
-	tiles.repeat.addEventListener('click', () => {
+
+	for (const name of ['audio', 'captions', 'resolution']) {
+		const options = [...views[name].querySelectorAll<HTMLButtonElement>('[data-option]')];
+		for (const option of options) option.addEventListener('click', (event) => {
+			for (const other of options) other.ariaPressed = String(other === option);
+			if (name === 'resolution') setQuality(option.dataset.option!);
+			back(event);
+		});
+	}
+	async function setQuality(to: string) {
+		quality = to;
+		setTile('resolution', to, false);
+		const picked = source = pickSource(); const url = await picked;
+		if (source !== picked || !video.src || video.src === new URL(url, location.href).href) return;
 		const at = position();
-		if (repeat.from === undefined || at < repeat.from + 0.5 && repeat.to === undefined) { repeat.from = at; setTile('repeat', `From ${clock(at)}`, true, 'Set repeat end'); }
-		else if (repeat.to === undefined) { repeat.to = at; setTile('repeat', `${clock(repeat.from)} to ${clock(at)}`, true, 'Clear repeat'); seek(repeat.from); }
-		else { delete repeat.from; delete repeat.to; setTile('repeat', 'Off', false, 'Set repeat start'); }
-		for (const range of ranges) {
-			range.hidden = repeat.from === undefined;
-			range.style.left = `${((repeat.from ?? 0) / length()) * 100}%`;
-			range.style.width = `${(((repeat.to ?? repeat.from ?? 0) - (repeat.from ?? 0)) / length()) * 100}%`;
+		if (video.readyState > 1) {
+			// Otherwise, the picture from before the first frame would show until the new one is there.
+			const still = Object.assign(document.createElement('canvas'), { width: video.videoWidth, height: video.videoHeight });
+			still.getContext('2d')!.drawImage(video, 0, 0);
+			video.poster = still.toDataURL('image/webp');
 		}
+		clearTimeout(overdue);
+		target = queued = undefined;
+		use(url);
+		seek(at);
+		sync();
+	}
+
+	/** A-B repeat. The first press sets the start and the second one the end. After that, it can be paused or cleared. */
+	const repeat: { from?: number; to?: number; on: boolean } = { on: true }; const ranges = all('[data-repeat]');
+	function showRepeat() {
+		const { from, to, on } = repeat; const whole = to !== undefined;
+		setTile('repeat', from === undefined ? 'Off' : whole ? `${clock(from)}–${clock(to)}` : `A ${clock(from)}`, whole && on, whole ? `${on ? 'Pause' : 'Resume'} A-B repeat` : `Set repeat ${from === undefined ? 'start' : 'end'}`);
+		if (whole) tiles.repeat.ariaPressed = String(on); else tiles.repeat.removeAttribute('aria-pressed');
+		tiles['repeat-clear'].hidden = from === undefined;
+		for (const range of ranges) {
+			range.hidden = from === undefined;
+			range.style.left = `${((from ?? 0) / length()) * 100}%`;
+			range.style.width = `${(((to ?? from ?? 0) - (from ?? 0)) / length()) * 100}%`;
+		}
+	}
+	tiles.repeat.addEventListener('click', ({ detail }) => {
+		const at = position();
+		if (repeat.to !== undefined) repeat.on = !repeat.on;
+		else {
+			if (repeat.from === undefined || at < repeat.from + 0.5) repeat.from = at;
+			else { repeat.to = at; repeat.on = true; seek(repeat.from); }
+			pointed(!detail);
+		}
+		showRepeat();
+	});
+	tiles['repeat-clear'].addEventListener('click', ({ detail }) => {
+		repeat.from = repeat.to = undefined;
+		showRepeat();
+		if (!detail) tiles.repeat.focus({ preventScroll: true });
 	});
 
 	/* Picture-in-Picture and fullscreen, where the browser has them */
@@ -257,11 +375,11 @@ export function createPlayer(root: HTMLElement, changed: () => void) {
 		if (dragging || target !== undefined) return;
 		showProgress();
 		watch();
-		if (repeat.to !== undefined && video.currentTime >= repeat.to) seek(repeat.from!);
+		if (repeat.on && repeat.to !== undefined && video.currentTime >= repeat.to) seek(repeat.from!);
 	});
 
 	return {
-		video, state, sync, toggle, setPlaying, setSpeed, seek,
+		video, state, sync, toggle, setPlaying, setSpeed, seek, showView,
 		close(closed: boolean) { state.closed = closed; sync(); changed(); },
 		/** Turns SponsorBlock on for its scene, and starts the film shortly before the first part. */
 		guard(on: boolean) {

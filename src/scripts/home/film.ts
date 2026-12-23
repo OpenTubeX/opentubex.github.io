@@ -66,7 +66,8 @@ export function startStage(root: HTMLElement) {
 
 	/** How far each feature has come in, 0 to 1. */
 	const fx = { seek: 0, menu: 0, ambient: 0, palette: 0, off: 0 };
-	const player = createPlayer(root, () => schedule());
+	// On phones, the menu covers the player, so it makes way for finding the other point.
+	const player = createPlayer(root, () => schedule(), (keyboard) => { if (narrow) openMenu(false, keyboard); });
 	const { video } = player;
 
 	/* Geometry */
@@ -246,7 +247,7 @@ export function startStage(root: HTMLElement) {
 	const shots = Object.fromEntries((Object.keys(HOLES) as Name[]).map((name) => [name, $(`[data-shot-layer="${name}"]`)])) as Record<Name, HTMLElement>;
 
 	const controls = Object.fromEntries((Object.keys(CONTROLS) as Controls[]).map((name) => [name, $(`[data-chrome="${name}"]`)])) as Record<Controls, HTMLElement>;
-	const pops = Object.fromEntries(['notice', 'menu', 'palette'].map((name) => [name, $(`[data-pop="${name}"]`)]));
+	const pops: Record<string, HTMLElement> = Object.fromEntries(['notice', 'menu', 'palette'].map((name) => [name, $(`[data-pop="${name}"]`)]));
 	const sizes: Record<string, { w: number; h: number }> = {};
 	const themeShots = all('[data-theme-shot]');
 	const swatches = all('[data-swatches] li');
@@ -293,13 +294,16 @@ export function startStage(root: HTMLElement) {
 	}
 	strength.addEventListener('input', () => setStrength(Number(strength.value)));
 
+	/** Whether the menu is open while its scene is on the stage. It fades like in the app. */
+	let sheet = { open: true, from: 1, start: -1e9 };
+	const opened = () => mix(sheet.from, Number(sheet.open), clamp((performance.now() - sheet.start) / 150));
 	/** Shows a part of the interface that is drawn in the app's pixels, `width` pixels wide on the page. */
 	function place(name: string, amount: number, x: number, y: number, width: number, from = 0.92) {
 		const element = pops[name];
 		element.style.opacity = String(amount);
 		element.style.visibility = amount ? 'inherit' : 'hidden';
 		element.classList.toggle('is-open', amount > 0.6);
-		element.style.transform = `translate(${x}px, ${y + (1 - amount) * 18}px) scale(${(width / sizes[name].w) * mix(from, 1, amount)})`;
+		element.style.transform = `translate(${x}px, ${y + (from < 1 ? (1 - amount) * 18 : 0)}px) scale(${(width / sizes[name].w) * mix(from, 1, amount)})`;
 	}
 
 	function render(state: State) {
@@ -348,10 +352,10 @@ export function startStage(root: HTMLElement) {
 		// The player controls are as large as in the app, relative to the film. Only on a card in the feed they would be too small to press.
 		for (const name of Object.keys(CONTROLS) as Controls[]) {
 			const amount = player.state.closed ? 0 : (state.controls[name] ?? 0) * (1 - fx.off); const scale = v.w / CONTROLS[name]; const element = controls[name];
-			element.style.opacity = String(amount);
+			// On phones, the menu covers them. Without its blur, they would show through.
+			element.style.opacity = String(narrow ? amount * (1 - fx.menu * opened()) : amount);
 			element.style.visibility = amount > 0.05 ? 'inherit' : 'hidden';
-			// The open palette and, on phones, the menu cover them.
-			element.inert = fx.palette > 0.6 || narrow && fx.menu > 0.6;
+			element.inert = fx.palette > 0.6 || narrow && sheet.open && fx.menu > 0.6;
 			if (!amount) continue;
 			element.style.transform = `translate(${v.x}px, ${v.y}px) scale(${scale})`;
 			element.style.clipPath = clip(scale, 0);
@@ -373,8 +377,10 @@ export function startStage(root: HTMLElement) {
 		const notice = clamp(shown * 0.42, 176, 380);
 		place('notice', fx.seek, right - 10 - notice, floor - notice * tall('notice'), notice);
 		const ceiling = Math.max(v.y, f.y) + 8;
-		const menu = narrow ? Math.min(f.w - 20, 400, (f.h - 44) / tall('menu')) : Math.min(shown * 0.66, 620, (floor - ceiling) / tall('menu'));
-		place('menu', fx.menu, narrow ? (left + right - menu) / 2 : right - 12 - menu, narrow ? f.y + 34 : floor - menu * tall('menu'), menu);
+		const menu = Math.min(shown * 0.66, 620, (floor - ceiling) / tall('menu'));
+		// The phone app lays it over the whole player.
+		if (narrow) place('menu', fx.menu * opened(), left, v.y, shown, 1);
+		else place('menu', fx.menu * opened(), right - 12 - menu, floor - menu * tall('menu'), menu);
 		const palette = narrow ? Math.min(f.w - 20, 460, (f.h - 40) / tall('palette')) : Math.min(f.w * 0.76, 700, (f.h * 0.8) / tall('palette'));
 		place('palette', fx.palette, f.x + (f.w - palette) / 2, narrow ? f.y + 30 : f.y + f.h * 0.17, palette);
 		refs.dim.style.clipPath = refs.screen.style.clipPath;
@@ -437,6 +443,8 @@ export function startStage(root: HTMLElement) {
 		fx.seek = amount('sponsorblock');
 		player.guard(entered('sponsorblock') > 0.9 && entered('menu') < 0.1);
 		fx.menu = amount('menu');
+		// It opens with its tiles.
+		if (!fx.menu) { player.showView('main'); sheet = { open: true, from: 1, start: -1e9 }; }
 		fx.ambient = smooth(0.35, 0.85, entered('ambient')) * (1 - smooth(0.05, 0.5, entered('themes')));
 		root.classList.toggle('is-dark', fx.ambient > 0.5);
 		// Ctrl+K works from anywhere, so the page may still be on its way here.
@@ -511,7 +519,7 @@ export function startStage(root: HTMLElement) {
 			scenes[id].el.classList.toggle('is-off', !show);
 			mark(stops[index], entered(id) > 0.5 && entered(sections[index + 1]) <= 0.5);
 		});
-		return !!picked || now - tween.start < 700 || now - mini.glide.start < 420 || !!power && now - power.start < 300;
+		return !!picked || now - sheet.start < 170 || now - tween.start < 700 || now - mini.glide.start < 420 || !!power && now - power.start < 300;
 	}
 
 	let layerTop = 0; let queued = false;
@@ -639,6 +647,29 @@ export function startStage(root: HTMLElement) {
 	});
 	// Closed with the keyboard, the notice hands the focus to the player.
 	$('[data-notice-close]').addEventListener('click', ({ detail }) => { if (!detail) reachable(layer).find((element) => !noticeBox.contains(element))?.focus(); });
+
+	/* The player menu */
+	/** `focus` hands the focus on, for the keyboard. */
+	function openMenu(open: boolean, focus = false) {
+		if (open !== sheet.open) sheet = { open, from: opened(), start: performance.now() };
+		// Right away, because what is hidden or covered can't take the focus.
+		if (open) pops.menu.style.visibility = 'inherit'; else for (const element of Object.values(controls)) element.inert = false;
+		if (focus) (open ? reachable(pops.menu)[0] : reachable(layer).find((element) => element.matches('.settings')))?.focus({ preventScroll: true });
+		schedule();
+	}
+	for (const link of all('.settings')) link.addEventListener('click', (event) => {
+		// From other scenes, it leads to this one.
+		if (!live || fx.menu < 0.6) return;
+		event.preventDefault();
+		if (!sheet.open) player.showView('main');
+		// In Firefox, the click of a link pressed with the keyboard looks like one of the mouse.
+		openMenu(!sheet.open, link.matches(':focus-visible'));
+	});
+	// Before the player shows the view in it.
+	for (const button of all('[data-press]')) button.addEventListener('click', () => openMenu(true), true);
+	$('[data-menu-close]').addEventListener('click', ({ detail }) => openMenu(false, !detail));
+	pops.menu.addEventListener('click', ({ target }) => { if (narrow && (target === pops.menu || (target as Element).matches('[data-view="main"]'))) openMenu(false); });
+	pops.menu.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !event.defaultPrevented) openMenu(false, true); });
 
 	/* The command palette */
 	/** What had the focus before it was opened. */

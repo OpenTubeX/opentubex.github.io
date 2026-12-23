@@ -545,7 +545,9 @@ const structuredData = {
 	.dim { position: absolute; inset: 0; background: #000; opacity: 0; }
 	.pops > :global([data-pop]) { position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; transform-origin: 0 0; will-change: transform, opacity; }
 	.pops > :global([data-pop='menu']) { filter: drop-shadow(0 14px 24px #0008); }
-	.pops > :global(.is-open:not([data-pop='notice'])), .pops > :global(.is-open[data-pop='notice'] .is-shown) { pointer-events: auto; }
+	.pops > :global(.is-open[data-pop='palette']), .pops > :global(.is-open .is-shown) { pointer-events: auto; }
+	/* There, it is as large as the player and has no shadow. */
+	@media (max-width: 860px) { .pops > :global([data-pop='menu']) { filter: none; } .pops > :global(.is-open[data-pop='menu']) { pointer-events: auto; } }
 	.shot--themes :global(img) { position: absolute; left: 0; top: 0; }
 	.home.is-dark { --window-edge: #3a3a3a; }
 	.is-live .scene--dark .copy, .is-dark .stops a { color: #fff; } .is-live .scene--dark .copy > p { color: #ffffffd6; }
