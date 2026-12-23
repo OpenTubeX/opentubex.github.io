@@ -24,7 +24,7 @@ Read the **Privacy policy for this server** link when available. The OpenTubeX [
 3. Choose the **Register** tab to create an account if the server allows registration, or the **Log in** tab for an existing account.
 4. Enter your **Username** and account **Password**.
    - To register, choose **Register**. OpenTubeX shows a 12-word recovery phrase, which is your privacy passphrase. Write it down, then enter the words it asks for to confirm. Choose **Use custom passphrase instead** to pick your own.
-   - To log in, also enter your recovery phrase or custom passphrase in **Privacy passphrase**, then choose **Log in**.
+   - To log in, also enter your recovery phrase or custom passphrase in **Privacy passphrase**, then choose **Log in**. The field is missing on servers without enhanced privacy, where the password is enough.
    - If the server offers single sign-on, you can choose **Log in with …** or **Register with …** instead of entering a username and password, and finish in your browser. Logging in this way still needs your recovery phrase or custom passphrase.
 5. Check the connection and privacy status, then review the categories described below. Use **Sync now** and wait for synchronization to finish before pairing another device.
 
@@ -56,7 +56,7 @@ Each device keeps its own open tab set by default, including devices of the same
 
 ## Pair another device
 
-Secure pairing transfers the encryption key from a device already connected to your sync account. It needs a sync server whose address starts with `https://` and that supports secure pairing; on other servers, sign in with your account password and privacy passphrase instead. An `http://` address doesn't encrypt the connection to the server, so prefer a server with `https://`.
+Secure pairing transfers the encryption key from a device already connected to your sync account. It needs a sync server whose address starts with `https://` and that supports secure pairing. An `http://` address doesn't encrypt the connection to the server, so prefer a server with `https://`. On servers without secure pairing, sign in with your account password instead, plus your privacy passphrase if the server supports enhanced privacy.
 
 1. On the new device, open **Settings → Accounts & sync → Sync**, enable sync, and select the same **Sync server URL** as the connected device.
 2. Choose **Pair with an existing device**, enter a recognizable **Device name**, and choose **Create pairing code**.
@@ -76,7 +76,7 @@ If the connected device cannot scan a code, for example because it has no camera
 
 Pairing transfers account access and the privacy key without typing your account password or privacy passphrase on the new device. Show the pairing code only to your trusted device. It expires after two minutes; create a new code if it expires, and clear text codes from clipboard history afterward.
 
-You can also sign in on the second device with the same server, username, account password, and privacy passphrase. If pairing reports that it cannot verify the key, sync the existing device first and retry.
+You can also sign in on the second device with the same server, username, and account password, plus your privacy passphrase if the server supports enhanced privacy. If pairing reports that it cannot verify the key, sync the existing device first and retry.
 
 ## Use sync across devices
 
