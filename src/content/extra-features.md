@@ -583,10 +583,11 @@ platforms: Android, iOS
 
 Turn on **Swipe left or right to seek in fullscreen** in Player settings to
 seek with horizontal swipes, with a target-time display and frame previews when
-available. The swipe-to-seek preview can be turned off while keeping the
-seek-bar feedback, and another switch turns off double-tapping the sides of the
-video to skip. In fullscreen, brightness, volume and playback speed swipes show
-only their indicator, without revealing the player controls. Double-tap with two
+available. It is off by default. The swipe-to-seek preview can be turned off
+while keeping the seek-bar feedback, and another switch turns off double-tapping
+the sides of the video to skip. In fullscreen, brightness, volume and playback
+speed swipes show only their indicator, without revealing the player controls.
+Double-tap with two
 fingers to skip to the next chapter or back to the start of the current one.
 Rotating your phone can enter fullscreen automatically; Android also offers an
 option to ignore the system rotation lock for this behavior. On Android, lock
