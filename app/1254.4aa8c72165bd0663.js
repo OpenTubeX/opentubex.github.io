@@ -1,0 +1,1 @@
+"use strict";(self.rspackChunkopentubex=self.rspackChunkopentubex||[]).push([[1254],{14197(e,t,r){r.d(t,{},{readAndroidSubscriptionRefreshPayload:async function(e,t){let r=await fetch(e);if(404===r.status)return null;if(!r.ok)throw Error(`Unable to read the pending subscription refresh result: HTTP ${r.status}`);let s=await r.json();return s?.id===t?s.payload:null}})}}]);
