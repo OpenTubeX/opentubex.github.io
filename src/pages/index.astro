@@ -99,7 +99,7 @@ const sizes = {
 	tabs: '(max-width: 860px) min(78vw, 340px), min(98vw, 2145px)',
 	tv: '(max-width: 860px) 90vw, min(59vw, 1240px)',
 	phone: '(max-width: 860px) min(78vw, 340px), 420px',
-	card: '(max-width: 860px) 85vw, 40vw',
+	card: '(max-width: 860px) 85vw, 52vw',
 };
 const organizationId = new URL('/#organization', Astro.site).href;
 const structuredData = {
@@ -364,7 +364,7 @@ const structuredData = {
 		{/* The stage. It covers the sections above and stays on the screen while they scroll by. */}
 		<div class="track"><div class="layer" data-layer>
 			<div class="room" data-room aria-hidden="true"><canvas width="48" height="48" data-halo></canvas></div>
-			<div class="back" data-back aria-hidden="true"><AppShot name="feed" alt="" sizes={sizes.window} /></div>
+			<div class="back" data-back aria-hidden="true"><AppShot name="feed" alt="" sizes={sizes.window} fetchpriority="high" /></div>
 			<div class="chassis" data-chassis aria-hidden="true">
 				<svg class="stand" data-stand viewBox="0 0 1000 90"><path d="M440 0h120l10 62h90a8 8 0 0 1 8 8v8H332v-8a8 8 0 0 1 8-8h90z" /></svg>
 				<div class="bezel" data-bezel></div>
@@ -408,6 +408,10 @@ const structuredData = {
 		</div></div>
 	</main>
 	<p class="credit"><a href="https://studio.blender.org/projects/spring/" rel="noopener noreferrer">Spring</a> is an open movie by Blender Studio, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a>. This page plays a shortened cut of it. The other videos in the pictures are from the channels Blender and Blender Studio.</p>
+	<script slot="end" is:inline>
+		// Starts the pictures of the hero before the first layout. With a preload instead, Safari would load these lazy pictures twice.
+		document.querySelectorAll(matchMedia('(max-width: 860px)').matches ? '.is-live [data-shot-layer="phone"] img' : '.is-live :is(.back, [data-shot-layer="desktop"]) img').forEach(function (image) { image.loading = 'eager'; });
+	</script>
 </SignalLayout>
 
 <style>
@@ -516,10 +520,10 @@ const structuredData = {
 	.home .wall__card :global(picture) { margin-top: auto; }
 	.home .wall__card :global(img) { width: 100%; height: auto; }
 	@media (min-width: 861px) {
-		/* The right side stays free for the mini player. When that changes sides, so does the free space. */
-		.is-live :is(.wall, .reasons) { padding-right: calc(320px + 1.5rem + 2.5rem); translate: var(--shift, 0) 0; transition: translate 0.45s var(--ease); }
+		/* The right side stays free for the mini player until it is closed. When that changes sides, so does the free space. */
+		.is-live:not(.is-closed) :is(.wall, .reasons) { padding-right: calc(320px + 1.5rem + 2.5rem); translate: var(--shift, 0) 0; transition: translate 0.45s var(--ease); }
 	}
-	.reasons { padding-block: clamp(4rem, 12svh, 7rem) 3rem; }
+	.reasons { container-type: inline-size; padding-block: clamp(4rem, 12svh, 7rem) 3rem; }
 	.reasons > * { max-width: 52rem; }
 	.reasons ul { margin-top: 2.2rem; }
 	.reasons li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) minmax(0, 1.35fr); gap: 0.35rem 1rem; align-items: baseline; padding: 1.6rem 0; border-top: 1px solid var(--line); }
@@ -527,6 +531,15 @@ const structuredData = {
 	.reasons li > svg { width: 1.35rem; height: 1.35rem; color: var(--accent-deep); align-self: start; margin-top: 0.25rem; }
 	.reasons h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.025em; }
 	.reasons li p { color: var(--ink-soft); line-height: 1.55; }
+	.reasons li a { white-space: nowrap; }
+	@container (min-width: 56rem) {
+		.reasons > * { max-width: none; }
+		.reasons ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3.5rem); }
+		.reasons li { display: block; padding-bottom: 0; }
+		.reasons li:last-child { border-bottom: 0; }
+		.reasons h3 { margin: 0.9rem 0 0.5rem; }
+		.reasons li p { max-width: 34em; }
+	}
 
 	.end { position: relative; z-index: 2; }
 	.end .pin { display: block; }

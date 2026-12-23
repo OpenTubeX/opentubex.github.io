@@ -1,4 +1,5 @@
 /** Decides between the moving stage and the still captures of the homepage. */
+import { detectOS } from '../../lib/detect-os';
 import { startStage } from './film';
 
 const root = document.querySelector<HTMLElement>('.home')!;
@@ -10,9 +11,15 @@ let stage: ReturnType<typeof startStage> | undefined;
 const now = () => ({ width: innerWidth, height: innerHeight, reduced: reduced.matches });
 let seen = now();
 
+// The visitor's own system comes first in the list of downloads.
+const os = detectOS(navigator) ?? 'Linux';
+const platform = root.querySelector<HTMLElement>(`[data-os="${os === 'Android' && /TV/.test(navigator.userAgent) ? 'TV' : os}"]`)!;
+const entry = platform.closest('li')!;
+entry.parentElement!.prepend(entry);
+
 function start() {
 	try {
-		stage = startStage(root);
+		stage = startStage(root, platform);
 		// Tells the script in index.astro that nothing went wrong.
 		root.dataset.stage = '';
 	} catch (error) {

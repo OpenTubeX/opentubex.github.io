@@ -286,6 +286,8 @@ const primaryNav = [
 			})();
 		</script>
 		<script is:inline set:html={themeScript}></script>
+		{/* For scripts that need the pictures of the current theme. */}
+		<slot name="end" />
 		<script>
 			import '../scripts/animations';
 			import '../scripts/email-reveal';

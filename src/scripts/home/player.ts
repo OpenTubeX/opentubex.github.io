@@ -380,7 +380,7 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 
 	return {
 		video, state, sync, toggle, setPlaying, setSpeed, seek, showView,
-		close(closed: boolean) { state.closed = closed; sync(); changed(); },
+		close(closed: boolean) { state.closed = closed; root.classList.toggle('is-closed', closed); sync(); changed(); },
 		/** Turns SponsorBlock on for its scene, and starts the film shortly before the first part. */
 		guard(on: boolean) {
 			if (on === guarding) return;
