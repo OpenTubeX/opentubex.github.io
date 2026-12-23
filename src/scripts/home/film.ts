@@ -294,8 +294,12 @@ export function startStage(root: HTMLElement) {
 		settled = 0;
 		glow();
 	}
-	/** Scrolls to where Ambient Mode is on. */
-	const showAmbient = () => scrollTo({ top: scenes.themes.top + top - layerTop + travel(scenes.themes.height) * 0.98 });
+	/** Scrolls to where Ambient Mode is on. It comes in on top of the current theme, without the ones in between. */
+	const showAmbient = () => {
+		if (picked) picked.next = undefined; else picked = { wipe, start: performance.now(), y: scrollY };
+		schedule();
+		scrollTo({ top: scenes.themes.top + top - layerTop + travel(scenes.themes.height) * 0.98 });
+	};
 	/** When the slider last asked for it. The page takes a moment to get there. */
 	let asked = -1e9;
 	strength.addEventListener('input', () => {
@@ -426,8 +430,8 @@ export function startStage(root: HTMLElement) {
 
 	/** How many themes have come in, by scrolling. */
 	let wipe = 0;
-	/** A theme picked by its button comes in on top of those at `wipe`, so the ones the page scrolls past don't show. `next` waits for it. */
-	let picked: { wipe: number; index: number; start: number; y: number; next?: number } | undefined;
+	/** A theme picked by its button comes in on top of those at `wipe`, so the ones the page scrolls past don't show. `next` waits for it. Ambient Mode has no `index`, because it covers all of them. */
+	let picked: { wipe: number; index?: number; start: number; y: number; next?: number } | undefined;
 	const WIPE = 450;
 
 	const styles = getComputedStyle(layer);
@@ -477,7 +481,7 @@ export function startStage(root: HTMLElement) {
 		if (refs.powerLabel.textContent !== label) refs.powerLabel.textContent = label;
 		const now = performance.now();
 		if (picked && now - picked.start > WIPE) {
-			if (picked.next !== undefined) picked = { wipe: picked.index + 1, index: picked.next, start: now, y: scrollY };
+			if (picked.next !== undefined) picked = { wipe: picked.index === undefined ? picked.wipe : picked.index + 1, index: picked.next, start: now, y: scrollY };
 			// It stays until the page has stopped scrolling.
 			else if (scrollY === picked.y) picked = undefined;
 		}
@@ -573,8 +577,8 @@ export function startStage(root: HTMLElement) {
 	swatches.forEach((swatch, index) => swatch.addEventListener('click', () => {
 		const { el } = scenes.themes;
 		if (picked) picked.next = index === picked.index ? undefined : index;
-		// Nothing lies between neighbors, so scrolling is enough.
-		else if (Math.abs(index + 1 - wipe) > 1) picked = { wipe, index, start: performance.now(), y: scrollY };
+		// Nothing lies between neighbors, so scrolling is enough. Ambient Mode comes after the last theme.
+		else if (Math.abs(index + 1 - (fx.ambient ? swatches.length + 1 : wipe)) > 1) picked = { wipe, index, start: performance.now(), y: scrollY };
 		schedule();
 		scrollTo({ top: el.getBoundingClientRect().top + scrollY - layerTop + themed() * ((index + 1) / swatches.length) });
 	}));
