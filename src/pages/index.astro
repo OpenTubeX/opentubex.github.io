@@ -646,7 +646,15 @@ const structuredData = {
 		.is-live :is(.hero, .scene, .wall) { scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: var(--nav-h); }
 		/* Reaches past the footer, so everything from here on scrolls freely. */
 		.is-live .wall { scroll-margin-bottom: 100000px; }
+		/* Nothing changes while these scroll, so in a longer section, a swipe would seem to do nothing. */
+		.is-live .scene:not(#themes, #tabs, #sync) { height: var(--h); }
+		/* These change once: the palette opens, or the screen turns off. They stop before and after that, but not in between. */
+		.is-live :is(#tabs, #sync) { scroll-snap-align: none; }
+		.is-live :is(#tabs, #sync)::before, .is-live :is(#tabs, #sync)::after { content: ''; position: absolute; top: 0; width: 1px; height: var(--h); scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: var(--nav-h); }
+		.is-live :is(#tabs, #sync)::after { top: auto; bottom: 0; }
 	}
+	/* The phone app has no palette. */
+	@media (pointer: coarse) and (max-width: 860px) { .is-live #tabs { height: var(--h); } }
 	.is-live .copy { position: absolute; left: var(--edge); top: 46%; width: min(25vw, 28rem); transform: translateY(-50%); opacity: var(--in, 1); }
 	.is-live .scene:not(.is-off) .copy > * { pointer-events: auto; }
 	.is-live .scene--right .copy { left: auto; right: var(--edge); }
