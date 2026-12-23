@@ -27,7 +27,9 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 	let source: Promise<string> | undefined;
 	const use = (url: string) => { video.src = url; root.classList.toggle('is-sd', url === video.dataset.mp4Small); };
 	const load = async () => {
-		const url = await (source ??= pickSource());
+		await (source ??= pickSource());
+		// Another one may have been picked in the menu meanwhile.
+		const url = await source;
 		if (!video.src) use(url);
 	};
 	const plays = () => state.playing && state.visible && !state.closed;
@@ -190,13 +192,15 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 	let view = 'main';
 	/** Shows a view of the menu. `focus` hands the focus on, for the keyboard. */
 	function showView(name: string, focus = false) {
-		if (name === view) return;
-		const from = view; view = name;
-		views[from].classList.remove('is-shown');
-		views[name].classList.add('is-shown');
-		// On phones, a view scrolls, and starts at its top.
-		for (const scroller of [views[name], ...views[name].children]) scroller.scrollTop = 0;
-		if (focus) (name === 'main' ? tiles[from] : views[name].querySelector<HTMLElement>('input, [aria-pressed="true"]')!).focus({ preventScroll: true });
+		const from = view;
+		if (name !== from) {
+			view = name;
+			views[from].classList.remove('is-shown');
+			views[name].classList.add('is-shown');
+			// On phones, a view scrolls, and starts at its top.
+			for (const scroller of [views[name], ...views[name].children]) scroller.scrollTop = 0;
+		}
+		if (focus) (name === 'main' ? tiles[from] : views[name].querySelector<HTMLElement>('input, [aria-pressed="true"]'))?.focus({ preventScroll: true });
 	}
 	const back = ({ detail }: UIEvent) => showView('main', !detail);
 	for (const tile of all('[data-opens]')) tile.addEventListener('click', ({ detail }) => showView(tile.dataset.opens!, !detail));
