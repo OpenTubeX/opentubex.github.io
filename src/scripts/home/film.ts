@@ -4,7 +4,6 @@
  * Without it, the sections show still captures instead, see index.ts.
  */
 import positions from '../../assets/home/positions.json';
-import { detectOS } from '../../lib/detect-os';
 import { createGlow } from './glow';
 import { AR, clamp, ease, mix, smooth } from './math';
 import { createPalette } from './palette';
@@ -49,8 +48,8 @@ interface State {
 	loose?: Rect;
 }
 
-/** Starts the moving version of the homepage. */
-export function startStage(root: HTMLElement) {
+/** Starts the moving version of the homepage. `platform` is the link to the downloads for the visitor's system. */
+export function startStage(root: HTMLElement, platform: HTMLElement) {
 	const $ = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
 	const layer = $('[data-layer]');
 	const film = $('[data-film]');
@@ -510,16 +509,17 @@ export function startStage(root: HTMLElement) {
 			};
 			if (gone > from.frame.y + from.frame.h + 80) state = corner();
 		}
-		const ending = docks ? early(entered('end')) : 0;
+		// Slow enough to stay below the text that scrolls out above it.
+		const ending = docks ? clamp((entered('end') - 0.06) / 0.94) : 0;
 		if (ending > 0) {
-			const target = dockState();
-			if (narrow) {
-				// On phones the device rises with its section, in the gap above the heading.
+			const target = dockState(); const { closed } = player.state;
+			if (narrow || closed) {
+				// The device rises with its section: on phones in the gap above the heading, elsewhere if there is no mini player that it can grow out of.
 				const rest = (1 - entered('end')) * H;
 				target.video = { ...target.video, y: target.video.y + rest };
 				target.frame = { ...target.frame, y: target.frame.y + rest };
 			}
-			state = between(corner(), target, narrow ? clamp((entered('end') - 0.06) / 0.3) : ending);
+			state = between(corner(), target, narrow ? clamp((entered('end') - 0.06) / 0.3) : closed ? 1 : ending);
 		}
 		if (player.state.closed && entered('wall') < 0.1) player.close(false);
 		const docked = !narrow && state.controls.mini === 1 && leaving === 1;
@@ -582,10 +582,19 @@ export function startStage(root: HTMLElement) {
 		schedule();
 		scrollTo({ top: el.getBoundingClientRect().top + scrollY - layerTop + themed() * ((index + 1) / swatches.length) });
 	}));
-	const os = detectOS(navigator) ?? 'Linux';
-	pick(root.querySelector<HTMLElement>(`[data-os="${os === 'Android' && /TV/.test(navigator.userAgent) ? 'TV' : os}"]`)!);
+	pick(platform);
 	tween = { from: null, to: device, start: -1e9 };
-	for (const close of all('[data-close]')) close.addEventListener('click', () => { player.close(true); rest(); });
+	/** Closes the mini player. The sections take its space, and what is in the middle of the screen stays there. */
+	function dismiss() {
+		const middle = innerHeight / 2;
+		const part = all('.wall .head, .wall__row, .reasons').find((element) => element.getBoundingClientRect().bottom > middle) ?? scenes.end.el;
+		const before = part.getBoundingClientRect(); const at = (middle - before.top) / before.height;
+		player.close(true);
+		const after = part.getBoundingClientRect();
+		scrollBy({ top: after.top + at * after.height - middle, behavior: 'instant' });
+		rest();
+	}
+	for (const close of all('[data-close]')) close.addEventListener('click', () => { if (narrow || !document.startViewTransition) dismiss(); else document.startViewTransition(dismiss); });
 
 	/* The film itself. Like in the app, a click plays or pauses it. */
 	// In fullscreen, the browser's own controls react to it.
