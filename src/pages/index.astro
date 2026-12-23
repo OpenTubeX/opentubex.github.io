@@ -68,10 +68,10 @@ const reasons = [
 ];
 const questions = [
 	{ question: 'Do I need a Google account?', answer: 'No. Your subscriptions, playlists and history are saved on your device. You can sign in to YouTube if you want to, for example to watch age-restricted videos.', href: '/docs/getting-started/', about: 'about subscriptions and playlists' },
-	{ question: 'Is it free?', answer: 'Yes. OpenTubeX is open source and shows no ads. If you like it, you can donate.', href: '/donate/', link: 'Donate' },
+	{ question: 'Is it free?', answer: 'Yes. OpenTubeX is open source and shows no ads. If you like it, you can <a href="/donate/">donate</a>.' },
 	{ question: 'Can I bring my subscriptions and playlists?', answer: 'Yes. Import the archive you get from Google Takeout, with your subscriptions, playlists and history. Exports from other apps work, too.', href: '/docs/importing/', about: 'about importing' },
 	{ question: 'Does it work on iPhone and iPad?', answer: 'Yes, but the app is experimental and not in the App Store. You install it with a tool such as SideStore, which signs it with your Apple Account. With a free account, you have to renew that every seven days.', href: '/docs/installing/#ios--ipados-experimental', about: 'about installing on iPhone and iPad' },
-	{ question: 'What does beta mean?', answer: 'OpenTubeX works well for most people, but it still has bugs and missing features. The changelog lists what each version adds and fixes.', href: '/changelog/', link: 'See the changelog' },
+	{ question: 'What does beta mean?', answer: 'OpenTubeX works well for most people, but it still has bugs and missing features. The <a href="/changelog/">changelog</a> lists what each version adds and fixes.' },
 ];
 /** The color above each picture of the phone app, where the phone has its status bar. */
 async function statusBar(name: string) {
@@ -349,10 +349,10 @@ const structuredData = {
 					<a class="btn btn--ghost" href="/docs/"><Icon name="lucide:book-open" aria-hidden="true" />Read the docs</a>
 				</div>
 				<div>
-					{questions.map(({ question, answer, href, link = 'Read more', about }) => (
+					{questions.map(({ question, answer, href, about }) => (
 						<details>
 							<summary><h3>{question}</h3><Icon name="lucide:chevron-down" aria-hidden="true" /></summary>
-							<p>{answer} <a href={href}>{link}{about && <span class="sr-only"> {about}</span>}</a></p>
+							<p><Fragment set:html={answer} />{href && <> <a href={href}>Read more<span class="sr-only"> {about}</span></a></>}</p>
 						</details>
 					))}
 				</div>
