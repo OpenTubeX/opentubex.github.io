@@ -162,7 +162,9 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 	const last = order.at(-1)!;
 	/** Whether the text of a section is on another side of the device than the text of the next one. */
 	const side = (id: string) => ['left', 'right', 'phone'].find((name) => scenes[id].el.classList.contains(`scene--${name}`)) ?? 'left';
-	const crosses = (id: string, next: string) => next === 'wall' || side(id) !== side(next);
+	const crosses = (id: string, next: string) => side(id) !== side(next);
+	/** The section with text on both sides of the phone. The device comes from the left there, so it never covers what is on the right. */
+	const both = root.querySelector('.scene--phone')!;
 
 	function measure() {
 		W = layer.clientWidth; full = layer.clientHeight; H = full + parseFloat(getComputedStyle(layer).marginBottom); top = root.offsetTop; length = root.offsetHeight; narrow = phone.matches;
@@ -219,11 +221,15 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		const layers: State['layers'] = {};
 		// A small preview first grows to the size of the player, because the screen around it grows along.
 		const grows = narrow && !!a.layers.toggle && a.video.w < b.video.w * 0.8;
+		// Another kind of device shows another interface. In between, only the film stays on, on an empty screen. Otherwise, both would show through each other.
+		const clears = a.show && b.show && (['black', 'window'] as const).some((key) => (a.layers[key] ?? 0) !== (b.layers[key] ?? 0));
+		const fades: Partial<Record<keyof State['layers'], number>> = clears ? {
+			black: b.layers.black ? smooth(0, 0.03, t) : smooth(0.7, 0.8, t), stand: smooth(0.25, 0.5, t), window: smooth(0.03, 0.25, t),
+		} : {};
 		for (const key of new Set([...Object.keys(a.layers), ...Object.keys(b.layers)]) as Set<keyof State['layers']>) {
 			const from = a.layers[key] ?? 0; const to = b.layers[key] ?? 0;
 			// The new screen fades in over the old one, which stays until it is covered. The feed is larger than its frame from the start, so it can come first. A device that grows out of the mini player shows its screen at once.
-			// On the way to the TV, only the film stays on, on a black screen, until the feed appears around it.
-			layers[key] = !a.show && from < to ? to : grows ? mix(from, to, from < to ? smooth(0.5, 0.85, t) : smooth(0.8, 0.95, t)) : b.layers.tv && from !== to ? mix(from, to, { black: smooth(0, 0.03, t), tv: smooth(0.42, 0.7, t), stand: smooth(0.25, 0.5, t) }[key as string] ?? smooth(0.03, 0.25, t)) : key === 'bar' ? mix(from, to, smooth(0, 0.05, t)) : from > to ? mix(from, to, smooth(0.5, 0.8, t)) : key === 'feed' || (narrow && key === 'tabs') ? mix(from, to, smooth(0.08, 0.4, t)) : mix(from, to, smooth(0.3, 0.62, t));
+			layers[key] = !a.show && from < to ? to : grows ? mix(from, to, from < to ? smooth(0.5, 0.85, t) : smooth(0.8, 0.95, t)) : clears ? mix(from, to, fades[key] ?? (from < to ? smooth(0.42, 0.7, t) : smooth(0.03, 0.25, t))) : key === 'bar' ? mix(from, to, smooth(0, 0.05, t)) : from > to ? mix(from, to, smooth(0.5, 0.8, t)) : key === 'feed' || (narrow && key === 'tabs') ? mix(from, to, smooth(0.08, 0.4, t)) : mix(from, to, smooth(0.3, 0.62, t));
 		}
 		const controls: State['controls'] = {};
 		for (const key of Object.keys(CONTROLS) as Controls[]) {
@@ -231,11 +237,19 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 			controls[key] = from === to ? from : mix(from, to, from > to ? smooth(0, 0.25, t) : smooth(0.75, 1, t));
 		}
 		const rect = (p: Rect, q: Rect) => ({ x: mix(p.x, q.x, t), y: mix(p.y, q.y, t), w: mix(p.w, q.w, t), h: mix(p.h, q.h, t) });
+		const frame = rect(a.frame, b.frame); const video = { x: mix(a.video.x, b.video.x, t), y: mix(a.video.y, b.video.y, t), w: mix(a.video.w, b.video.w, t) };
+		if (clears && !b.layers.black) {
+			// The film takes its place on the empty screen before the next interface comes in around it. That interface is placed by the film, so it covers the screen from the start.
+			const placed = smooth(0.15, 0.45, t);
+			video.x = frame.x + frame.w * mix((a.video.x - a.frame.x) / a.frame.w, (b.video.x - b.frame.x) / b.frame.w, placed);
+			video.y = frame.y + frame.h * mix((a.video.y - a.frame.y) / a.frame.h, (b.video.y - b.frame.y) / b.frame.h, placed);
+			video.w = frame.w * mix(a.video.w / a.frame.w, b.video.w / b.frame.w, placed);
+		}
 		return {
-			video: { x: mix(a.video.x, b.video.x, t), y: mix(a.video.y, b.video.y, t), w: mix(a.video.w, b.video.w, t) },
+			video,
 			// Cropped only while the feed is there. Otherwise, the still picture under the film would show at its sides. A phone cuts them off with its own edges.
 			crop: mix(a.crop, b.crop, a.crop < b.crop ? (b.layers.phone ? smooth(0.95, 1, t) : smooth(0.35, 0.8, t)) : a.layers.phone ? smooth(0, 0.05, t) : smooth(0, 0.35, t)), radius: mix(a.radius, b.radius, t),
-			frame: rect(a.frame, b.frame), frameRadius: mix(a.frameRadius, b.frameRadius, t), bezel: mix(a.bezel, b.bezel, t),
+			frame, frameRadius: mix(a.frameRadius, b.frameRadius, t), bezel: mix(a.bezel, b.bezel, t),
 			show: a.show === b.show ? a.show : mix(a.show, b.show, a.show > b.show ? smooth(0, 0.5, t) : smooth(0.01, 0.06, t)), layers, controls,
 		};
 	}
@@ -450,11 +464,12 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		for (const element of [refs.bar, refs.aside, refs.stops]) element.style.translate = `0 ${low - H}px`;
 		/** 0 while a section is below the fold, 1 once it fills the stage. */
 		const entered = (id: string) => clamp((y - (scenes[id].top - H)) / H);
-		const early = (t: number) => clamp((t - 0.06) / 0.86);
+		/** Where the device changes sides, no text fits next to it on the way, so it is faster. */
+		const early = (from: string, to: string) => (!narrow && crosses(from, to) ? clamp((entered(to) - 0.04) / 0.6) : clamp((entered(to) - 0.06) / 0.86));
 		/** 0 when a scene fills the stage, 1 when the next one starts to come in. */
 		const held = (id: string) => clamp((y - scenes[id].top) / Math.max(1, scenes[id].height - H));
 		let state = S.hero;
-		order.slice(1).forEach((id, index) => { if (entered(id) > 0) state = between(S[order[index]], S[id], early(entered(id))); });
+		order.slice(1).forEach((id, index) => { if (entered(id) > 0) state = between(S[order[index]], S[id], early(order[index], id)); });
 		/** Comes in with its scene and is gone before the next one has settled. */
 		const amount = (id: string) => smooth(0.66, 0.94, entered(id)) * (1 - smooth(0.02, 0.26, entered(order[order.indexOf(id) + 1] ?? 'wall')));
 
@@ -546,10 +561,12 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 			// Text on the same side of the device scrolls through, so there is always something to read. Where the device changes
 			// sides, the old text makes way before it arrives. On phones, the text stays in place and changes there.
 			const next = sections[index + 1];
-			const comes = narrow ? smooth(0.42, 0.75, entered(id)) : crosses(order[index], id) ? smooth(0.48, 0.72, entered(id)) : smooth(0.15, 0.45, entered(id));
-			const goes = narrow ? smooth(0.05, 0.4, entered(next)) : crosses(id, next) ? smooth(0.14, 0.44, entered(next)) : smooth(0.45, 0.75, entered(next));
+			const comes = narrow ? smooth(0.42, 0.75, entered(id)) : crosses(order[index], id) ? smooth(0.46, 0.6, entered(id)) : smooth(0.15, 0.45, entered(id));
+			const goes = narrow ? smooth(0.05, 0.4, entered(next)) : next === 'wall' ? smooth(0.14, 0.44, entered(next)) : scenes[next].el === both ? smooth(0.38, 0.5, entered(next)) : crosses(id, next) ? smooth(0.09, 0.26, entered(next)) : smooth(0.45, 0.75, entered(next));
 			const show = comes * (1 - goes);
 			scenes[id].el.style.setProperty('--in', String(show));
+			// The text on the right waits for the one before it, not for the device.
+			if (scenes[id].el === both) scenes[id].el.style.setProperty('--in-second', narrow ? '' : String(smooth(0.48, 0.62, entered(id)) * (1 - goes)));
 			scenes[id].el.classList.toggle('is-off', !show);
 			mark(stops[index], entered(id) > 0.5 && entered(sections[index + 1]) <= 0.5);
 		});
@@ -587,7 +604,7 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 	/** Closes the mini player. The sections take its space, and what is in the middle of the screen stays there. */
 	function dismiss() {
 		const middle = innerHeight / 2;
-		const part = all('.wall .head, .wall__card, .reasons').find((element) => element.getBoundingClientRect().bottom > middle) ?? scenes.end.el;
+		const part = all('.wall .head, .wall__card, .reasons, .faq').find((element) => element.getBoundingClientRect().bottom > middle) ?? scenes.end.el;
 		const before = part.getBoundingClientRect(); const at = (middle - before.top) / before.height;
 		player.close(true);
 		// The next frame needs the new places of the sections.
@@ -641,8 +658,8 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 	/* The keyboard. The stage comes last in the document, but belongs behind the text of the section that is shown. */
 	const sections = [...root.querySelectorAll<HTMLElement>(':scope > section')];
 	const current = () => sections.findLast((section) => scrollY - top + layerTop >= section.offsetTop - H / 2) ?? sections[0];
-	const reachable = (scope: ParentNode) => [...scope.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input, [tabindex="0"]')]
-		.filter((element) => element.tabIndex >= 0 && element.getClientRects().length && getComputedStyle(element).visibility === 'visible' && !element.closest('[inert]'));
+	const reachable = (scope: ParentNode) => [...scope.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input, summary, [tabindex="0"]')]
+		.filter((element) => element.tabIndex >= 0 && element.getClientRects().length && getComputedStyle(element).visibility === 'visible' && !element.closest('[inert], details:not([open]) > :not(summary)'));
 	const settle = (section: HTMLElement) => {
 		const y = scrollY - top + layerTop; const last = section.offsetTop + travel(section.offsetHeight);
 		if (y < section.offsetTop || y > last) scrollTo({ top: clamp(y, section.offsetTop, last) + top - layerTop });
