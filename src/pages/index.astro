@@ -172,7 +172,7 @@ const structuredData = {
 				</div>
 				<a class="hero__stars" href="https://github.com/OpenTubeX/OpenTubeX" rel="noopener noreferrer"><Icon name="lucide:star" aria-hidden="true" />{stars ? <span><strong>{stars.toLocaleString('en-US')}</strong> stars on GitHub</span> : 'Open source on GitHub'}</a>
 			</div>
-			<figure class="still still--app"><AppShot name="watch" phone="phone-watch" sizes={sizes.still} alt="The watch page with the player, the video details and a playlist" /></figure>
+			<figure class="still still--app"><AppShot name="watch" phone="phone-watch" sizes={sizes.still} fetchpriority="high" alt="The watch page with the player, the video details and a playlist" /></figure>
 		</section>
 
 		<section class="scene scene--left" id="feed" data-scene="feed" aria-labelledby="feed-title" style="--len:1.25">
@@ -410,7 +410,7 @@ const structuredData = {
 	<p class="credit"><a href="https://studio.blender.org/projects/spring/" rel="noopener noreferrer">Spring</a> is an open movie by Blender Studio, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a>. This page plays a shortened cut of it. The other videos in the pictures are from the channels Blender and Blender Studio.</p>
 	<script slot="end" is:inline>
 		// Starts the pictures of the hero before the first layout. With a preload instead, Safari would load these lazy pictures twice.
-		document.querySelectorAll(matchMedia('(max-width: 860px)').matches ? '.is-live [data-shot-layer="phone"] img' : '.is-live :is(.back, [data-shot-layer="desktop"]) img').forEach(function (image) { image.loading = 'eager'; });
+		document.querySelectorAll('.home:not(.is-live) .hero .still img, .is-live ' + (matchMedia('(max-width: 860px)').matches ? '[data-shot-layer="phone"]' : ':is(.back, [data-shot-layer="desktop"])') + ' img').forEach(function (image) { image.loading = 'eager'; });
 	</script>
 </SignalLayout>
 
@@ -519,6 +519,15 @@ const structuredData = {
 	.wall p { margin: 0.4rem 0 1.5rem; color: var(--ink-soft); line-height: 1.4; }
 	.home .wall__card :global(picture) { margin-top: auto; }
 	.home .wall__card :global(img) { width: 100%; height: auto; }
+	/* On very wide screens, a row of two would be higher than the screen, so three cards share one. */
+	@media (min-width: 2200px) and (min-aspect-ratio: 11/5) {
+		.wall { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+		.wall .head { flex: 0 0 100%; margin-bottom: 2rem; }
+		.wall__row { display: contents; }
+		/* Ends the first row, with half of the gap on each side. */
+		.wall::after { content: ''; flex: 0 0 100%; order: 1; }
+		.wall__row:last-child .wall__card, .wall__row:nth-last-child(2) .wall__card:last-child { order: 2; }
+	}
 	@media (min-width: 861px) {
 		/* The right side stays free for the mini player until it is closed. When that changes sides, so does the free space. */
 		.is-live:not(.is-closed) :is(.wall, .reasons) { padding-right: calc(320px + 1.5rem + 2.5rem); translate: var(--shift, 0) 0; transition: translate 0.45s var(--ease); }
@@ -534,7 +543,8 @@ const structuredData = {
 	.reasons li a { white-space: nowrap; }
 	@container (min-width: 56rem) {
 		.reasons > * { max-width: none; }
-		.reasons ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3.5rem); }
+		/* The gap leaves enough room for the longest heading. */
+		.reasons ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: min(50cqi - 26.5rem, 3.5rem); }
 		.reasons li { display: block; padding-bottom: 0; }
 		.reasons li:last-child { border-bottom: 0; }
 		.reasons h3 { margin: 0.9rem 0 0.5rem; }

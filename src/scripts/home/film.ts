@@ -587,9 +587,11 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 	/** Closes the mini player. The sections take its space, and what is in the middle of the screen stays there. */
 	function dismiss() {
 		const middle = innerHeight / 2;
-		const part = all('.wall .head, .wall__row, .reasons').find((element) => element.getBoundingClientRect().bottom > middle) ?? scenes.end.el;
+		const part = all('.wall .head, .wall__card, .reasons').find((element) => element.getBoundingClientRect().bottom > middle) ?? scenes.end.el;
 		const before = part.getBoundingClientRect(); const at = (middle - before.top) / before.height;
 		player.close(true);
+		// The next frame needs the new places of the sections.
+		measure();
 		const after = part.getBoundingClientRect();
 		scrollBy({ top: after.top + at * after.height - middle, behavior: 'instant' });
 		rest();
