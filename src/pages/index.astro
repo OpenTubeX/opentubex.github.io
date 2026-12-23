@@ -30,13 +30,13 @@ const stops = [
 	{ id: 'downloads', label: 'Downloads' },
 	{ id: 'sync', label: 'Sync' },
 ];
-/** The app window goes through these while the film plays on. */
+/** The app window goes through these while the film plays on. The colors are the app's: cards, text, main color and secondary color. */
 const themes = [
-	{ id: 'nordic', name: 'Nordic', background: '#2e3440', accent: '#f44336' },
-	{ id: 'rose-pine-dawn', name: 'Rosé Pine Dawn', background: '#fffaf3', accent: '#925063' },
-	{ id: 'catppuccin-mocha', name: 'Catppuccin Mocha', background: '#181825', accent: '#f44336' },
-	{ id: 'solarized-light', name: 'Solarized Light', background: '#eee8d5', accent: '#f44336' },
-	{ id: 'everforest-dark', name: 'Everforest Dark', background: '#232a2e', accent: '#f44336' },
+	{ id: 'nordic', name: 'Nordic', colors: ['#2e3440', '#eee', '#f44336', '#2196f3'] },
+	{ id: 'rose-pine-dawn', name: 'Rosé Pine Dawn', colors: ['#fffaf3', '#464261', '#925063', '#286983'] },
+	{ id: 'catppuccin-mocha', name: 'Catppuccin Mocha', colors: ['#181825', '#cdd6f4', '#f44336', '#2196f3'] },
+	{ id: 'solarized-light', name: 'Solarized Light', colors: ['#eee8d5', '#002b36', '#f44336', '#2196f3'] },
+	{ id: 'everforest-dark', name: 'Everforest Dark', colors: ['#232a2e', '#d3c6aa', '#f44336', '#2196f3'] },
 ];
 /** Example SponsorBlock segments, in seconds of the film on this page. `name` is what the app's notice calls them. */
 const parts = [
@@ -65,6 +65,13 @@ const reasons = [
 	{ icon: 'lucide:lock-keyhole', title: 'End-to-end encrypted sync', body: 'OpenTubeX encrypts selected library data before syncing it. Only you hold the key. The sync server is open source and self-hostable.', href: 'https://github.com/OpenTubeX/sync-server', link: 'See the code', about: 'of the sync server' },
 	{ icon: 'lucide:eye-off', title: 'Private by default', body: 'OpenTubeX does not profile you. No analytics, no fingerprinting, no silent telemetry.', href: '/privacy/', link: 'Read more', about: 'about privacy' },
 	{ icon: 'lucide:code-xml', title: 'Open source, auditable', body: 'Inspect the code, fork it, and verify the claims for yourself.', href: 'https://github.com/OpenTubeX/OpenTubeX', link: 'See the code', about: 'of OpenTubeX' },
+];
+const questions = [
+	{ question: 'Do I need a Google account?', answer: 'No. Your subscriptions, playlists and history are saved on your device. You can sign in to YouTube if you want to, for example to watch age-restricted videos.', href: '/docs/getting-started/', about: 'about subscriptions and playlists' },
+	{ question: 'Is it free?', answer: 'Yes. OpenTubeX is open source and shows no ads. If you like it, you can donate.', href: '/donate/', link: 'Donate' },
+	{ question: 'Can I bring my subscriptions and playlists?', answer: 'Yes. Import the archive you get from Google Takeout, with your subscriptions, playlists and history. Exports from other apps work, too.', href: '/docs/importing/', about: 'about importing' },
+	{ question: 'Does it work on iPhone and iPad?', answer: 'Yes, but the app is experimental and not in the App Store. You install it with a tool such as SideStore, which signs it with your Apple Account. With a free account, you have to renew that every seven days.', href: '/docs/installing/#ios--ipados-experimental', about: 'about installing on iPhone and iPad' },
+	{ question: 'What does beta mean?', answer: 'OpenTubeX works well for most people, but it still has bugs and missing features. The changelog lists what each version adds and fixes.', href: '/changelog/', link: 'See the changelog' },
 ];
 /** The color above each picture of the phone app, where the phone has its status bar. */
 async function statusBar(name: string) {
@@ -229,7 +236,7 @@ const structuredData = {
 					<h2 id="themes-title">Make it look like yours</h2>
 					<p>Pick one of 40+ themes, install one from the community, or mix your own colors. With Ambient Mode, the video lights up the whole app.</p>
 					<ol class="swatches" data-swatches>
-						{themes.map(({ name, background, accent }) => <li><span class="swatch" data-button style={`--bg:${background};--accent-color:${accent}`}><i aria-hidden="true"></i>{name}</span></li>)}
+						{themes.map(({ name, colors: [card, text, main, secondary] }) => <li><span class="swatch" data-button style={`--card:${card};--text:${text};--main:${main};--secondary:${secondary}`}><i aria-hidden="true"></i>{name}</span></li>)}
 						<li data-ambient><span class="swatch swatch--ambient" data-button><i aria-hidden="true"></i>Ambient Mode</span></li>
 					</ol>
 					<div class="strength try">
@@ -333,6 +340,23 @@ const structuredData = {
 					</li>
 				))}
 			</ul>
+		</section>
+
+		<section class="faq" id="faq" aria-labelledby="faq-title">
+			<div class="faq__columns">
+				<div class="head">
+					<h2 id="faq-title">Common questions</h2>
+					<a class="btn btn--ghost" href="/docs/"><Icon name="lucide:book-open" aria-hidden="true" />Read the docs</a>
+				</div>
+				<div>
+					{questions.map(({ question, answer, href, link = 'Read more', about }) => (
+						<details>
+							<summary><h3>{question}</h3><Icon name="lucide:chevron-down" aria-hidden="true" /></summary>
+							<p>{answer} <a href={href}>{link}{about && <span class="sr-only"> {about}</span>}</a></p>
+						</details>
+					))}
+				</div>
+			</div>
 		</section>
 
 		<section class="end" id="download" data-scene="end" aria-labelledby="end-title">
@@ -485,7 +509,7 @@ const structuredData = {
 	.swatches { list-style: none; display: grid; gap: 0.35rem; margin-top: 1.5rem; }
 	.swatch { display: flex; align-items: center; gap: 0.75rem; width: 100%; padding: 0.3rem 0; color: var(--slate); transition: color 0.2s; }
 	.swatch:hover { color: var(--ink); }
-	.swatches i { flex: none; width: 2.4rem; height: 1.5rem; border-radius: 0.35rem; background: linear-gradient(90deg, var(--bg) 62%, var(--accent-color) 62%); box-shadow: 0 0 0 1px var(--ghost-border); transition: box-shadow 0.2s; }
+	.swatches i { flex: none; width: 2.4rem; height: 1.5rem; border-radius: 0.35rem; background: linear-gradient(90deg, var(--card) 40%, var(--text) 40% 70%, #0000 70%), linear-gradient(var(--main) 50%, var(--secondary) 50%); box-shadow: 0 0 0 1px var(--ghost-border); transition: box-shadow 0.2s; }
 	.swatches .swatch--ambient i { background: linear-gradient(100deg, #14323c, #b4532a 55%, #f0a04b); }
 	.swatches .is-on .swatch { color: var(--ink); } .swatches .is-on i { box-shadow: 0 0 0 2px var(--mist), 0 0 0 4px var(--accent); }
 	.home:not(.is-live) .try { display: none; }
@@ -506,7 +530,7 @@ const structuredData = {
 	.scene--phone .copy { align-self: end; }
 	.scene--phone .copy--second { grid-column: 1; align-self: start; }
 
-	.wall, .reasons { position: relative; z-index: 1; padding-inline: var(--edge); }
+	.wall, .reasons, .faq { position: relative; z-index: 1; padding-inline: var(--edge); }
 	.wall { padding-top: clamp(4rem, 12svh, 8rem); }
 	.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; }
 	.wall h2 { max-width: 15em; }
@@ -530,7 +554,7 @@ const structuredData = {
 	}
 	@media (min-width: 861px) {
 		/* The right side stays free for the mini player until it is closed. When that changes sides, so does the free space. */
-		.is-live:not(.is-closed) :is(.wall, .reasons) { padding-right: calc(320px + 1.5rem + 2.5rem); translate: var(--shift, 0) 0; transition: translate 0.45s var(--ease); }
+		.is-live:not(.is-closed) :is(.wall, .reasons, .faq) { padding-right: calc(320px + 1.5rem + 2.5rem); translate: var(--shift, 0) 0; transition: translate 0.45s var(--ease); }
 	}
 	.reasons { container-type: inline-size; padding-block: clamp(4rem, 12svh, 7rem) 3rem; }
 	.reasons > * { max-width: 52rem; }
@@ -549,6 +573,24 @@ const structuredData = {
 		.reasons li:last-child { border-bottom: 0; }
 		.reasons h3 { margin: 0.9rem 0 0.5rem; }
 		.reasons li p { max-width: 34em; }
+	}
+
+	.faq { container-type: inline-size; padding-block: clamp(2rem, 7svh, 4rem) 3rem; }
+	.faq__columns { display: grid; gap: 2.2rem; max-width: 52rem; }
+	.faq details { border-top: 1px solid var(--line); }
+	.faq details:last-child { border-bottom: 1px solid var(--line); }
+	.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; cursor: pointer; list-style: none; }
+	.faq summary::-webkit-details-marker { display: none; }
+	.faq h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.025em; }
+	.faq summary:hover h3 { color: var(--accent-deep); }
+	.faq summary:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; border-radius: 0.3rem; }
+	.faq summary svg { flex: none; width: 1.25rem; height: 1.25rem; color: var(--slate); transition: rotate 0.2s var(--ease); }
+	.faq [open] summary svg { rotate: 180deg; }
+	.faq p { max-width: 40em; padding-bottom: 1.5rem; color: var(--ink-soft); line-height: 1.55; text-wrap: pretty; }
+	.faq p a { white-space: nowrap; }
+	@container (min-width: 56rem) {
+		.faq__columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(1.5rem, 3vw, 3.5rem); max-width: none; }
+		.faq .head { display: grid; align-content: start; justify-items: start; }
 	}
 
 	.end { position: relative; z-index: 2; }
@@ -681,7 +723,11 @@ const structuredData = {
 	.is-live .copy { position: absolute; left: var(--edge); top: 46%; width: min(25vw, 28rem); transform: translateY(-50%); opacity: var(--in, 1); }
 	.is-live .scene:not(.is-off) .copy > * { pointer-events: auto; }
 	.is-live .scene--right .copy { left: auto; right: var(--edge); }
-	.is-live .copy--second { left: auto; right: var(--edge); }
+	.is-live .copy--second { left: auto; right: var(--edge); opacity: var(--in-second, var(--in, 1)); }
+	/* Where the device changes sides, the text is pinned from before its section comes in. It appears in place as soon as the device is gone, and doesn't pass the links to the scenes. */
+	@media (min-width: 861px) {
+		.is-live :is(#sponsorblock, #sync) .rail { position: absolute; inset: calc(var(--h) * -1) 0 0; height: auto; }
+	}
 	.is-live .end { height: calc(var(--h) * 1.45); }
 	.is-live .end .pin { position: sticky; top: var(--nav-h); min-height: var(--h); display: grid; align-items: center; padding: 1.5rem var(--edge); }
 	.is-live .end__copy { width: min(34vw, 30rem); }
@@ -756,6 +802,7 @@ const structuredData = {
 		.is-live .strength { margin-top: 0.6rem; }
 	}
 	@media (min-width: 861px) and (max-height: 640px) {
+		.is-live .stops { bottom: calc(0.5rem + var(--spare)); }
 		.is-live .scene--dark .copy > p { display: none; }
 	}
 	@media (max-width: 340px) {
