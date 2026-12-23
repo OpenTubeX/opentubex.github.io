@@ -691,14 +691,15 @@ Show dislike count using [Return YouTube Dislike](https://returnyoutubedislike.c
 
 <!-- summary: Follow Twitch, SoundCloud, PeerTube and more next to your YouTube subscriptions. -->
 
-Follow channels on Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion and
-Bilibili, and conferences on media.ccc.de, without an account. Their uploads
-and live streams appear in a Platforms tab on the Subscriptions page and in the
-New feed, their channels and playlists open in the app, and search covers these
-platforms. The Channels page lists followed channels next to your YouTube
+Follow channels on Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion,
+Bilibili and Kick, and conferences on media.ccc.de, without an account. Their
+uploads and live streams appear in a Platforms tab on the Subscriptions page and
+in the New feed, their channels and playlists open in the app, and search covers
+these platforms. The Channels page lists followed channels next to your YouTube
 subscriptions; paste a channel's address into its search field to follow it.
-You can get a notification when a Twitch channel goes live. Following other
-platforms needs yt-dlp, so the web app and OpenTubeX Lite stay YouTube-only.
+You can get a notification when a Twitch or Kick channel goes live. Following
+other platforms needs yt-dlp, so the web app and OpenTubeX Lite stay
+YouTube-only.
 
 Choose the platforms you use in the new-user tutorial or with **Platforms you
 use** in General settings. The others disappear from search, the Channels page
