@@ -1,0 +1,712 @@
+/**
+ * The film on the homepage never stops while everything around it changes. This script computes where the film is
+ * for the current scroll position, then places every device so that its video area lies exactly under the film.
+ * Without it, the sections show still captures instead, see index.ts.
+ */
+import positions from '../../assets/home/positions.json';
+import { detectOS } from '../../lib/detect-os';
+import { createGlow } from './glow';
+import { clamp, ease, mix, smooth } from './math';
+import { createPalette } from './palette';
+import { createPlayer } from './player';
+
+const AR = 1280 / 536;
+const BASE = 1000;
+/**
+ * Where the film goes in a capture. The app measured the place of its own video there, whose shape may differ. The film
+ * covers that place, and `crop` is the share it loses at each side. The captures and positions.json come from
+ * `pnpm run screenshots:homepage` in the app's repository.
+ */
+function hole({ window: [w, h], video: [x, y, width, height] }: { window: number[]; video: number[] }, scale = 1) {
+	const video = Math.max(width, height * AR);
+	return {
+		w: w * scale, h: h * scale, x: (x + (width - video) / 2) * scale, y: (y + (height - video / AR) / 2) * scale,
+		video: video * scale, crop: (1 - width / video) / 2,
+	};
+}
+const HOLES = {
+	// Drawn larger, so it stays sharp.
+	tv: hole(positions['tv-feed'], 2),
+	desktop: hole(positions.watch), phone: hole(positions['phone-watch']), night: hole(positions.ambient),
+	themes: hole(positions.theme), tabs: hole(positions.tabs), mini: hole(positions.mini),
+};
+type Name = keyof typeof HOLES;
+type Device = 'tv' | 'desktop' | 'phone';
+/** The player controls and how wide the film is in them, in the app's CSS pixels. */
+const CONTROLS = { player: 930.65625, compact: 412, phone: 231.75 * AR, mini: 360, card: 216 * AR };
+type Controls = keyof typeof CONTROLS;
+type Rect = { x: number; y: number; w: number; h: number };
+interface State {
+	video: { x: number; y: number; w: number }; crop: number; radius: number;
+	frame: Rect; frameRadius: number; bezel: number; show: number;
+	layers: Partial<Record<Name | 'black' | 'stand' | 'window' | 'bar' | 'lift', number>>;
+	controls: Partial<Record<Controls, number>>;
+	/** Offset of the mini window once it scrolls away and the film stays. */
+	loose?: Rect;
+}
+
+/** Starts the moving version of the homepage. */
+export function startStage(root: HTMLElement) {
+	const $ = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+	const layer = $('[data-layer]');
+	const film = $('[data-film]');
+	const all = (selector: string) => [...root.querySelectorAll<HTMLElement>(selector)];
+	let live = true;
+	/** The same limit as in the styles. A scroll bar makes the page narrower than the window. */
+	const phone = matchMedia('(max-width: 860px)');
+
+	// Without the stage, these are plain text.
+	for (const text of all('[data-button]')) {
+		const button = document.createElement('button');
+		button.type = 'button';
+		for (const { name, value } of text.attributes) button.setAttribute(name, value);
+		button.append(...text.childNodes);
+		text.replaceWith(button);
+	}
+
+	/** How far each feature has come in, 0 to 1. */
+	const fx = { seek: 0, menu: 0, ambient: 0, palette: 0, off: 0 };
+	const player = createPlayer(root, () => schedule());
+	const { video } = player;
+
+	/* Geometry */
+	/** The film's rectangle for a capture shown at x, y with the given width. */
+	const inside = (name: Name, x: number, y: number, width: number) => {
+		const hole = HOLES[name]; const s = width / hole.w;
+		return { x: x + hole.x * s, y: y + hole.y * s, w: hole.video * s };
+	};
+	const windowState = (name: 'desktop' | 'mini', x: number, y: number, w: number): State => ({
+		video: inside(name, x, y, w), crop: 0, radius: (name === 'mini' ? 10 : 12) * (w / 1440),
+		frame: { x, y, w, h: (w * 900) / 1440 }, frameRadius: 10, bezel: 1, show: 1, layers: { [name]: 1, window: 1, lift: name === 'mini' ? 1 : 0 },
+		controls: { [name === 'mini' ? 'mini' : narrow ? 'compact' : 'player']: 1 },
+	});
+	/** A camera on the watch page: `frame` shows the part of the window that starts at `cx`, `cy` and is `wide` pixels wide. */
+	const camera = (names: Name[], frame: Rect, cx: number, cy: number, wide: number): State => {
+		const k = frame.w / wide; const hole = HOLES.desktop;
+		return {
+			video: { x: frame.x + (hole.x - cx) * k, y: frame.y + (hole.y - cy) * k, w: hole.video * k }, crop: 0, radius: 12 * k,
+			frame, frameRadius: 10, bezel: 1, show: 1, layers: { ...Object.fromEntries(names.map((name) => [name, 1])), window: 1 },
+			// The app's desktop controls would be tiny in a window on a phone.
+			controls: { [narrow ? 'compact' : 'player']: 1 },
+		};
+	};
+	const phoneState = (cx: number, y: number, h: number): State => {
+		const s = h / (892 + 30); const w = 412 * s;
+		return {
+			video: inside('phone', cx - w / 2, y + 30 * s, w), crop: HOLES.phone.crop, radius: 0,
+			frame: { x: cx - w / 2, y, w, h }, frameRadius: 40 * s, bezel: Math.max(5, 10 * s), show: 1, layers: { phone: 1 }, controls: { phone: 1 },
+		};
+	};
+	const tvState = (cx: number, cy: number, w: number, feed: boolean): State => {
+		const h = (w * 9) / 16; const x = cx - w / 2; const y = cy - h / 2;
+		return {
+			video: feed ? inside('tv', x, y, w) : { x, y: y + (h - w / AR) / 2, w },
+			crop: feed ? HOLES.tv.crop : 0, radius: feed ? 16 * (w / 1920) : 0,
+			frame: { x, y, w, h }, frameRadius: 4, bezel: Math.max(5, w * 0.011), show: 1,
+			layers: { black: 1, tv: feed ? 1 : 0, stand: 1 }, controls: { [feed ? 'card' : narrow ? 'compact' : 'player']: 1 },
+		};
+	};
+
+	/** The size of the stage while a phone shows its address bar, and the full height of the layer without it. */
+	let W = 0; let H = 0; let full = 0; let top = 0; let length = 0;
+	/** The lower edge of the screen. It moves with the address bar. */
+	let low = 0;
+	let narrow = false; let docks = true;
+	let device: Device = 'desktop';
+	let scenes: Record<string, { el: HTMLElement; top: number; height: number }> = {};
+	let S: Record<string, State> = {};
+
+	function dock(kind: Device): State {
+		const cx = narrow ? W / 2 : W - Math.max(20, W * 0.06) - Math.min(W * 0.48, 1000) / 2; const cy = narrow ? H * 0.2 : H * 0.48;
+		const maxW = narrow ? W - 40 : Math.min(W * 0.48, 1000); const maxH = narrow ? dockHeight : H * 0.78;
+		if (kind === 'phone') { const h = Math.min(maxH, 860); return phoneState(cx, narrow ? 18 : cy - h / 2, narrow ? maxH - 8 : h); }
+		if (kind === 'tv') { const w = Math.min(maxW, (maxH * 0.86 * 16) / 9); return tvState(cx, narrow ? 18 + (w * 9) / 32 : cy, w, player.state.closed); }
+		const w = Math.min(maxW, maxH * 1.6);
+		return windowState('desktop', cx - w / 2, narrow ? 14 : cy - (w * 0.625) / 2, w);
+	}
+	let dockHeight = 0;
+
+	/** The mini player in the corner of the page. It docks to one side, like in the app, and can be dragged and resized. */
+	const mini = { left: false, bottom: 24, width: 320, moved: false, grab: undefined as { x: number; y: number } | undefined, glide: { x: 0, y: 0, start: -1e9 } };
+	const GAP = 24;
+	/** Free space at the sides of the page. */
+	let margin = 0;
+	/** Goes a little too far before it settles. */
+	const bounce = (t: number) => 1 + 2.70158 * (t - 1) ** 3 + 1.70158 * (t - 1) ** 2;
+	function corner(): State {
+		if (narrow) {
+			const { video, frame } = S.corner; const down = low - H;
+			return { ...S.corner, video: { ...video, y: video.y + down }, frame: { ...frame, y: frame.y + down } };
+		}
+		const w = mini.width; const h = w / AR;
+		const rest = { x: mini.left ? GAP : W - GAP - w, y: low - clamp(mini.bottom, GAP, low - GAP - h) - h };
+		const t = bounce(clamp((performance.now() - mini.glide.start) / 380));
+		const { x, y } = mini.grab ?? { x: mix(mini.glide.x, rest.x, t), y: mix(mini.glide.y, rest.y, clamp(t)) };
+		return { video: { x, y, w }, crop: 0, radius: (10 * w) / CONTROLS.mini, frame: { x, y, w, h }, frameRadius: 9, bezel: 0, show: 0, layers: { lift: 1 }, controls: { mini: 1 } };
+	}
+	/** The feed behind the window in the hero: how wide it is and how much of it is visible above, relative to the window. Its first row of videos stays uncovered. */
+	const [, firstRow, , rowHeight] = positions.feed.video;
+	const BACK = { width: 0.94, shown: (0.94 * (firstRow + rowHeight + 16)) / 1440 };
+	/** The player and the details below it, without the playlist next to them. */
+	const column = { top: HOLES.desktop.y - HOLES.desktop.x, width: HOLES.desktop.video + 2 * HOLES.desktop.x };
+	/** The film stays in one window for several features. Only the camera moves. */
+	const windows = (frame: Rect, whole: number, tabs: number) => ({
+		sponsorblock: camera(['desktop'], frame, 0, column.top, column.width), menu: camera(['desktop'], frame, 0, column.top, column.width),
+		ambient: camera(['desktop', 'night'], frame, 0, 0, whole), themes: camera(['desktop', 'themes'], frame, 0, 0, whole),
+		tabs: camera(['tabs'], frame, 0, 0, tabs),
+	});
+	const order = ['hero', ...[...root.querySelectorAll<HTMLElement>('.scene')].map(({ id }) => id)];
+
+	function measure() {
+		W = layer.clientWidth; full = layer.clientHeight; H = full + parseFloat(getComputedStyle(layer).marginBottom); top = root.offsetTop; length = root.offsetHeight; narrow = phone.matches;
+		for (const [name, element] of Object.entries(pops)) sizes[name] = { w: element.offsetWidth, h: element.offsetHeight };
+		const end = $('.end');
+		dockHeight = H - $('[data-end-copy]').offsetHeight - 52;
+		docks = !narrow || dockHeight > 130;
+		end.classList.toggle('has-dock', docks);
+		scenes = Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-scene]')].map((el) => [el.dataset.scene!, { el, top: el.offsetTop, height: el.offsetHeight }]));
+
+		if (narrow) {
+			const copy = $('.hero__copy'); const heroH = (Math.min(W * 0.78, 340) * 922) / 412;
+			const tvW = Math.min(W - 40, H * 0.36 * (16 / 9)); const tvY = 26 + (tvW * 9) / 32;
+			/** The height that the text of a scene leaves for the device above it. */
+			const room = (id: string) => {
+				const texts = [...scenes[id].el.querySelectorAll('.copy')].map((copy) => copy.getBoundingClientRect());
+				return Math.max(200, H - (texts.at(-1)!.bottom - texts[0].top) - 60);
+			};
+			const phoneH = Math.min(H * 0.47, room('phone'));
+			const miniW = Math.min(W * 1.45, H * 0.5 * 1.6);
+			const frame = { x: 13, y: 20, w: W - 26, h: Math.min(H * 0.46, (W - 26) * 0.92, ...['sponsorblock', 'menu', 'ambient', 'themes', 'tabs'].map(room)) };
+			const whole = Math.min(1440, (900 * frame.w) / frame.h);
+			S = {
+				// The phone rises from the lower edge of the screen.
+				hero: phoneState(W / 2, copy.offsetTop + copy.offsetHeight + 28, heroH), feed: tvState(W / 2, tvY, tvW, true),
+				// Close to the tabs, but with the whole player.
+				...windows(frame, whole, Math.max(640, (520 * frame.w) / frame.h)),
+				phone: phoneState(W / 2, 20, phoneH),
+				mini: windowState('mini', Math.min(W - 18 - miniW, (W - miniW) / 2), 22, miniW),
+				corner: { video: { x: 10, y: H - 32 - 80 / AR / 2, w: 80 }, crop: 0, radius: 0, frame: { x: 10, y: H - 54, w: 80, h: 45 }, frameRadius: 4, bezel: 0, show: 0, layers: { bar: 1 }, controls: {} },
+			};
+			root.style.setProperty('--copy-top', '0px');
+			const below = (state: State) => `${Math.round(state.frame.y + state.frame.h + (state.layers.stand ? state.frame.w * 0.09 : 0) + 26)}px`;
+			for (const id of order.slice(1)) scenes[id].el.style.setProperty('--copy-top', below(S[id]));
+		} else {
+			const edge = margin = Math.max(20, W * 0.06);
+			const tvW = Math.min(W * 0.59, (H * 0.7 * 16) / 9, 1240); const tvX = W - edge - tvW / 2;
+			const winW = Math.min(W * 0.6, H * 0.78 * 1.6, 1280);
+			const bigW = Math.min(W * 0.655, H * 0.8 * 1.6, 1440);
+			// Between the two columns of text.
+			const free = W - 2 * (edge + Math.min(W * 0.25, 448)) - 56;
+			const phoneH = Math.min(H * 0.86, 940, (free * 922) / 412);
+			mini.width = Math.min(mini.width, 320 + margin * 0.8);
+			const heroW = Math.min(W * 0.54, H * 0.93, 1280);
+			S = {
+				hero: windowState('desktop', W - edge * 0.6 - heroW, H / 2 + heroW * (BACK.shown / 2 - 0.3125), heroW), feed: tvState(tvX, H * 0.46, tvW, true), ...windows({ x: (W - edge - Math.min(W * 0.25, 448) - bigW) * 0.4, y: H * 0.47 - bigW * 0.3125, w: bigW, h: bigW * 0.625 }, 1440, column.width),
+				phone: phoneState(W * 0.5, H * 0.47 - phoneH / 2, phoneH),
+				mini: windowState('mini', W - edge - winW, H * 0.47 - winW * 0.3125, winW),
+			};
+		}
+	}
+
+	function between(a: State, b: State, raw: number): State {
+		if (raw <= 0) return a;
+		if (raw >= 1) return b;
+		const t = ease(raw);
+		const layers: State['layers'] = {};
+		for (const key of new Set([...Object.keys(a.layers), ...Object.keys(b.layers)]) as Set<keyof State['layers']>) {
+			const from = a.layers[key] ?? 0; const to = b.layers[key] ?? 0;
+			// The new screen fades in over the old one, which stays until it is covered. The feed is larger than its frame from the start, so it can come first. A device that grows out of the mini player shows its screen at once.
+			// On the way to the TV, only the film stays on, on a black screen, until the feed appears around it.
+			layers[key] = !a.show && from < to ? to : b.layers.tv && from !== to ? mix(from, to, { black: smooth(0, 0.03, t), tv: smooth(0.42, 0.7, t), stand: smooth(0.25, 0.5, t) }[key as string] ?? smooth(0.03, 0.25, t)) : key === 'bar' ? mix(from, to, smooth(0, 0.05, t)) : from > to ? mix(from, to, smooth(0.5, 0.8, t)) : key === 'mini' ? mix(from, to, smooth(0.08, 0.4, t)) : mix(from, to, smooth(0.3, 0.62, t));
+		}
+		const controls: State['controls'] = {};
+		for (const key of Object.keys(CONTROLS) as Controls[]) {
+			const from = a.controls[key] ?? 0; const to = b.controls[key] ?? 0;
+			controls[key] = from === to ? from : mix(from, to, from > to ? smooth(0, 0.25, t) : smooth(0.75, 1, t));
+		}
+		const rect = (p: Rect, q: Rect) => ({ x: mix(p.x, q.x, t), y: mix(p.y, q.y, t), w: mix(p.w, q.w, t), h: mix(p.h, q.h, t) });
+		return {
+			video: { x: mix(a.video.x, b.video.x, t), y: mix(a.video.y, b.video.y, t), w: mix(a.video.w, b.video.w, t) },
+			// Cropped only while the feed is there. Otherwise, the still picture under the film would show at its sides. A phone cuts them off with its own edges.
+			crop: mix(a.crop, b.crop, a.crop < b.crop ? (b.layers.phone ? smooth(0.95, 1, t) : smooth(0.35, 0.8, t)) : a.layers.phone ? smooth(0, 0.05, t) : smooth(0, 0.35, t)), radius: mix(a.radius, b.radius, t),
+			frame: rect(a.frame, b.frame), frameRadius: mix(a.frameRadius, b.frameRadius, t), bezel: mix(a.bezel, b.bezel, t),
+			show: a.show === b.show ? a.show : mix(a.show, b.show, a.show > b.show ? smooth(0, 0.5, t) : smooth(0.01, 0.06, t)), layers, controls,
+		};
+	}
+
+	const refs = {
+		chassis: $('[data-chassis]'), bezel: $('[data-bezel]'), stand: root.querySelector<SVGElement>('[data-stand]')!, screen: $('[data-screen]'), black: $('[data-black]'),
+		room: $('[data-room]'), dim: $('[data-dim]'), off: $('[data-off]'), filmOff: $('[data-film-off]'), listening: $('[data-listening]'),
+		glow: $('[data-glow]'), halo: $('[data-halo]'), power: $('[data-power-key]'), powerLabel: $('[data-power] span'), back: $('[data-back]'), bar: $('[data-bar]'), lift: $('[data-lift]'), cardToggle: $('[data-card-toggle]'), aside: $('[data-aside]'), stops: $('[data-stops]'),
+	};
+	const shots = Object.fromEntries((Object.keys(HOLES) as Name[]).map((name) => [name, $(`[data-shot-layer="${name}"]`)])) as Record<Name, HTMLElement>;
+
+	const controls = Object.fromEntries((Object.keys(CONTROLS) as Controls[]).map((name) => [name, $(`[data-chrome="${name}"]`)])) as Record<Controls, HTMLElement>;
+	const pops = Object.fromEntries(['notice', 'menu', 'palette'].map((name) => [name, $(`[data-pop="${name}"]`)]));
+	const sizes: Record<string, { w: number; h: number }> = {};
+	const themeShots = all('[data-theme-shot]');
+	const swatches = all('[data-swatches] li');
+	const stops = all('[data-stop]');
+	/** The screens load one after the other, or as soon as they are needed. */
+	const need = (name: Name) => shots[name].classList.add('is-loaded');
+	/** Since when a screen that isn't loaded yet has been on the stage. Those that only fly by can wait. */
+	const waiting: Partial<Record<Name, number>> = {};
+	function want(name: Name) {
+		if (shots[name].classList.contains('is-loaded')) return;
+		waiting[name] ??= performance.now();
+		if (performance.now() - waiting[name] > 200) need(name); else setTimeout(schedule, 220);
+	}
+	/** Marks the current one of several, for the eyes and for screen readers. */
+	function mark(element: HTMLElement, on: boolean, target = element) {
+		if (element.classList.contains('is-on') === on) return;
+		element.classList.toggle('is-on', on);
+		if (on) target.setAttribute('aria-current', 'true'); else target.removeAttribute('aria-current');
+	}
+
+	const light = createGlow(video, $<HTMLCanvasElement>('[data-glow]'), $<HTMLCanvasElement>('[data-halo]'));
+	let lit = 0; let shining = false;
+	/** Frames drawn since the film was paused. It takes a few until the light has settled. */
+	let settled = 0;
+	function shine(now: number) {
+		if (!fx.ambient || !player.state.visible) { shining = false; lit = 0; return; }
+		if (now - lit > 95 && video.readyState > 1) { light.draw(!lit); lit = now; settled = video.paused ? settled + 1 : 0; }
+		if (video.paused && (settled > 16 || video.readyState < 2)) { shining = false; return; }
+		requestAnimationFrame(shine);
+	}
+	function glow() {
+		if (shining || !fx.ambient) return;
+		shining = true;
+		requestAnimationFrame(shine);
+	}
+	for (const type of ['play', 'seeked', 'loadeddata']) video.addEventListener(type, () => { settled = 0; glow(); });
+	const strength = $<HTMLInputElement>('[data-strength]');
+	function setStrength(value: number) {
+		strength.value = String(value); light.strength = value / 100;
+		strength.style.setProperty('--at', String(value / 100));
+		strength.ariaValueText = $('[data-strength-value]').textContent = `${value}%`;
+		settled = 0;
+		glow();
+	}
+	strength.addEventListener('input', () => setStrength(Number(strength.value)));
+
+	/** Shows a part of the interface that is drawn in the app's pixels, `width` pixels wide on the page. */
+	function place(name: string, amount: number, x: number, y: number, width: number, from = 0.92) {
+		const element = pops[name];
+		element.style.opacity = String(amount);
+		element.style.visibility = amount ? 'inherit' : 'hidden';
+		element.classList.toggle('is-open', amount > 0.6);
+		element.style.transform = `translate(${x}px, ${y + (1 - amount) * 18}px) scale(${(width / sizes[name].w) * mix(from, 1, amount)})`;
+	}
+
+	function render(state: State) {
+		const { video: v, frame: f, layers } = state;
+		const s = v.w / BASE;
+		film.style.transform = `translate(${v.x}px, ${v.y}px) scale(${s})`;
+		// The film never leaves its window, except on the way to the corner.
+		const held = !state.loose && state.show > 0; const height = v.w / AR; const side = state.crop * v.w;
+		const cut = held
+			? { top: f.y - v.y, right: Math.max(side, v.x + v.w - f.x - f.w), bottom: v.y + height - f.y - f.h, left: Math.max(side, f.x - v.x) }
+			: { top: 0, right: side, bottom: 0, left: side };
+		const clip = (scale: number, round: number) => `inset(${[cut.top, cut.right, cut.bottom, cut.left].map((value) => (value < 0.6 ? '0' : `${value / scale}px`)).join(' ')} round ${round / scale}px)`;
+		film.style.clipPath = clip(s, state.radius);
+		// Nothing of the player stays on a screen that is off.
+		refs.filmOff.style.opacity = String(fx.off);
+		video.style.scale = String(mix(1, player.state.zoom, fx.menu));
+		film.style.visibility = player.state.closed || fx.off === 1 ? 'hidden' : 'inherit';
+		// In the bar of the phone app, it is part of the link behind it.
+		video.style.pointerEvents = fx.off > 0.5 || (layers.bar ?? 0) > 0.5 ? 'none' : '';
+		refs.lift.style.transform = film.style.transform;
+		refs.lift.style.opacity = player.state.closed ? '0' : String(layers.lift ?? 0);
+
+		const inset = (grow: number) => `inset(${f.y - grow}px ${W - f.x - f.w - grow}px ${full - f.y - f.h - grow}px ${f.x - grow}px round ${state.frameRadius + grow}px)`;
+		refs.chassis.style.opacity = String(state.show);
+		refs.bezel.style.clipPath = inset(state.bezel);
+		refs.bezel.style.setProperty('--window', String(layers.window ?? 0));
+		refs.stand.style.opacity = String(layers.stand ?? 0);
+		refs.stand.style.transform = `translate(${f.x}px, ${f.y + f.h + state.bezel - 1}px) scale(${f.w / 1000})`;
+		refs.screen.style.opacity = String(state.show);
+		refs.screen.style.clipPath = inset(0);
+		refs.black.style.opacity = String(layers.black ?? 0);
+		for (const name of Object.keys(HOLES) as Name[]) {
+			const opacity = layers[name] ?? 0; const hole = HOLES[name]; const element = shots[name];
+			element.style.opacity = String(opacity);
+			element.style.visibility = opacity ? 'inherit' : 'hidden';
+			if (!opacity) { delete waiting[name]; continue; }
+			want(name);
+			const scale = state.loose ? state.loose.w / hole.w : v.w / hole.video;
+			const x = state.loose ? state.loose.x : v.x - hole.x * scale; const y = state.loose ? state.loose.y : v.y - hole.y * scale;
+			element.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+		}
+		const bar = player.state.closed ? 0 : (layers.bar ?? 0);
+		refs.bar.style.opacity = String(bar);
+		refs.bar.style.visibility = bar > 0.5 ? 'inherit' : 'hidden';
+
+		// The player controls are as large as in the app, relative to the film. Only on a card in the feed they would be too small to press.
+		for (const name of Object.keys(CONTROLS) as Controls[]) {
+			const amount = player.state.closed ? 0 : (state.controls[name] ?? 0) * (1 - fx.off); const scale = v.w / CONTROLS[name]; const element = controls[name];
+			element.style.opacity = String(amount);
+			element.style.visibility = amount > 0.05 ? 'inherit' : 'hidden';
+			// The open palette and, on phones, the menu cover them.
+			element.inert = fx.palette > 0.6 || narrow && fx.menu > 0.6;
+			if (!amount) continue;
+			element.style.transform = `translate(${v.x}px, ${v.y}px) scale(${scale})`;
+			element.style.clipPath = clip(scale, 0);
+			element.style.setProperty('--parts', String(fx.seek));
+			element.style.setProperty('--reach', `${Math.min(0, 14 - 22 / scale)}px`);
+		}
+		const left = Math.max(0, v.x + Math.max(0, cut.left)); const right = Math.min(W, v.x + v.w - Math.max(0, cut.right));
+		const base = Math.min(H, v.y + height - Math.max(0, cut.bottom)); const shown = right - left;
+		const card = player.state.closed ? 0 : (state.controls.card ?? 0);
+		// On phones, it goes below the screen.
+		const below = shown < 105;
+		refs.cardToggle.style.opacity = String(card);
+		refs.cardToggle.style.visibility = card > 0.05 ? 'inherit' : 'hidden';
+		refs.cardToggle.style.transform = `translate(${Math.round(below ? f.x + f.w - 32 : left + 6)}px, ${Math.round(below ? f.y + f.h + state.bezel + 10 : base - 42)}px)`;
+
+		// Real parts of the interface, placed on the film above its seek bar.
+		const floor = base - (narrow ? (74 * v.w) / CONTROLS.compact : (68 * v.w) / CONTROLS.player);
+		const tall = (name: string) => sizes[name].h / sizes[name].w;
+		const notice = clamp(shown * 0.42, 176, 380);
+		place('notice', fx.seek, right - 10 - notice, floor - notice * tall('notice'), notice);
+		const ceiling = Math.max(v.y, f.y) + 8;
+		const menu = narrow ? Math.min(f.w - 20, 400, (f.h - 44) / tall('menu')) : Math.min(shown * 0.66, 620, (floor - ceiling) / tall('menu'));
+		place('menu', fx.menu, narrow ? (left + right - menu) / 2 : right - 12 - menu, narrow ? f.y + 34 : floor - menu * tall('menu'), menu);
+		const palette = narrow ? Math.min(f.w - 20, 460, (f.h - 40) / tall('palette')) : Math.min(f.w * 0.76, 700, (f.h * 0.8) / tall('palette'));
+		place('palette', fx.palette, f.x + (f.w - palette) / 2, narrow ? f.y + 30 : f.y + f.h * 0.17, palette);
+		refs.dim.style.clipPath = refs.screen.style.clipPath;
+		refs.dim.style.opacity = String(fx.palette * 0.5);
+		refs.off.style.opacity = String(fx.off);
+		const key = f.w / 412;
+		refs.power.style.opacity = String(onPhone);
+		refs.power.style.visibility = onPhone > 0.5 ? 'inherit' : 'hidden';
+		refs.power.style.transform = `translate(${f.x + f.w + state.bezel - 1}px, ${f.y + f.h * 0.2}px) scale(${key})`;
+		refs.listening.style.opacity = String(player.state.playing ? smooth(0.6, 1, fx.off) : 0);
+		refs.room.style.opacity = String(fx.ambient);
+		refs.glow.style.opacity = String(fx.ambient);
+		if (fx.ambient) {
+			refs.halo.style.transform = `translate(${f.x + f.w / 2}px, ${f.y + f.h / 2}px) scale(${(f.w * 1.75) / 480}, ${(f.h * 2.1) / 480}) translate(-50%, -50%)`;
+			glow();
+		}
+	}
+
+	/** The visitor turned the screen of the phone on or off. Lasts until the phone leaves the stage. */
+	let power: { off: boolean; from: number; start: number } | undefined; let onPhone = 0;
+	const powers = all('[data-power]');
+	for (const button of powers) button.addEventListener('click', () => { power = { off: fx.off < 0.5, from: fx.off, start: performance.now() }; schedule(); });
+	/** Closed with Escape or its button, until the scene is left. */
+	let paletteClosed = false; let paletteOpen = false; let paletteAwaited = false;
+
+	let tween: { from: State | null; to: Device; start: number } = { from: null, to: device, start: -1e9 };
+	const dockState = (): State => ({ ...(tween.from ? between(tween.from, dock(tween.to), clamp((performance.now() - tween.start) / 650)) : dock(tween.to)) });
+
+	/** How many themes have come in, by scrolling. */
+	let wipe = 0;
+	/** A theme picked by its button comes in on top of those at `wipe`, so the ones the page scrolls past don't show. `next` waits for it. */
+	let picked: { wipe: number; index: number; start: number; y: number; next?: number } | undefined;
+	const WIPE = 450;
+
+	const styles = getComputedStyle(layer);
+	/** How much of the strip with the gesture bar was visible when the address bar last stood still. */
+	let chin = 0;
+	/** How far down the page is visible. Only the visual viewport follows the address bar while it moves, and in Chrome it leaves out what that strip gains or loses until the finger lifts. */
+	function lowerEdge() {
+		if (!visualViewport) return innerHeight;
+		const height = visualViewport.height * visualViewport.scale; const now = parseFloat(styles.getPropertyValue('--chin')) || 0;
+		if (Math.abs(height - innerHeight) < 1) chin = now;
+		return height + now - chin;
+	}
+
+	function update() {
+		const y = Math.max(0, scrollY - top + layerTop);
+		low = Math.min(lowerEdge() - layerTop, full, H + Math.max(0, length - H - y));
+		for (const element of [refs.bar, refs.aside, refs.stops]) element.style.translate = `0 ${low - H}px`;
+		/** 0 while a section is below the fold, 1 once it fills the stage. */
+		const entered = (id: string) => clamp((y - (scenes[id].top - H)) / H);
+		const early = (t: number) => clamp((t - 0.06) / 0.86);
+		/** 0 when a scene fills the stage, 1 when the next one starts to come in. */
+		const held = (id: string) => clamp((y - scenes[id].top) / Math.max(1, scenes[id].height - H));
+		let state = S.hero;
+		order.slice(1).forEach((id, index) => { if (entered(id) > 0) state = between(S[order[index]], S[id], early(entered(id))); });
+		/** Comes in with its scene and is gone before the next one has settled. */
+		const amount = (id: string) => smooth(0.72, 1, entered(id)) * (1 - smooth(0.02, 0.26, entered(order[order.indexOf(id) + 1])));
+
+		fx.seek = amount('sponsorblock');
+		player.guard(entered('sponsorblock') > 0.9 && entered('menu') < 0.1);
+		fx.menu = amount('menu');
+		fx.ambient = smooth(0.35, 0.85, entered('ambient')) * (1 - smooth(0.05, 0.5, entered('themes')));
+		root.classList.toggle('is-dark', fx.ambient > 0.5);
+		// Ctrl+K works from anywhere, so the page may still be on its way here.
+		if (entered('tabs') > 0.9 && entered('phone') < 0.1) paletteAwaited = false;
+		else if (!paletteAwaited && (entered('tabs') < 0.5 || entered('phone') > 0.5)) paletteClosed = paletteOpen = false;
+		fx.palette = paletteClosed ? 0 : amount('tabs') * (paletteOpen ? 1 : smooth(0.35, 0.6, held('tabs')));
+		onPhone = amount('phone');
+		if (power && !onPhone) power = undefined;
+		fx.off = power ? mix(power.from, Number(power.off), clamp((performance.now() - power.start) / 260)) : smooth(0.32, 0.46, held('phone')) * (1 - smooth(0, 0.3, entered('mini')));
+		const label = `Turn the screen ${fx.off > 0.5 ? 'on' : 'off'}`;
+		if (refs.powerLabel.textContent !== label) refs.powerLabel.textContent = label;
+		const now = performance.now();
+		if (picked && now - picked.start > WIPE) {
+			if (picked.next !== undefined) picked = { wipe: picked.index + 1, index: picked.next, start: now, y: scrollY };
+			// It stays until the page has stopped scrolling.
+			else if (scrollY === picked.y) picked = undefined;
+		}
+		if (picked) picked.y = scrollY;
+		wipe = picked?.wipe ?? clamp(held('themes') / 0.96) * themeShots.length;
+		themeShots.forEach((shot, index) => {
+			const onTop = picked?.index === index;
+			const edge = 100 - (onTop ? smooth(0, WIPE, now - picked!.start) : clamp(wipe - index)) * 130;
+			shot.style.zIndex = onTop ? '1' : '';
+			shot.style.clipPath = edge >= 100 ? 'inset(0 100% 0 0)' : `polygon(${edge + 30}% 0, 101% 0, 101% 101%, ${edge}% 101%)`;
+		});
+		const theme = picked?.next ?? picked?.index ?? Math.ceil(wipe - 0.5) - 1;
+		swatches.forEach((swatch, index) => mark(swatch, index === theme, swatch.querySelector('button')!));
+		const leaving = clamp(entered('wall') * 1.05);
+		if (leaving > 0) {
+			// The window scrolls away with the page. The film stays and settles in the corner.
+			const { frame } = S.mini; const gone = y - (scenes.wall.top - H);
+			const moved = { ...frame, y: frame.y - gone };
+			state = { ...between(S.mini, corner(), leaving / (narrow ? 0.5 : 0.6)), frame: moved, frameRadius: 10, bezel: 1, show: 1, loose: moved, layers: { mini: 1, window: 1, lift: narrow ? 1 - leaving : 1, bar: narrow ? smooth(0.25, 0.45, leaving) : 0 } };
+			if (gone > frame.y + frame.h + 80) state = corner();
+		}
+		const ending = docks ? early(entered('end')) : 0;
+		if (ending > 0) {
+			const target = dockState();
+			if (narrow) {
+				// On phones the device rises with its section, in the gap above the heading.
+				const rest = (1 - entered('end')) * H;
+				target.video = { ...target.video, y: target.video.y + rest };
+				target.frame = { ...target.frame, y: target.frame.y + rest };
+			}
+			state = between(corner(), target, narrow ? clamp((entered('end') - 0.06) / 0.3) : ending);
+		}
+		if (player.state.closed && entered('mini') < 0.9) player.close(false);
+		const docked = !narrow && state.controls.mini === 1 && leaving === 1;
+		root.classList.toggle('is-docked', docked);
+		// The page makes room for it on either side.
+		const left = mini.left && entered('wall') > 0.6; const wider = Math.max(0, mini.width - 320);
+		root.classList.toggle('is-left', left);
+		root.style.setProperty('--shift', `${left ? 384 - margin + wider : -wider}px`);
+		render(state);
+		// The feed behind the window in the hero stays there while the window leaves.
+		const { frame } = S.hero; const gone = smooth(0, 0.4, entered('feed'));
+		refs.back.style.opacity = String(1 - gone);
+		refs.back.style.visibility = gone < 1 ? 'inherit' : 'hidden';
+		refs.back.style.transform = `translate(${frame.x + (frame.w * (1 - BACK.width)) / 2}px, ${frame.y - frame.w * BACK.shown - gone * 60}px) scale(${(frame.w * BACK.width) / 1440})`;
+
+		refs.aside.style.opacity = player.state.closed || mini.moved ? '0' : String(smooth(0.76, 0.92, entered('wall')) * (1 - smooth(0.1, 0.24, entered('end'))));
+		refs.aside.style.visibility = refs.aside.style.opacity === '0' ? 'hidden' : 'inherit';
+		scenes.hero.el.style.setProperty('--in', String(1 - smooth(0.05, 0.38, entered('feed'))));
+		refs.stops.style.opacity = String(smooth(0.8, 1, entered('feed')) * (1 - smooth(0.05, 0.3, entered('wall'))));
+		refs.stops.style.visibility = refs.stops.style.opacity === '0' ? 'hidden' : 'inherit';
+		refs.stops.style.pointerEvents = 'auto';
+		const sections = [...order.slice(1), 'wall'];
+		sections.slice(0, -1).forEach((id, index) => {
+			// Next to each other on wide screens, below each other on phones, where the text can come in earlier.
+			const show = (narrow ? smooth(0.42, 0.75, entered(id)) : smooth(0.72, 1, entered(id))) * (1 - (narrow ? smooth(0, 0.14, entered(sections[index + 1])) : smooth(0.04, 0.3, entered(sections[index + 1]))));
+			scenes[id].el.style.setProperty('--in', String(show));
+			scenes[id].el.classList.toggle('is-off', !show);
+			mark(stops[index], entered(id) > 0.5 && entered(sections[index + 1]) <= 0.5);
+		});
+		return !!picked || now - tween.start < 700 || now - mini.glide.start < 420 || !!power && now - power.start < 300;
+	}
+
+	let layerTop = 0; let queued = false;
+	function schedule() {
+		if (queued || !live) return;
+		queued = true;
+		requestAnimationFrame(() => { queued = false; if (update()) schedule(); });
+	}
+	function pick(link: HTMLElement) {
+		root.querySelectorAll('.platforms a').forEach((other) => other.classList.toggle('is-on', other === link));
+		const next = link.dataset.device as Device;
+		if (next === tween.to) return;
+		tween = { from: S.hero ? dockState() : null, to: next, start: performance.now() };
+		device = next;
+		schedule();
+	}
+	root.querySelectorAll<HTMLElement>('.platforms a').forEach((link) => {
+		link.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') pick(link); });
+		link.addEventListener('focus', () => pick(link));
+	});
+	swatches.forEach((swatch, index) => swatch.addEventListener('click', () => {
+		const { el, height } = scenes.themes;
+		if (picked) picked.next = index === picked.index ? undefined : index;
+		// Nothing lies between neighbors, so scrolling is enough.
+		else if (Math.abs(index + 1 - wipe) > 1) picked = { wipe, index, start: performance.now(), y: scrollY };
+		schedule();
+		scrollTo({ top: el.getBoundingClientRect().top + scrollY - layerTop + (height - H) * 0.96 * ((index + 1) / swatches.length) });
+	}));
+	const os = detectOS(navigator) ?? 'Linux';
+	pick(root.querySelector<HTMLElement>(`[data-os="${os === 'Android' && /TV/.test(navigator.userAgent) ? 'TV' : os}"]`)!);
+	tween = { from: null, to: device, start: -1e9 };
+	for (const close of all('[data-close]')) close.addEventListener('click', () => { player.close(true); rest(); });
+
+	/* The film itself. Like in the app, a click plays or pauses it. */
+	// In fullscreen, the browser's own controls react to it.
+	video.addEventListener('click', () => { if (!video.controls) player.toggle(); });
+	new IntersectionObserver(([entry]) => { player.state.visible = entry.isIntersecting; player.sync(); }).observe(layer);
+
+	/* Dragging the mini player. It moves to the side that is closer when it is let go. */
+	// Otherwise, a drag would select the text of the page, and the next one would move that text.
+	controls.mini.addEventListener('mousedown', (event) => event.preventDefault());
+	controls.mini.addEventListener('pointerdown', (event) => {
+		if (event.button || !root.classList.contains('is-docked') || (event.target as Element).closest('a, button')) return;
+		const { x, y, w, h } = corner().frame; const resizing = !!(event.target as Element).closest('[data-grip]'); let dragged = false;
+		controls.mini.setPointerCapture(event.pointerId);
+		const listening = new AbortController(); const { signal } = listening;
+		const move = (moved: PointerEvent) => {
+			const { clientX, clientY, buttons } = moved;
+			// WebKit doesn't always tell when the button was released.
+			if (!buttons) { drop(moved); return; }
+			const dx = clientX - event.clientX; const dy = clientY - event.clientY;
+			if (!dragged && Math.hypot(dx, dy) < 5) return;
+			dragged = mini.moved = true;
+			root.classList.add('is-dragging');
+			if (resizing) mini.width = clamp(w + (mini.left ? dx : -dx), 240, 320 + margin * 0.8);
+			else mini.grab = { x: clamp(x + dx, 0, W - w), y: clamp(y + dy, 0, low - h) };
+			schedule();
+		};
+		const drop = ({ type }: Event) => {
+			listening.abort();
+			if (controls.mini.hasPointerCapture(event.pointerId)) controls.mini.releasePointerCapture(event.pointerId);
+			root.classList.remove('is-dragging');
+			if (!dragged) { if (type === 'pointerup') player.toggle(); return; }
+			if (mini.grab) {
+				mini.left = mini.grab.x + w / 2 < W / 2; mini.bottom = low - mini.grab.y - h;
+				mini.glide = { ...mini.grab, start: performance.now() }; mini.grab = undefined;
+			}
+			schedule();
+		};
+		controls.mini.addEventListener('pointermove', move, { signal });
+		for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) controls.mini.addEventListener(type, drop, { signal });
+	});
+
+	/* The keyboard. The stage comes last in the document, but belongs behind the text of the section that is shown. */
+	const sections = [...root.querySelectorAll<HTMLElement>(':scope > section')];
+	const current = () => sections.findLast((section) => scrollY - top + layerTop >= section.offsetTop - H / 2) ?? sections[0];
+	const reachable = (scope: ParentNode) => [...scope.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input, [tabindex="0"]')]
+		.filter((element) => element.tabIndex >= 0 && element.getClientRects().length && getComputedStyle(element).visibility === 'visible' && !element.closest('[inert]'));
+	const settle = (section: HTMLElement) => {
+		const y = scrollY - top + layerTop; const last = section.offsetTop + Math.max(0, section.offsetHeight - H);
+		if (y < section.offsetTop || y > last) scrollTo({ top: clamp(y, section.offsetTop, last) + top - layerTop });
+	};
+	/** Puts the focus on the heading of a section, so the keyboard goes on from there. */
+	function rest(section = current()) {
+		const heading = section.querySelector<HTMLElement>('h1, h2')!;
+		heading.tabIndex = -1;
+		heading.focus({ preventScroll: true });
+	}
+	/** While the page scrolls to a section itself. */
+	let visiting = false;
+	function visit(section: HTMLElement) {
+		scrollTo({ top: section.offsetTop + top - layerTop + 1 });
+		visiting = true;
+		rest(section);
+		visiting = false;
+	}
+	root.addEventListener('focusin', ({ target }) => {
+		const section = (target as Element).closest<HTMLElement>('.hero, .scene');
+		// A text is only readable once its section fills the stage.
+		if (live && !visiting && section && (target as Element).matches(':focus-visible')) requestAnimationFrame(() => settle(section));
+	});
+	const noticeBox = $('[data-notice]');
+	addEventListener('keydown', (event) => {
+		if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey || !live) return;
+		const from = document.activeElement as HTMLElement | null; const section = current(); const texts = reachable(section);
+		const everything = reachable(document).filter((element) => !layer.contains(element));
+		const isAfter = (element: Element) => !!(section.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) && !section.contains(element);
+		// The notice doesn't stay for long, so it comes first. The links to all scenes come once, not again in every scene.
+		const onStage = reachable(layer).filter((element) => !refs.stops.contains(element) || section.id === 'sponsorblock' || refs.stops.contains(from));
+		const stage = [...onStage.filter((element) => noticeBox.contains(element)), ...onStage.filter((element) => !noticeBox.contains(element))];
+		let to: HTMLElement | undefined;
+		if (from && layer.contains(from)) {
+			const index = stage.indexOf(from);
+			if (event.shiftKey) to = stage[index - 1] ?? texts.at(-1) ?? everything.findLast((element) => !isAfter(element));
+			else to = stage[index + 1] ?? everything.find(isAfter);
+		} else if (!event.shiftKey) {
+			// From the text to the stage, and from the navigation of the site to the section that is shown.
+			const next = from ? everything[everything.indexOf(from) + 1] : undefined;
+			if (from === texts.at(-1) || from === section.querySelector('h1, h2') && !texts.length) to = stage[0];
+			else if (from && from !== document.body && !root.contains(from) && next && root.contains(next)) to = texts[0] ?? stage[0];
+		}
+		if (!to) return;
+		event.preventDefault();
+		to.focus();
+	});
+	// Closed with the keyboard, the notice hands the focus to the player.
+	$('[data-notice-close]').addEventListener('click', ({ detail }) => { if (!detail) reachable(layer).find((element) => !noticeBox.contains(element))?.focus(); });
+
+	/* The command palette */
+	/** What had the focus before it was opened. */
+	let before: HTMLElement | undefined;
+	function open() {
+		if (!live) return false;
+		const focused = document.activeElement;
+		if (focused instanceof HTMLElement && focused !== document.body && !pops.palette.contains(focused)) before = focused;
+		paletteClosed = false; paletteOpen = paletteAwaited = true;
+		settle(scenes.tabs.el);
+		// It can take the focus once it has come in.
+		const until = performance.now() + 3000;
+		const wait = () => { if (pops.palette.classList.contains('is-open')) palette.focus(); else if (performance.now() < until) requestAnimationFrame(wait); };
+		schedule();
+		wait();
+		return true;
+	}
+	const palette = createPalette(root, pops.palette, player, {
+		strength: setStrength,
+		visit,
+		close: () => {
+			paletteClosed = true; schedule();
+			if (!pops.palette.contains(document.activeElement)) return;
+			if (before?.isConnected && reachable(document).includes(before) && !before.closest('.hero, .scene:not(#tabs)')) before.focus({ preventScroll: true }); else rest();
+		},
+		open,
+	});
+	$('[data-open-palette]').addEventListener('click', () => open());
+	pops.palette.addEventListener('focusin', () => { paletteOpen = true; schedule(); });
+
+	const refresh = () => {
+		if (!live) return;
+		layerTop = parseFloat(getComputedStyle(layer).top) || 0;
+		measure();
+		schedule();
+	};
+	addEventListener('scroll', schedule, { passive: true });
+	visualViewport?.addEventListener('resize', schedule);
+	// Load and decode the screens one by one once the page is there, so scrolling doesn't have to wait for them.
+	const prepare = async () => {
+		const names = new Set<Name>(['tv', 'desktop', 'night', 'themes', 'tabs', 'phone', 'mini']);
+		while (names.size) {
+			// First the one that the visitor is waiting for.
+			const name = [...names].find((each) => waiting[each]) ?? [...names][0];
+			names.delete(name);
+			need(name);
+			for (const image of shots[name].querySelectorAll('img')) {
+				// Browsers don't load lazy pictures that are covered or clipped.
+				image.loading = 'eager';
+				await image.decode().catch(() => {});
+			}
+		}
+	};
+	player.setPlaying(player.state.playing);
+	setStrength(100);
+	refresh();
+	new ResizeObserver(refresh).observe(root);
+	if (document.readyState === 'complete') prepare(); else addEventListener('load', prepare);
+	// The app comes in with its picture, not as an empty window.
+	const first = shots[narrow ? 'phone' : 'desktop'].querySelector('img')!;
+	Promise.race([first.decode().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 2500))]).then(() => root.classList.add('is-ready'));
+
+	return {
+		/** Switches between the stage and the still captures. */
+		set(on: boolean) {
+			live = on;
+			for (const button of root.querySelectorAll<HTMLButtonElement>('[data-button]')) {
+				button.disabled = !on;
+				// Then it is only a text again.
+				if (on) button.removeAttribute('role'); else button.role = 'none';
+			}
+			if (on) refresh(); else root.classList.remove('is-dark', 'is-docked', 'is-left');
+		},
+	};
+}

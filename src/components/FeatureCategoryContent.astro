@@ -1,0 +1,17 @@
+---
+/**
+ * Render one category of the features Markdown. The slot holds the whole
+ * rendered file, so images go through the same pipeline as before.
+ */
+interface Props {
+	index: number;
+}
+
+const { index } = Astro.props;
+const html = await Astro.slots.render('default');
+const starts = [...html.matchAll(/<div class="feature-category">/g)].map((match) => match.index);
+if (starts[index] === undefined) throw new Error(`Missing feature category ${index}`);
+const category = html.slice(starts[index], starts[index + 1] ?? html.length);
+---
+
+<Fragment set:html={category} />

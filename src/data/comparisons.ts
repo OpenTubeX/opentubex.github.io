@@ -32,7 +32,7 @@ export const support = {
 } as const;
 
 const otxMobile = 'https://github.com/OpenTubeX/OpenTubeX#download-links';
-const otxSync = 'https://opentubex.org/extra-features/#encrypted-sync';
+const otxSync = 'https://opentubex.org/features/accounts-privacy-and-data/#encrypted-sync';
 const otxRelease = 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.6-beta';
 const ltPrivacy = 'https://github.com/libre-tube/LibreTube/blob/v32.1/PRIVACY_POLICY.md';
 const gjYoutube = 'https://gitlab.futo.org/videostreaming/plugins/youtube/-/blob/7e0365759958aa20b901fcc37102346adcebe0f6';
@@ -154,7 +154,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 		name: 'Watching & listening',
 		rows: [
 			{ name: 'Downloads', icon: 'lucide:download', cells: [
-				{ status: 'yes', note: 'Downloads videos, audio, playlists, and subtitles.', source: 'https://opentubex.org/extra-features/#download-support' },
+				{ status: 'yes', note: 'Downloads videos, audio, playlists, and subtitles.', source: 'https://opentubex.org/features/downloads/#download-support' },
 				{ status: 'no', label: 'Removed in 0.24', note: 'FreeTube removed its built-in downloader in 0.24.0.', source: 'https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.24.0-beta' },
 				{ status: 'yes', note: 'Downloads videos and playlists from sources that allow it. On Android, playlist downloads can also sync to a folder other apps can read, optionally as M4A audio with an M3U playlist.', source: 'https://grayjay.app/' },
 				{ status: 'yes', note: 'Downloads video, audio, or captions in the format and quality you pick.' },
@@ -165,7 +165,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'partial', label: 'Premium', note: ['Offline downloads need Premium. ', { text: 'Premium Lite', href: 'https://support.google.com/youtube/answer/15968883?hl=en' }, ' covers most non-music videos except Shorts. Some regions allow downloading selected videos for free. Downloaded videos only play inside YouTube.'], source: 'https://support.google.com/youtube/answer/7381437?hl=en' },
 			] },
 			{ name: 'Per-channel playback settings', icon: 'lucide:sliders-horizontal', cells: [
-				{ status: 'yes', note: ['Saves speed, quality, subtitles, and volume for each channel and applies them automatically, also for ', { text: 'channels on other platforms', href: 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.6-beta/src/renderer/helpers/channel-preferences.js' }, '.'], source: 'https://opentubex.org/extra-features/#per-channel-playback-settings' },
+				{ status: 'yes', note: ['Saves speed, quality, subtitles, and volume for each channel and applies them automatically, also for ', { text: 'channels on other platforms', href: 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.6-beta/src/renderer/helpers/channel-preferences.js' }, '.'], source: 'https://opentubex.org/features/playback/#per-channel-playback-settings' },
 				{ status: 'no', note: 'Player settings apply to every channel.', source: 'https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/static/locales/en-US.yaml' },
 				{ status: 'no', note: 'The default speed applies to every channel.', source: 'https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/Settings.kt' },
 				{ status: 'no', note: 'Speed and pitch apply to every channel.', source: 'https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/java/org/schabi/newpipe/player/helper/PlaybackParameterDialog.java' },
@@ -176,7 +176,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'no', note: 'Playback settings apply to every channel.', source: 'https://support.google.com/youtube/answer/7509567?hl=en' },
 			] },
 			{ name: 'Skip silence', icon: 'lucide:skip-forward', cells: [
-				{ status: 'yes', note: 'Skips silent parts of a video automatically.', source: 'https://opentubex.org/extra-features/#skip-silence' },
+				{ status: 'yes', note: 'Skips silent parts of a video automatically.', source: 'https://opentubex.org/features/playback/#skip-silence' },
 				{ status: 'no', note: 'No silence skipping.', source: 'https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/static/locales/en-US.yaml' },
 				{ status: 'no', note: 'No silence skipping.', source: 'https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/Settings.kt' },
 				{ status: 'yes', note: 'The playback dialog can fast-forward during silence.', source: 'https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/java/org/schabi/newpipe/player/helper/PlaybackParameterDialog.java' },
@@ -187,7 +187,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'no', note: 'No silence skipping. Premium\'s Auto speed changes the pace of some Android videos, which is a different feature.', source: 'https://support.google.com/youtube/answer/6308116?hl=en' },
 			] },
 			{ name: 'Auto picture-in-picture', icon: 'lucide:picture-in-picture-2', cells: [
-				{ status: 'yes', note: 'Enters picture-in-picture when you switch tabs or windows, or minimize the app.', source: 'https://opentubex.org/extra-features/#auto-picture-in-picture' },
+				{ status: 'yes', note: 'Enters picture-in-picture when you switch tabs or windows, or minimize the app.', source: 'https://opentubex.org/features/playback/#auto-picture-in-picture' },
 				{ status: 'no', note: 'Picture-in-picture is manual only.', source: 'https://docs.freetubeapp.io/usage/keyboard-shortcuts/' },
 				{ status: 'yes', note: 'With Background Behavior set to Player Overlay, leaving the app enters picture-in-picture.', source: 'https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/Settings.kt' },
 				{ status: 'yes', note: 'With Minimize on app switch set to the popup player, leaving the app opens a floating overlay. It needs permission to draw over other apps.', source: 'https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/res/values/strings.xml' },
@@ -198,7 +198,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'partial', label: 'Premium for music', note: 'Leaving the app starts picture-in-picture when enabled. Music needs Premium.', source: 'https://support.google.com/youtube/answer/7552722?hl=en' },
 			] },
 			{ name: 'Tabs', icon: 'lucide:panels-top-left', cells: [
-				{ status: 'yes', note: 'Keeps videos and channels open in tabs.', source: 'https://opentubex.org/extra-features/#tab-support' },
+				{ status: 'yes', note: 'Keeps videos and channels open in tabs.', source: 'https://opentubex.org/features/navigation-and-controls/#tab-support' },
 				{ status: 'no', note: 'Separate windows, but no tabs.', source: 'https://github.com/FreeTubeApp/FreeTube/issues/333' },
 				{ status: 'no', note: 'Navigation tabs only switch app sections.', source: 'https://grayjay.app/faq.html' },
 				{ status: 'no', note: 'Home tabs only switch feeds and sections.' },
@@ -209,7 +209,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'partial', label: 'Browser tabs', note: 'The website works in several browser tabs. The apps have no tabs.', source: 'https://www.youtube.com/' },
 			] },
 			{ name: 'Background audio', icon: 'lucide:headphones', cells: [
-				{ status: 'yes', note: 'Keeps playing while you use other apps or the screen is off.', source: 'https://opentubex.org/extra-features/#mobile-app-support' },
+				{ status: 'yes', note: 'Keeps playing while you use other apps or the screen is off.', source: 'https://opentubex.org/features/platforms/#mobile-app-support' },
 				{ status: 'yes', note: 'Plays audio in the background.', source: 'https://docs.freetubeapp.io/usage/video-formats/' },
 				{ status: 'yes', note: 'Plays in the background on Android.', source: 'https://grayjay.app/' },
 				{ status: 'yes', note: 'The background player keeps playing while you use other apps.' },
@@ -220,7 +220,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'partial', label: 'Premium', note: 'Background playback in the apps needs a paid plan. Premium Lite covers most non-music videos except Shorts, and full Premium also covers music. In a desktop browser, audio keeps playing in another tab.', source: 'https://support.google.com/youtube/answer/15968883?hl=en' },
 			] },
 			{ name: 'Recommendations', icon: 'lucide:sparkles', cells: [
-				{ status: 'partial', label: 'On-device', note: ['Optional Home recommendations learn from your history, saved videos, and feedback, with Familiar, Balanced, and Explore modes. They pick from a smaller pool than YouTube, built from ', { text: 'related videos, chosen channels, and searches', href: 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.6-beta/src/renderer/helpers/recommendationCandidates.js' }, '. Signed in, Home can also show ', { text: 'YouTube\'s recommendations', href: 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.6-beta/src/renderer/views/Home/HomeYouTubeRecommendations.vue' }, '.'], source: 'https://opentubex.org/extra-features/#customizable-home-page' },
+				{ status: 'partial', label: 'On-device', note: ['Optional Home recommendations learn from your history, saved videos, and feedback, with Familiar, Balanced, and Explore modes. They pick from a smaller pool than YouTube, built from ', { text: 'related videos, chosen channels, and searches', href: 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.6-beta/src/renderer/helpers/recommendationCandidates.js' }, '. Signed in, Home can also show ', { text: 'YouTube\'s recommendations', href: 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.6-beta/src/renderer/views/Home/HomeYouTubeRecommendations.vue' }, '.'], source: 'https://opentubex.org/features/appearance/#customizable-home-page' },
 				{ status: 'no', note: 'Shows related videos from YouTube or Invidious and trending feeds, but no personalized recommendations.', source: 'https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/src/renderer/views/Watch/Watch.js' },
 				{ status: 'partial', label: 'Source feeds', note: 'Home combines recommendations from its sources, personalized when you sign in to one. When YouTube Home is empty, the YouTube plugin shows videos discussed on Harbor instead. Grayjay has no engine of its own.', source: 'https://github.com/futo-org/grayjay-android/blob/421/README.md#feed' },
 				{ status: 'no', note: 'Related videos and trending only. Personalized recommendations are a feature request.', source: 'https://github.com/TeamNewPipe/NewPipe/issues/13362' },
@@ -242,7 +242,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'partial', label: 'Feedback only', note: 'You can show fewer Shorts and mark videos as Not interested or Don\'t recommend channel. Turning off watch history removes Home recommendations. There are no toggles to hide parts of the interface.', source: 'https://support.google.com/youtube/answer/6342839?hl=en' },
 			] },
 			{ name: 'Watch queue', icon: 'lucide:list-video', cells: [
-				{ status: 'yes', note: 'Adds videos to a queue or plays them next. The side panel reorders and removes them.', source: 'https://opentubex.org/extra-features/#watch-queue' },
+				{ status: 'yes', note: 'Adds videos to a queue or plays them next. The side panel reorders and removes them.', source: 'https://opentubex.org/features/subscriptions-and-library/#watch-queue' },
 				{ status: 'no', note: 'Playlists and autoplay only. A queue is an open feature request.', source: 'https://github.com/FreeTubeApp/FreeTube/issues/547' },
 				{ status: 'yes', note: 'Adds videos to a queue, with a queue editor on Android.', source: 'https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/views/overlays/QueueEditorOverlay.kt' },
 				{ status: 'yes', note: 'Enqueues videos or plays them next, with a queue editor. Adding related videos automatically is optional.', source: 'https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/res/values/strings.xml' },
@@ -253,7 +253,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'partial', label: 'Premium on mobile', note: 'Free on desktop and the web, but the phone and tablet apps need Premium. A browser queue is lost when you close the browser unless you save it as a playlist.', source: 'https://support.google.com/youtube/answer/9546304?hl=en' },
 			] },
 			{ name: 'Live chat', icon: 'lucide:messages-square', cells: [
-				{ status: 'yes', label: 'With replay', note: ['Shows chat during live streams and premieres and ', { text: 'replays chat', href: 'https://opentubex.org/extra-features/#live-streams-premieres-and-chat-replay' }, ' on past streams in sync with the video. Chat can dock in fullscreen. Needs a direct connection to YouTube, not Invidious.'], source: 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.6-beta/src/renderer/components/WatchVideoLiveChat/WatchVideoLiveChat.vue' },
+				{ status: 'yes', label: 'With replay', note: ['Shows chat during live streams and premieres and ', { text: 'replays chat', href: 'https://opentubex.org/features/playback/#live-streams-premieres-and-chat-replay' }, ' on past streams in sync with the video. Chat can dock in fullscreen. Needs a direct connection to YouTube, not Invidious.'], source: 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.6-beta/src/renderer/components/WatchVideoLiveChat/WatchVideoLiveChat.vue' },
 				{ status: 'partial', label: 'Live only', note: 'Shows chat during live streams and premieres, with no replay for past streams. Needs a direct connection to YouTube, not Invidious.', source: 'https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/src/renderer/views/Watch/Watch.js#L736-L740' },
 				{ status: 'yes', label: 'With replay', note: 'Shows live chat and replays it on past streams.', source: `${gjYoutube}/YoutubeScript.js#L3290-L3373` },
 				{ status: 'no', note: 'Live streams play without chat.' },
@@ -264,7 +264,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'yes', label: 'With replay', note: 'Chat runs during live streams and premieres. Past streams replay chat unless the creator turned replay off or edited the stream.', source: 'https://support.google.com/youtube/answer/15268877?hl=en' },
 			] },
 			{ name: 'Sleep timer', icon: 'lucide:timer', cells: [
-				{ status: 'yes', note: 'Stops playback after a set time, at the end of the chapter, or at the end of the video.', source: 'https://opentubex.org/extra-features/#sleep-timer' },
+				{ status: 'yes', note: 'Stops playback after a set time, at the end of the chapter, or at the end of the video.', source: 'https://opentubex.org/features/playback/#sleep-timer' },
 				{ status: 'no', note: 'No sleep timer.', source: 'https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/static/locales/en-US.yaml' },
 				{ status: 'no', note: 'No sleep timer.', source: 'https://github.com/futo-org/grayjay-android/blob/421/app/src/main/res/values/strings.xml' },
 				{ status: 'no', note: 'No sleep timer.', source: 'https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/res/values/strings.xml' },
@@ -275,7 +275,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'yes', note: 'The player\'s Sleep timer pauses the video after a set time.', source: 'https://support.google.com/youtube/answer/15397997?hl=en' },
 			] },
 			{ name: 'Cast to a TV', icon: 'lucide:cast', cells: [
-				{ status: 'yes', label: 'Google Cast, FCast & DLNA', note: 'Google Cast and FCast on Android and desktop. DLNA on Android, desktop, and iOS.', source: 'https://opentubex.org/extra-features/#cast-to-google-cast-fcast-and-dlna-devices' },
+				{ status: 'yes', label: 'Google Cast, FCast & DLNA', note: 'Google Cast and FCast on Android and desktop. DLNA on Android, desktop, and iOS.', source: 'https://opentubex.org/features/playback/#cast-to-google-cast-fcast-and-dlna-devices' },
 				{ status: 'no', note: 'No casting. DLNA support is an open feature request.', source: 'https://github.com/FreeTubeApp/FreeTube/issues/437' },
 				{ status: 'yes', label: 'FCast & Google Cast', note: 'Casts with FCast and Google Cast on Android and desktop. FCast works best, since Google Cast may need the device to proxy separate audio and video streams. The FAQ still lists AirPlay, but the apps no longer connect to it.', source: 'https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/casting/StateCasting.kt' },
 				{ status: 'partial', label: 'Kodi via Kore', note: 'Play with Kodi sends videos to a Kodi media center through the Kore remote app. No Google Cast or AirPlay.', source: 'https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/res/values/strings.xml' },
@@ -302,7 +302,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'yes', note: 'Posts show on channel pages and can appear on Home and in Subscriptions.', source: 'https://support.google.com/youtube/answer/9409631?hl=en' },
 			] },
 			{ name: 'Notifications', icon: 'lucide:bell-ring', cells: [
-				{ status: 'yes', label: 'Desktop and Android', note: ['Reminds you of ', { text: 'scheduled live streams and premieres', href: 'https://opentubex.org/extra-features/#upload-live-stream-and-premiere-notifications' }, ', alerts you to new uploads from chosen channels and feed types, and ', { text: 'tells you when a followed Twitch channel goes live', href: 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.6-beta/src/renderer/helpers/platformFeed.js#L822-L832' }, '. New-upload alerts aren\'t available on iOS.'], source: 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.6-beta/src/renderer/helpers/uploadNotifications.js' },
+				{ status: 'yes', label: 'Desktop and Android', note: ['Reminds you of ', { text: 'scheduled live streams and premieres', href: 'https://opentubex.org/features/subscriptions-and-library/#upload-live-stream-and-premiere-notifications' }, ', alerts you to new uploads from chosen channels and feed types, and ', { text: 'tells you when a followed Twitch channel goes live', href: 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.6-beta/src/renderer/helpers/platformFeed.js#L822-L832' }, '. New-upload alerts aren\'t available on iOS.'], source: 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.6-beta/src/renderer/helpers/uploadNotifications.js' },
 				{ status: 'no', note: 'No system notifications.', source: 'https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/static/locales/en-US.yaml' },
 				{ status: 'yes', label: 'Android', note: 'Reminds you of scheduled content and notifies you of new content from followed channels. Depends on the source plugin and background updates.', source: 'https://github.com/futo-org/grayjay-android/blob/421/app/src/main/java/com/futo/platformplayer/states/StateNotifications.kt' },
 				{ status: 'partial', label: 'Feed updates', note: 'Checks chosen subscriptions periodically and notifies you of new items. No reminders for scheduled streams or premieres.', source: 'https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/java/org/schabi/newpipe/local/feed/notifications/NotificationWorker.kt' },
@@ -357,7 +357,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'yes', label: 'History enabled', note: 'Saved to your Google account when history is on. You can pause or delete it.', source: 'https://support.google.com/youtube/answer/95725?hl=en' },
 			] },
 			{ name: 'Watch statistics', icon: 'lucide:chart-column', cells: [
-				{ status: 'yes', note: 'Daily and weekly watch-time charts.', source: 'https://opentubex.org/extra-features/#watch-time-statistics' },
+				{ status: 'yes', note: 'Daily and weekly watch-time charts.', source: 'https://opentubex.org/features/subscriptions-and-library/#watch-time-statistics' },
 				{ status: 'no', note: 'No watch-time statistics.', source: 'https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/static/locales/en-US.yaml' },
 				{ status: 'yes', note: 'Watch metrics in the Creators tab show watch time and views per creator. Paired devices merge them.', source: 'https://github.com/futo-org/grayjay-android/blob/421/app/src/main/res/values/strings.xml#L571-L572' },
 				{ status: 'partial', label: 'Most played', note: 'A Most Played list, but no watch-time charts.', source: 'https://github.com/TeamNewPipe/NewPipe/blob/v0.29.3/app/src/main/res/values/strings.xml' },
@@ -373,7 +373,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 		name: 'Add-ons',
 		rows: [
 			{ name: 'SponsorBlock', url: 'https://sponsor.ajay.app/', image: '/compare-icons/sponsorblock.webp', cells: [
-				{ status: 'yes', label: 'Full', note: 'Category skipping, mute segments, full-video labels, channel whitelisting, and submitting segments from the player.', source: 'https://opentubex.org/extra-features/#sponsorblock-submission' },
+				{ status: 'yes', label: 'Full', note: 'Category skipping, mute segments, full-video labels, channel whitelisting, and submitting segments from the player.', source: 'https://opentubex.org/features/sponsorblock/#sponsorblock-submission' },
 				{ status: 'partial', label: 'Skipping only', note: 'Skips segments by category and can exclude channels. No submissions, mute segments, or full-video labels.', source: 'https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/src/renderer/helpers/sponsorblock.js' },
 				{ status: 'partial', label: 'YouTube plugin', note: 'The YouTube plugin skips segments by category, manually or automatically. No submissions, mute segments, or full-video labels.', source: `${gjYoutube}/YoutubeConfig.json#L202-L286` },
 				{ status: 'partial', label: 'Forks only', note: 'NewPipe doesn\'t include SponsorBlock. Unofficial forks add it.', source: 'https://newpipe.net/blog/pinned/newpipe-and-online-advertising/' },
@@ -395,7 +395,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'partial', label: 'Web extension', note: 'Works on the website through a browser extension. The apps don\'t support it.', source: 'https://dearrow.ajay.app/' },
 			] },
 			{ name: 'Return YouTube Dislike', url: 'https://returnyoutubedislike.com/', image: '/compare-icons/return-youtube-dislike.svg', cells: [
-				{ status: 'yes', note: 'Optionally shows estimated dislike counts.', source: 'https://opentubex.org/extra-features/#return-youtube-dislike-support' },
+				{ status: 'yes', note: 'Optionally shows estimated dislike counts.', source: 'https://opentubex.org/features/subscriptions-and-library/#return-youtube-dislike-support' },
 				{ status: 'no', note: 'Not included.', source: 'https://github.com/FreeTubeApp/FreeTube/blob/v0.26.0-beta/static/locales/en-US.yaml' },
 				{ status: 'yes', label: 'YouTube plugin', note: 'An option in the YouTube plugin shows estimated dislike counts.', source: `${gjYoutube}/YoutubeConfig.json#L189-L200` },
 				{ status: 'partial', label: 'Forks only', note: 'NewPipe doesn\'t include it. Forks such as PipePipe add it.', source: 'https://github.com/InfinityLoop1308/PipePipe#beyond-newpipe' },

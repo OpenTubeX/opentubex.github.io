@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting and bug reports
-description: Work through common problems and give maintainers the details they need.
+description: Work through common problems and give the maintainer the details they need.
 order: 6
 icon: lucide:bug
 ---

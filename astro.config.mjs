@@ -64,6 +64,8 @@ export default defineConfig({
 		{ provider: fontProviders.bunny(), name: 'IBM Plex Sans', cssVariable: '--font-body', weights: [400, 500, 600], styles: ['normal'] },
 		{ provider: fontProviders.bunny(), name: 'Space Grotesk', cssVariable: '--font-display', weights: [500, 600, 700], styles: ['normal'] },
 		{ provider: fontProviders.bunny(), name: 'IBM Plex Mono', cssVariable: '--font-mono', weights: [400, 500], styles: ['normal'], fallbacks: ['ui-monospace', 'monospace'] },
+		// The app's own font, for the player controls on the homepage.
+		{ provider: fontProviders.bunny(), name: 'Geist', cssVariable: '--font-app', weights: [400, 600], styles: ['normal'], subsets: ['latin'] },
 	],
 	redirects: {
 		'/download': '/downloads/',
@@ -77,9 +79,8 @@ export default defineConfig({
 		'/comparison': '/compare/',
 		'/comparisons': '/compare/',
 		'/privacy-policy': '/privacy/',
-		'/features': '/extra-features/',
-		'/feature': '/extra-features/',
-		'/extra-feature': '/extra-features/',
+		'/feature': '/features/',
+		'/extra-feature': '/features/',
 	},
 	// Contributor avatars are downloaded during the build and served from the site.
 	image: { domains: AVATAR_HOSTS },
@@ -93,6 +94,8 @@ export default defineConfig({
 		cachedImages(),
 		expressiveCode(),
 		sitemap({
+			// Only forwards old links to the features page.
+			filter: (page) => new URL(page).pathname !== '/extra-features/',
 			serialize: async (item) => ({ ...item, lastmod: await lastModified(new URL(item.url).pathname) }),
 		}),
 		icon(),

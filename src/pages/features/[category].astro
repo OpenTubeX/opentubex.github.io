@@ -1,0 +1,92 @@
+---
+import { Icon } from 'astro-icon/components';
+import SignalLayout from '../../layouts/SignalLayout.astro';
+import PageHeroTitle from '../../components/PageHeroTitle.astro';
+import PageIndex, { type IndexGroup } from '../../components/PageIndex.astro';
+import FeatureCategoryContent from '../../components/FeatureCategoryContent.astro';
+import { Content } from '../../content/extra-features.md';
+import { featureCategories } from '../../data/features';
+import { FEATURES_PATH } from '../../lib/feature-catalog';
+
+export function getStaticPaths() {
+	return featureCategories.map((category, index) => ({ params: { category: category.slug }, props: { index } }));
+}
+
+interface Props {
+	index: number;
+}
+
+const { index } = Astro.props;
+const category = featureCategories[index];
+const previous = featureCategories[index - 1];
+const next = featureCategories[index + 1];
+const groups: IndexGroup[] = [
+	{
+		label: 'Categories',
+		links: [
+			{ label: 'All features', href: FEATURES_PATH },
+			...featureCategories.map((other) => ({ label: other.title, href: other.href, current: other === category })),
+		],
+	},
+	{ label: 'On this page', links: category.features.map((feature) => ({ label: feature.title, href: `#${feature.slug}` })) },
+];
+const count = category.features.length;
+---
+
+<SignalLayout
+	title={`${category.title} features – OpenTubeX`}
+	description={`${category.summary} ${count} OpenTubeX ${count === 1 ? 'feature' : 'features'}, from ${category.features.slice(0, 3).map((feature) => feature.title).join(', ')} to ${category.features.at(-1)?.title}.`}
+	active="features"
+>
+	<main class="resource-page resource-page--features">
+		<header class="page-hero page-hero--features page-hero--category">
+			<div class="page-hero__mesh" aria-hidden="true"></div>
+			<div class="page-hero__content">
+				<p class="page-hero__eyebrow"><a href={FEATURES_PATH}>Features</a></p>
+				<PageHeroTitle icon={`lucide:${category.icon}`}>{category.title}</PageHeroTitle>
+				<p class="page-hero__lede">{category.summary}</p>
+			</div>
+		</header>
+
+		<section class="section section--features" aria-label={`${category.title} features`}>
+			<div class="features-layout">
+				<PageIndex label="Features" groups={groups} />
+
+				<div class="features-main">
+					<article class="feature-doc" data-image-gallery>
+						<FeatureCategoryContent index={index}><Content /></FeatureCategoryContent>
+					</article>
+
+					<nav class="feature-pager" aria-label="Other feature categories">
+						{previous ? (
+							<a href={previous.href} rel="prev">
+								<span><Icon name="lucide:arrow-left" aria-hidden="true" />Previous</span>
+								{previous.title}
+							</a>
+						) : (
+							<a href={FEATURES_PATH}>
+								<span><Icon name="lucide:arrow-left" aria-hidden="true" />Overview</span>
+								All features
+							</a>
+						)}
+						{next ? (
+							<a href={next.href} rel="next">
+								<span>Next<Icon name="lucide:arrow-right" aria-hidden="true" /></span>
+								{next.title}
+							</a>
+						) : (
+							<a href={FEATURES_PATH}>
+								<span>Overview<Icon name="lucide:arrow-right" aria-hidden="true" /></span>
+								All features
+							</a>
+						)}
+					</nav>
+				</div>
+			</div>
+		</section>
+	</main>
+</SignalLayout>
+
+<script>
+	import '../../scripts/docs-toc';
+</script>
