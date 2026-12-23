@@ -3,6 +3,7 @@
  * for the current scroll position, then places every device so that its video area lies exactly under the film.
  * Without it, the sections show still captures instead, see index.ts.
  */
+import positions from '../../assets/home/positions.json';
 import { detectOS } from '../../lib/detect-os';
 import { createGlow } from './glow';
 import { clamp, ease, mix, smooth } from './math';
@@ -12,19 +13,22 @@ import { createPlayer } from './player';
 const AR = 1280 / 536;
 const BASE = 1000;
 /**
- * Where the video is inside each capture, in the CSS pixels of the capture. The captures in src/assets/home show the
- * TV layout at 1920 × 1080, the app's window at 1440 × 900 and the phone app at 412 × 892, most of them at twice that
- * resolution. After taking them again, these numbers and those in glow.ts have to be measured again.
+ * Where the film goes in a capture. The app measured the place of its own video there, whose shape may differ. The film
+ * covers that place, and `crop` is the share it loses at each side. The captures and positions.json come from
+ * `pnpm run screenshots:homepage` in the app's repository.
  */
+function hole({ window: [w, h], video: [x, y, width, height] }: { window: number[]; video: number[] }, scale = 1) {
+	const video = Math.max(width, height * AR);
+	return {
+		w: w * scale, h: h * scale, x: (x + (width - video) / 2) * scale, y: (y + (height - video / AR) / 2) * scale,
+		video: video * scale, crop: (1 - width / video) / 2,
+	};
+}
 const HOLES = {
-	tv: { w: 1920, h: 1080, x: 1260 - (216 * AR) / 2, y: 862, video: 216 * AR },
-	desktop: { w: 1440, h: 900, x: 18, y: 120, video: 930.65625 },
-	// Its player has the usual 16:9. The film is wider, so the phone cuts its sides off.
-	phone: { w: 412, h: 892, x: 206 - (231.75 * AR) / 2, y: 60, video: 231.75 * AR },
-	night: { w: 1440, h: 900, x: 18, y: 120, video: 930.65625 },
-	themes: { w: 1440, h: 900, x: 18, y: 120, video: 930.65625 },
-	tabs: { w: 1440, h: 900, x: 18, y: 120, video: 930.65625 },
-	mini: { w: 1440, h: 900, x: 1064, y: 733.4, video: 360 },
+	// Drawn larger, so it stays sharp.
+	tv: hole(positions['tv-feed'], 2),
+	desktop: hole(positions.watch), phone: hole(positions['phone-watch']), night: hole(positions.ambient),
+	themes: hole(positions.theme), tabs: hole(positions.tabs), mini: hole(positions.mini),
 };
 type Name = keyof typeof HOLES;
 type Device = 'tv' | 'desktop' | 'phone';
@@ -89,7 +93,7 @@ export function startStage(root: HTMLElement) {
 	const phoneState = (cx: number, y: number, h: number): State => {
 		const s = h / (892 + 30); const w = 412 * s;
 		return {
-			video: inside('phone', cx - w / 2, y + 30 * s, w), crop: (1 - 412 / HOLES.phone.video) / 2, radius: 0,
+			video: inside('phone', cx - w / 2, y + 30 * s, w), crop: HOLES.phone.crop, radius: 0,
 			frame: { x: cx - w / 2, y, w, h }, frameRadius: 40 * s, bezel: Math.max(5, 10 * s), show: 1, layers: { phone: 1 }, controls: { phone: 1 },
 		};
 	};
@@ -97,7 +101,7 @@ export function startStage(root: HTMLElement) {
 		const h = (w * 9) / 16; const x = cx - w / 2; const y = cy - h / 2;
 		return {
 			video: feed ? inside('tv', x, y, w) : { x, y: y + (h - w / AR) / 2, w },
-			crop: feed ? (1 - 384 / (216 * AR)) / 2 : 0, radius: feed ? 16 * (w / 1920) : 0,
+			crop: feed ? HOLES.tv.crop : 0, radius: feed ? 16 * (w / 1920) : 0,
 			frame: { x, y, w, h }, frameRadius: 4, bezel: Math.max(5, w * 0.011), show: 1,
 			layers: { black: 1, tv: feed ? 1 : 0, stand: 1 }, controls: { [feed ? 'card' : narrow ? 'compact' : 'player']: 1 },
 		};
@@ -141,10 +145,13 @@ export function startStage(root: HTMLElement) {
 		return { video: { x, y, w }, crop: 0, radius: (10 * w) / CONTROLS.mini, frame: { x, y, w, h }, frameRadius: 9, bezel: 0, show: 0, layers: { lift: 1 }, controls: { mini: 1 } };
 	}
 	/** The feed behind the window in the hero: how wide it is and how much of it is visible above, relative to the window. Its first row of videos stays uncovered. */
-	const BACK = { width: 0.94, shown: (0.94 * 388) / 1440 };
+	const [, firstRow, , rowHeight] = positions.feed.video;
+	const BACK = { width: 0.94, shown: (0.94 * (firstRow + rowHeight + 16)) / 1440 };
+	/** The player and the details below it, without the playlist next to them. */
+	const column = { top: HOLES.desktop.y - HOLES.desktop.x, width: HOLES.desktop.video + 2 * HOLES.desktop.x };
 	/** The film stays in one window for several features. Only the camera moves. */
 	const windows = (frame: Rect, whole: number, tabs: number) => ({
-		sponsorblock: camera(['desktop'], frame, 0, 102, 966.66), menu: camera(['desktop'], frame, 0, 102, 966.66),
+		sponsorblock: camera(['desktop'], frame, 0, column.top, column.width), menu: camera(['desktop'], frame, 0, column.top, column.width),
 		ambient: camera(['desktop', 'night'], frame, 0, 0, whole), themes: camera(['desktop', 'themes'], frame, 0, 0, whole),
 		tabs: camera(['tabs'], frame, 0, 0, tabs),
 	});
@@ -194,7 +201,7 @@ export function startStage(root: HTMLElement) {
 			mini.width = Math.min(mini.width, 320 + margin * 0.8);
 			const heroW = Math.min(W * 0.54, H * 0.93, 1280);
 			S = {
-				hero: windowState('desktop', W - edge * 0.6 - heroW, H / 2 + heroW * (BACK.shown / 2 - 0.3125), heroW), feed: tvState(tvX, H * 0.46, tvW, true), ...windows({ x: (W - edge - Math.min(W * 0.25, 448) - bigW) * 0.4, y: H * 0.47 - bigW * 0.3125, w: bigW, h: bigW * 0.625 }, 1440, 966.66),
+				hero: windowState('desktop', W - edge * 0.6 - heroW, H / 2 + heroW * (BACK.shown / 2 - 0.3125), heroW), feed: tvState(tvX, H * 0.46, tvW, true), ...windows({ x: (W - edge - Math.min(W * 0.25, 448) - bigW) * 0.4, y: H * 0.47 - bigW * 0.3125, w: bigW, h: bigW * 0.625 }, 1440, column.width),
 				phone: phoneState(W * 0.5, H * 0.47 - phoneH / 2, phoneH),
 				mini: windowState('mini', W - edge - winW, H * 0.47 - winW * 0.3125, winW),
 			};
