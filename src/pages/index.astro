@@ -599,6 +599,13 @@ const structuredData = {
 
 	.is-live .scene { position: relative; z-index: 4; height: calc(var(--h) * var(--len)); pointer-events: none; scroll-margin-top: var(--nav-h); }
 	.is-live .scene .pin { position: sticky; top: var(--nav-h); height: var(--h); display: block; padding: 0; }
+	/* On touch screens, a flick stops at the next scene instead of flying over several, and never between two, where the text is hidden. */
+	@media (pointer: coarse) {
+		:global(html:has(.home.is-live)) { scroll-snap-type: y mandatory; }
+		.is-live :is(.hero, .scene, .wall) { scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: var(--nav-h); }
+		/* Reaches past the footer, so everything from here on scrolls freely. */
+		.is-live .wall { scroll-margin-bottom: 100000px; }
+	}
 	.is-live .copy { position: absolute; left: var(--edge); top: 46%; width: min(25vw, 28rem); transform: translateY(-50%); opacity: var(--in, 1); }
 	.is-live .scene:not(.is-off) .copy > * { pointer-events: auto; }
 	.is-live .scene--right .copy { left: auto; right: var(--edge); }

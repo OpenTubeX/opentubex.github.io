@@ -155,6 +155,10 @@ export function startStage(root: HTMLElement) {
 		ambient: camera(['desktop', 'night'], frame, 0, 0, whole), themes: camera(['desktop', 'themes'], frame, 0, 0, whole),
 		tabs: camera(['tabs'], frame, 0, 0, tabs),
 	});
+	/** How far a section can scroll before the next one shows, even without the address bar. Where the page snaps to the sections, it can't rest any further down. */
+	const travel = (height: number) => Math.max(0, height - layerTop - full);
+	/** The scroll distance until the last theme is there. */
+	const themed = () => travel(scenes.themes.height) * 0.96;
 	const order = ['hero', ...[...root.querySelectorAll<HTMLElement>('.scene')].map(({ id }) => id)];
 
 	function measure() {
@@ -451,7 +455,7 @@ export function startStage(root: HTMLElement) {
 			else if (scrollY === picked.y) picked = undefined;
 		}
 		if (picked) picked.y = scrollY;
-		wipe = picked?.wipe ?? clamp(held('themes') / 0.96) * themeShots.length;
+		wipe = picked?.wipe ?? clamp((y - scenes.themes.top) / themed()) * themeShots.length;
 		themeShots.forEach((shot, index) => {
 			const onTop = picked?.index === index;
 			const edge = 100 - (onTop ? smooth(0, WIPE, now - picked!.start) : clamp(wipe - index)) * 130;
@@ -529,12 +533,12 @@ export function startStage(root: HTMLElement) {
 		link.addEventListener('focus', () => pick(link));
 	});
 	swatches.forEach((swatch, index) => swatch.addEventListener('click', () => {
-		const { el, height } = scenes.themes;
+		const { el } = scenes.themes;
 		if (picked) picked.next = index === picked.index ? undefined : index;
 		// Nothing lies between neighbors, so scrolling is enough.
 		else if (Math.abs(index + 1 - wipe) > 1) picked = { wipe, index, start: performance.now(), y: scrollY };
 		schedule();
-		scrollTo({ top: el.getBoundingClientRect().top + scrollY - layerTop + (height - H) * 0.96 * ((index + 1) / swatches.length) });
+		scrollTo({ top: el.getBoundingClientRect().top + scrollY - layerTop + themed() * ((index + 1) / swatches.length) });
 	}));
 	const os = detectOS(navigator) ?? 'Linux';
 	pick(root.querySelector<HTMLElement>(`[data-os="${os === 'Android' && /TV/.test(navigator.userAgent) ? 'TV' : os}"]`)!);
@@ -587,7 +591,7 @@ export function startStage(root: HTMLElement) {
 	const reachable = (scope: ParentNode) => [...scope.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input, [tabindex="0"]')]
 		.filter((element) => element.tabIndex >= 0 && element.getClientRects().length && getComputedStyle(element).visibility === 'visible' && !element.closest('[inert]'));
 	const settle = (section: HTMLElement) => {
-		const y = scrollY - top + layerTop; const last = section.offsetTop + Math.max(0, section.offsetHeight - H);
+		const y = scrollY - top + layerTop; const last = section.offsetTop + travel(section.offsetHeight);
 		if (y < section.offsetTop || y > last) scrollTo({ top: clamp(y, section.offsetTop, last) + top - layerTop });
 	};
 	/** Puts the focus on the heading of a section, so the keyboard goes on from there. */
