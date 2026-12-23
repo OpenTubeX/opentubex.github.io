@@ -7,7 +7,7 @@ This policy explains how the OpenTubeX website, desktop app, and mobile app hand
 - The website has no accounts, advertising, analytics, or visitor tracking.
 - The apps keep your subscriptions, playlists, history, and settings on your device. They leave it only if you turn on sync or sign in to YouTube or Twitch. Sync is end-to-end encrypted.
 - To load videos, the app contacts YouTube, an Invidious instance, or another platform. Those services see your IP address and what you request. OpenTubeX does not make you anonymous.
-- A few requests happen by default: update checks, internet connectivity checks, Twitch and Kick live notifications, and downloads of `yt-dlp` and FFmpeg. You can [turn them off](#reduce-what-the-app-sends).
+- A few requests happen by default: update checks, internet connectivity checks, live notifications for the Twitch and Kick channels you follow, and downloads of `yt-dlp` and FFmpeg. You can [turn them off](#reduce-what-the-app-sends).
 
 ## Operator and contact
 
@@ -98,7 +98,7 @@ These requests happen unless you turn them off:
 
 - **Update checks.** GitHub sees your IP address, timing, and standard request headers. Turn them off under **Settings → General → Behavior → Check for updates**.
 - **Internet connectivity checks.** A server hosted by GrapheneOS sees your IP address, timing, and standard request headers such as the User-Agent. The app sends a `HEAD` request to `connectivitycheck.grapheneos.network/generate_204` with no cookies, referrer, or body. It checks at startup, when you return to the app, after connection changes, and while recovering from network errors, and retries failed checks while the system reports a connection. Turn them off under **Settings → Privacy → Internet connectivity checks**.
-- **Twitch and Kick live notifications.** The app checks the Twitch and Kick channels you follow every few minutes.
+- **Twitch and Kick live notifications.** The app checks the Twitch and Kick channels you follow every few minutes. Each platform sees your IP address, which of its channels you follow, and timing. Turn them off under **Settings → General → Notifications → Notify when followed Twitch and Kick channels go live**.
 - **`yt-dlp` and FFmpeg downloads** on desktop and Android. The app downloads missing tools from GitHub when needed. On Linux and macOS, FFmpeg comes from ffmpeg.martin-riedl.de. These servers see your IP address, timing, and your operating system and processor type. **Settings → Advanced → External software → Managed tool updates** controls updates. Desktop updates automatically by default, Android asks first, and you can also choose manual updates only.
 
 ### Optional features
