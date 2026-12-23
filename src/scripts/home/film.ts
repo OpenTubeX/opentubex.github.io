@@ -6,11 +6,10 @@
 import positions from '../../assets/home/positions.json';
 import { detectOS } from '../../lib/detect-os';
 import { createGlow } from './glow';
-import { clamp, ease, mix, smooth } from './math';
+import { AR, clamp, ease, mix, smooth } from './math';
 import { createPalette } from './palette';
 import { createPlayer } from './player';
 
-const AR = 1280 / 536;
 const BASE = 1000;
 /**
  * Where the film goes in a capture. The app measured the place of its own video there, whose shape may differ. The film

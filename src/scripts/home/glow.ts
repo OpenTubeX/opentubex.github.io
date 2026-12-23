@@ -1,5 +1,5 @@
 import positions from '../../assets/home/positions.json';
-import { clamp } from './math';
+import { AR, clamp } from './math';
 
 /**
  * Expanded Ambient Mode, calculated like in the app: the blurred film fills the window behind the interface, and a
@@ -15,12 +15,14 @@ function rimOf(phone: boolean) {
 	const { window: [across, down], video: [left, top, width, height] } = phone ? positions['phone-ambient'] : positions.ambient;
 	const above = phone ? STATUS : 0; const sx = WIDTH / across; const sy = HEIGHT / (down + above);
 	const [x0, y0, w, h] = [(left - width * 0.04) * sx, (top + above - height * 0.05) * sy, width * 1.08 * sx, height * 1.14 * sy];
+	/** The share of the film's width that the player shows. On phones, it cuts off the sides. */
+	const shown = Math.min(1, width / (height * AR));
 	/** One box edge, blurred. */
 	const fade = (distance: number, scale: number) => 1 / (1 + Math.exp((-1.7 * distance) / (52 * scale)));
 	const pixel = (value: number, size: number) => clamp(Math.floor(value * size), 0, size - 1);
 	return Array.from({ length: WIDTH * HEIGHT }, (_, index) => {
 		const x = (index % WIDTH) + 0.5 - x0; const y = Math.floor(index / WIDTH) + 0.5 - y0;
-		return { from: pixel(y / h, HEIGHT) * WIDTH + pixel(x / w, WIDTH), share: fade(x, sx) * fade(w - x, sx) * fade(y, sy) * fade(h - y, sy) };
+		return { from: pixel(y / h, HEIGHT) * WIDTH + pixel(0.5 + (x / w - 0.5) * shown, WIDTH), share: fade(x, sx) * fade(w - x, sx) * fade(y, sy) * fade(h - y, sy) };
 	});
 }
 const kernel = Array.from({ length: BLUR * 4 + 1 }, (_, index) => Math.exp(-((index - BLUR * 2) ** 2) / (2 * BLUR ** 2)));

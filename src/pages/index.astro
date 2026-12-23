@@ -223,6 +223,7 @@ const structuredData = {
 		</section>
 
 		<section class="scene scene--right scene--dark" id="themes" data-scene="themes" aria-labelledby="themes-title" style="--len:2.3">
+			<span id="ambient"></span>
 			<div class="rail"><div class="pin">
 				<div class="copy">
 					<h2 id="themes-title">Make it look like yours</h2>
@@ -231,7 +232,7 @@ const structuredData = {
 						{themes.map(({ name, background, accent }) => <li><span class="swatch" data-button style={`--bg:${background};--accent-color:${accent}`}><i aria-hidden="true"></i>{name}</span></li>)}
 						<li data-ambient><span class="swatch swatch--ambient" data-button><i aria-hidden="true"></i>Ambient Mode</span></li>
 					</ol>
-					<div class="strength try" id="ambient">
+					<div class="strength try">
 						<label for="strength">Ambient Mode strength</label>
 						<output for="strength" data-strength-value>100%</output>
 						<input id="strength" type="range" min="0" max="100" step="5" value="100" data-strength />
@@ -484,6 +485,9 @@ const structuredData = {
 	.swatches .swatch--ambient i { background: linear-gradient(100deg, #14323c, #b4532a 55%, #f0a04b); }
 	.swatches .is-on .swatch { color: var(--ink); } .swatches .is-on i { box-shadow: 0 0 0 2px var(--mist), 0 0 0 4px var(--accent); }
 	.home:not(.is-live) .try { display: none; }
+	/* Links to #ambient lead to where Ambient Mode is on, like showAmbient() in home/film.ts. */
+	#ambient { position: absolute; scroll-margin-top: var(--nav-h); }
+	.is-live #ambient { top: calc((100% - var(--h) - var(--nav-h) - var(--spare)) * 0.98); }
 	@media (hover: none) { .with-keys { display: none; } }
 	/* Headings only take the focus to show the keyboard where it goes on. */
 	h1, h2 { outline: none; }
