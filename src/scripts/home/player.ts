@@ -381,14 +381,15 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 	return {
 		video, state, sync, toggle, setPlaying, setSpeed, seek, showView,
 		close(closed: boolean) { state.closed = closed; root.classList.toggle('is-closed', closed); sync(); changed(); },
-		/** Turns SponsorBlock on for its scene, and starts the film shortly before the first part. */
+		/** Turns SponsorBlock on for its scene, together with the colors on the seek bar, and starts the film shortly before the first part. */
 		guard(on: boolean) {
 			if (on === guarding) return;
 			guarding = on;
+			root.classList.toggle('is-guarding', on);
 			if (!on) { hideNotice(); allowed = undefined; return; }
 			const first = parts.find((part) => part.on);
-			// Not worth a download for visitors who save data.
-			if (first && video.src && !(position() > first.from - 3 && position() < first.from)) seek(Math.max(0, first.from - 2.5));
+			// Not worth a download for visitors who save data. Otherwise, the film may only be about to load.
+			if (first && (video.src || state.playing) && !(position() > first.from - 3 && position() < first.from)) seek(Math.max(0, first.from - 2.5));
 		},
 	};
 }

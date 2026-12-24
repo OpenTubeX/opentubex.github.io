@@ -68,7 +68,7 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 	}
 
 	/** How far each feature has come in, 0 to 1. */
-	const fx = { seek: 0, menu: 0, ambient: 0, palette: 0, downloads: 0, off: 0 };
+	const fx = { menu: 0, ambient: 0, palette: 0, downloads: 0, off: 0 };
 	// On phones, the menu covers the player, so it makes way for finding the other point.
 	const player = createPlayer(root, () => schedule(), (keyboard) => { if (narrow) openMenu(false, keyboard); });
 	const { video } = player;
@@ -389,7 +389,6 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 			if (!amount) continue;
 			element.style.transform = `translate(${v.x}px, ${v.y}px) scale(${scale})`;
 			element.style.clipPath = clip(scale, 0);
-			element.style.setProperty('--parts', String(fx.seek));
 			element.style.setProperty('--reach', `${Math.min(0, 14 - 22 / scale)}px`);
 		}
 		const left = Math.max(0, v.x + Math.max(0, cut.left)); const right = Math.min(W, v.x + v.w - Math.max(0, cut.right));
@@ -405,7 +404,8 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		const floor = base - (narrow ? (74 * v.w) / CONTROLS.compact : (68 * v.w) / CONTROLS.player);
 		const tall = (name: string) => sizes[name].h / sizes[name].w;
 		const notice = narrow ? shown * 0.84 : clamp(shown * 0.42, 176, 380);
-		place('notice', fx.seek, right - 10 - notice, floor - notice * tall('notice'), notice);
+		// It fades on its own.
+		place('notice', 1, right - 10 - notice, floor - notice * tall('notice'), notice);
 		const ceiling = Math.max(v.y, f.y) + 8;
 		const menu = Math.min(shown * 0.66, 620, (floor - ceiling) / tall('menu'));
 		// The phone app lays it over the whole player.
@@ -473,8 +473,8 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		/** Comes in with its scene and is gone before the next one has settled. */
 		const amount = (id: string) => smooth(0.66, 0.94, entered(id)) * (1 - smooth(0.02, 0.26, entered(order[order.indexOf(id) + 1] ?? 'wall')));
 
-		fx.seek = amount('sponsorblock');
-		player.guard(entered('sponsorblock') > 0.9 && entered('menu') < 0.1);
+		// As soon as the player and the text are there, and until they make way. The page can stop anywhere, so nothing here is halfway in.
+		player.guard(entered('sponsorblock') > (narrow ? 0.65 : 0.5) && entered('menu') < (narrow ? 0.2 : 0.5));
 		fx.menu = amount('menu');
 		// It opens with its tiles.
 		if (!fx.menu) { player.showView('main'); sheet = { open: true, from: 1, start: -1e9 }; }
