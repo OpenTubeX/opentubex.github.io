@@ -11,7 +11,7 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 
 	/* Play and pause */
 	const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
-	const state = { playing: !saveData, visible: true, closed: false, zoom: 1, noticed: false };
+	const state = { playing: !saveData, visible: true, closed: false, zoom: 1, ambient: false, noticed: false };
 	/** Picked in the menu. */
 	let quality = 'Auto';
 	/** AV1 is much smaller. This film is small enough to decode it without special hardware. */
@@ -216,6 +216,11 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 		tiles[name].classList.toggle('is-active', active);
 		if (label) tiles[name].querySelector('b')!.textContent = label;
 	}
+	/** A tile that turns something on and off. */
+	function setToggle(name: string, on: boolean) {
+		setTile(name, on ? 'On' : 'Off', on);
+		tiles[name].ariaPressed = String(on);
+	}
 	/** A view with a slider, buttons for its steps, and presets, which lead back to the menu. `late` waits for the end of a drag. */
 	function createLevel(name: string, show: (value: number) => string, pick: (value: number) => void, late = false) {
 		const slider = views[name].querySelector('input')!; const text = views[name].querySelector('[data-level-text]')!;
@@ -289,8 +294,12 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 	video.addEventListener('ended', finish);
 	tiles.loop.addEventListener('click', () => {
 		loop = !loop; video.loop = loop && sleep !== 'end';
-		setTile('loop', loop ? 'On' : 'Off', loop);
-		tiles.loop.ariaPressed = String(loop);
+		setToggle('loop', loop);
+	});
+	tiles.ambient.addEventListener('click', () => {
+		state.ambient = !state.ambient;
+		setToggle('ambient', state.ambient);
+		changed();
 	});
 
 	for (const name of ['audio', 'captions', 'resolution']) {
