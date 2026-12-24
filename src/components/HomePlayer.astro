@@ -89,7 +89,8 @@ const seek = { 'data-seek': true, role: 'slider', tabindex: 0, 'aria-label': 'Po
 	.seek > * { position: absolute; top: 0; height: 100%; transform-origin: 0 0; }
 	.seek__buffered, .seek__played { left: 0; width: 100%; background: #969696; border-radius: 2px; }
 	.seek__played { background: var(--played); }
-	.seek__part { opacity: var(--parts, 0); transition: scale 0.2s; }
+	.seek__part { opacity: 0; transition: scale 0.2s, opacity 0.3s; }
+	:global(.home.is-guarding) .seek__part { opacity: 1; }
 	.seek__part.is-off { scale: 1 0; }
 	.seek__repeat { min-width: 2px; background: #fff; box-shadow: 0 0 0 1px #0006; opacity: 0.75; }
 	.seek b { top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0009; }
