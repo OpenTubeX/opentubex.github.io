@@ -322,11 +322,13 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		showAmbient();
 	});
 	ambientSwatch.querySelector('button')!.addEventListener('click', showAmbient);
-	for (const link of all('a[href="#ambient"]')) link.addEventListener('click', (event) => { if (live) { event.preventDefault(); showAmbient(); } });
 
 	/** Whether the menu is open while its scene is on the stage. It fades like in the app. */
 	let sheet = { open: true, from: 1, start: -1e9 };
 	const opened = () => mix(sheet.from, Number(sheet.open), clamp((performance.now() - sheet.start) / 150));
+	/** Ambient Mode of the player menu. Like the zoom, it only shows while the scene of the menu is on the stage. */
+	let lamp = { on: false, from: 0, start: -1e9 };
+	const lighted = () => mix(lamp.from, Number(lamp.on), clamp((performance.now() - lamp.start) / 300));
 	/** Shows a part of the interface that is drawn in the app's pixels, `width` pixels wide on the page. */
 	function place(name: string, amount: number, x: number, y: number, width: number, from = 0.92) {
 		const element = pops[name];
@@ -476,9 +478,13 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		fx.seek = amount('sponsorblock');
 		player.guard(entered('sponsorblock') > 0.9 && entered('menu') < 0.1);
 		fx.menu = amount('menu');
+		// Its Ambient Mode shows this screen at once.
+		if (fx.menu) need('night');
 		// It opens with its tiles.
 		if (!fx.menu) { player.showView('main'); sheet = { open: true, from: 1, start: -1e9 }; }
-		fx.ambient = smooth(0.78, 0.94, (y - scenes.themes.top) / Math.max(1, travel(scenes.themes.height))) * (1 - smooth(0.05, 0.5, entered('tabs')));
+		if (player.state.ambient !== lamp.on) lamp = { on: player.state.ambient, from: lighted(), start: performance.now() };
+		// The menu's own scene, or the end of the themes.
+		fx.ambient = Math.max(fx.menu * lighted(), smooth(0.78, 0.94, (y - scenes.themes.top) / Math.max(1, travel(scenes.themes.height))) * (1 - smooth(0.05, 0.5, entered('tabs'))));
 		if (fx.ambient) state = { ...state, layers: { ...state.layers, night: fx.ambient } };
 		root.classList.toggle('is-dark', fx.ambient > 0.5);
 		// Ctrl+K works from anywhere, so the page may still be on its way here.
@@ -570,7 +576,7 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 			scenes[id].el.classList.toggle('is-off', !show);
 			mark(stops[index], entered(id) > 0.5 && entered(sections[index + 1]) <= 0.5);
 		});
-		return !!picked || now - sheet.start < 170 || now - tween.start < 700 || now - mini.glide.start < 420 || !!power && now - power.start < 300;
+		return !!picked || now - sheet.start < 170 || now - lamp.start < 320 || now - tween.start < 700 || now - mini.glide.start < 420 || !!power && now - power.start < 300;
 	}
 
 	let layerTop = 0; let queued = false;

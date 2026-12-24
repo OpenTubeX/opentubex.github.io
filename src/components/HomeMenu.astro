@@ -13,7 +13,7 @@ const tiles = [
 	{ id: 'speed', label: 'Playback speed', value: '1x', opens: true },
 	{ id: 'resolution', label: 'Resolution', value: 'Auto', opens: true },
 	{ id: 'sleep', label: 'Sleep timer', value: 'Off', opens: true },
-	{ id: 'ambient', label: 'Ambient Mode', value: 'Off', href: '#ambient' },
+	{ id: 'ambient', label: 'Ambient Mode', value: 'Off', pressed: false },
 	{ id: 'zoom', label: 'Zoom', value: 'Off', opens: true },
 	{ id: 'loop', label: 'Loop', value: 'On', pressed: true },
 	{ id: 'repeat', label: 'Set repeat start', value: 'Off' },
@@ -35,23 +35,19 @@ const choices = [
 <div class="menu" data-pop="menu" role="group" aria-label="Player menu">
 	<button type="button" class="menu__close" data-menu-close aria-label="Close"><PlayerIcon name="mini-close" size={24} /></button>
 	<div class="menu__view menu__view--main is-shown" data-view="main">
-		{tiles.map((tile) => {
-			const Tag = 'href' in tile ? 'a' : 'button';
-			return (
-				<Tag
-					type={'href' in tile ? undefined : 'button'}
-					href={'href' in tile ? tile.href : undefined}
-					class:list={['menu__tile', { 'is-active': 'pressed' in tile, 'menu__tile--opens': 'opens' in tile, 'menu__tile--crossed': tile.id === 'captions' }]}
-					data-tile={tile.id}
-					data-opens={'opens' in tile ? tile.id : undefined}
-					aria-haspopup={'opens' in tile ? 'true' : undefined}
-					aria-pressed={'pressed' in tile ? 'true' : undefined}
-					hidden={'hidden' in tile}
-				>
-					<PlayerIcon name={tile.id} size={20} /><b>{tile.label}</b>{'value' in tile && <small>{tile.value}</small>}
-				</Tag>
-			);
-		})}
+		{tiles.map((tile) => (
+			<button
+				type="button"
+				class:list={['menu__tile', { 'is-active': 'pressed' in tile && tile.pressed, 'menu__tile--opens': 'opens' in tile, 'menu__tile--crossed': tile.id === 'captions' }]}
+				data-tile={tile.id}
+				data-opens={'opens' in tile ? tile.id : undefined}
+				aria-haspopup={'opens' in tile ? 'true' : undefined}
+				aria-pressed={'pressed' in tile ? String(tile.pressed) : undefined}
+				hidden={'hidden' in tile}
+			>
+				<PlayerIcon name={tile.id} size={20} /><b>{tile.label}</b>{'value' in tile && <small>{tile.value}</small>}
+			</button>
+		))}
 	</div>
 	{levels.map(({ id, label, min, max, step, value, text, presets }) => (
 		<div class="menu__view" data-view={id} role="group" aria-label={label}>
