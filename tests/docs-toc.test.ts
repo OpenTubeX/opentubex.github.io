@@ -6,7 +6,7 @@ const script = new Bun.Transpiler({ loader: 'ts', target: 'browser' }).transform
 	readFileSync('src/scripts/docs-toc.ts', 'utf8').replace('export {};', ''),
 );
 
-function setup(initialScroll = 0, ids = ['first', 'second', 'last'], headingIds = ids) {
+function setup(initialScroll = 0, ids = ['first', 'second', 'last'], headingIds = ids, page = '.resource-page') {
 	const listeners = new Map<string, () => void>();
 	const frames: (() => void)[] = [];
 	const window = {
@@ -35,7 +35,8 @@ function setup(initialScroll = 0, ids = ['first', 'second', 'last'], headingIds 
 	}));
 	const toc = {
 		querySelectorAll: (selector: string) => selector === 'a[href^="#"]' ? links : [guide, ...links],
-		querySelector: () => select,
+		querySelector: (selector: string) => selector === '[data-jump-select]' ? select : null,
+		closest: (selector: string) => selector === page ? {} : null,
 	};
 	const document = {
 		documentElement: { scrollHeight: 3200 },
@@ -79,6 +80,16 @@ test('scrolling updates the section and keeps it active between headings', () =>
 	expect(links[1].active).toBe(true);
 	scroll(500);
 	expect(links.map((link) => link.active)).toEqual([true, false, false]);
+});
+
+test('the changelog highlights nothing above its first release and resets the picker there', () => {
+	const { links, select, scroll } = setup(0, undefined, undefined, 'main');
+	expect(links.some((link) => link.active)).toBe(false);
+	scroll(1250);
+	expect(select.value).toBe('#second');
+	scroll(0);
+	expect(links.some((link) => link.active)).toBe(false);
+	expect(select.value).toBe('');
 });
 
 test('a restored scroll position highlights the section on initialization', () => {
