@@ -229,6 +229,11 @@ body.signal-body {
   pointer-events: none;
 }
 
+/* A phone held sideways has no height to spare. */
+@media (max-height: 30rem) and (min-aspect-ratio: 3/2) {
+  :root { --nav-h: 3.25rem; }
+}
+
 /* ——— Nav ——— */
 .nav {
   position: sticky;
@@ -2872,6 +2877,25 @@ a.version-chip:hover .version-chip__dot {
 
   .nav__links > a::after {
     display: none;
+  }
+}
+
+/* Below each other, the links don't fit on a phone held sideways. */
+@media (max-width: 60rem) and (max-height: 30rem) and (min-aspect-ratio: 3/2) {
+  .nav.is-open .nav__links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+    max-height: calc(100dvh - var(--nav-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .nav__actions { grid-column: 1 / -1; }
+
+  .theme-select__menu {
+    top: auto;
+    bottom: calc(100% + 0.35rem);
   }
 }
 

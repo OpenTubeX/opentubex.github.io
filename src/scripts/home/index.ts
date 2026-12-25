@@ -1,14 +1,15 @@
 /** Decides between the moving stage and the still captures of the homepage. */
 import { detectOS } from '../../lib/detect-os';
+import { MOVES, NARROW, SHORT } from './data';
 import { startStage } from './film';
 
 const root = document.querySelector<HTMLElement>('.home')!;
-/** The same condition as in the script at the top of index.astro, which sets `is-live` before the first paint. */
-const moves = matchMedia(root.dataset.moves!);
+/** The same condition as in the script at the top of index.astro, which sets `is-live` and `is-short` before the first paint. */
+const moves = matchMedia(MOVES); const short = matchMedia(SHORT); const narrow = matchMedia(NARROW);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const video = root.querySelector('video') as HTMLVideoElement & { webkitDisplayingFullscreen?: boolean };
 let stage: ReturnType<typeof startStage> | undefined;
-const now = () => ({ width: innerWidth, height: innerHeight, reduced: reduced.matches });
+const now = () => ({ width: innerWidth, height: innerHeight, reduced: reduced.matches, narrow: narrow.matches });
 let seen = now();
 
 // The visitor's own system comes first in the list of downloads.
@@ -23,17 +24,18 @@ function start() {
 		// Tells the script in index.astro that nothing went wrong.
 		root.dataset.stage = '';
 	} catch (error) {
-		root.classList.remove('is-live');
+		root.classList.remove('is-live', 'is-short');
 		throw error;
 	}
 }
 function change() {
 	// A film in fullscreen turns with the phone, and the page behind it must not stop it.
 	if (document.fullscreenElement || video.webkitDisplayingFullscreen) return;
-	// Phones hide and show their address bar while scrolling. A split screen changes the height by more.
-	const { width, height, reduced: still } = now();
-	if (width === seen.width && Math.abs(height - seen.height) < 130 && still === seen.reduced && matchMedia('(hover: none)').matches) return;
+	// Phones hide and show their address bar while scrolling. A split screen changes the height by more. The styles for phones follow every change, though.
+	const { width, height, reduced: still, narrow: upright } = now();
+	if (width === seen.width && Math.abs(height - seen.height) < 130 && still === seen.reduced && upright === seen.narrow && matchMedia('(hover: none)').matches) return;
 	seen = now();
+	root.classList.toggle('is-short', moves.matches && short.matches);
 	if (moves.matches === root.classList.contains('is-live')) return;
 	root.classList.toggle('is-live', moves.matches);
 	if (stage) stage.set(moves.matches); else if (moves.matches) start();

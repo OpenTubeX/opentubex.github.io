@@ -4,6 +4,7 @@
  * Without it, the sections show still captures instead, see index.ts.
  */
 import positions from '../../assets/home/positions.json';
+import { NARROW } from './data';
 import { createGlow } from './glow';
 import { AR, clamp, ease, mix, smooth } from './math';
 import { createPalette } from './palette';
@@ -75,7 +76,7 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 	const all = (selector: string) => [...root.querySelectorAll<HTMLElement>(selector)];
 	let live = true;
 	/** The same limit as in the styles. A scroll bar makes the page narrower than the window. */
-	const phone = matchMedia('(max-width: 860px)');
+	const phone = matchMedia(NARROW);
 
 	// Without the stage, these are plain text.
 	for (const text of all('[data-button]')) {
@@ -137,6 +138,10 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 	/** The lower edge of the screen. It moves with the address bar. */
 	let low = 0;
 	let narrow = false; let docks = true;
+	/** A low window, such as a phone held sideways. index.ts decides, so nothing changes when the address bar hides. */
+	let short = false;
+	/** Keeps the scene in the middle of a low window while the address bar is hidden, where that adds a lot of its height. */
+	let drop = 0;
 	let device: Device = 'desktop';
 	let scenes: Record<string, { el: HTMLElement; top: number; height: number }> = {};
 	let S: Record<string, State> = {};
@@ -152,7 +157,7 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 	let dockHeight = 0;
 
 	/** The mini player in the corner of the page. It docks to one side, like in the app, and can be dragged and resized. */
-	const mini = { left: false, bottom: 24, width: 320, moved: false, grab: undefined as { x: number; y: number } | undefined, glide: { x: 0, y: 0, start: -1e9 } };
+	const mini = { left: false, bottom: 24, normal: 320, width: 320, moved: false, grab: undefined as { x: number; y: number } | undefined, glide: { x: 0, y: 0, start: -1e9 } };
 	const GAP = 24;
 	/** Free space at the sides of the page. */
 	let margin = 0;
@@ -189,11 +194,11 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 	const both = root.querySelector('.scene--phone')!;
 
 	function measure() {
-		W = layer.clientWidth; full = layer.clientHeight; H = full + parseFloat(getComputedStyle(layer).marginBottom); top = root.offsetTop; length = root.offsetHeight; narrow = phone.matches;
+		W = layer.clientWidth; full = layer.clientHeight; H = full + parseFloat(getComputedStyle(layer).marginBottom); top = root.offsetTop; length = root.offsetHeight; narrow = phone.matches; short = root.classList.contains('is-short');
 		for (const [name, element] of Object.entries(pops)) sizes[name] = { w: element.offsetWidth, h: element.offsetHeight };
 		const end = $('.end');
 		dockHeight = H - $('[data-end-copy]').offsetHeight - 52;
-		docks = !narrow || dockHeight > 130;
+		docks = !short && (!narrow || dockHeight > 130);
 		end.classList.toggle('has-dock', docks);
 		scenes = Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-scene]')].map((el) => [el.dataset.scene!, { el, top: el.offsetTop, height: el.offsetHeight }]));
 
@@ -216,22 +221,27 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 				corner: { video: { x: 10, y: H - 32 - 80 / AR / 2, w: 80 }, crop: 0, radius: 0, frame: { x: 10, y: H - 54, w: 80, h: 45 }, frameRadius: 4, bezel: 0, show: 0, layers: { bar: 1 }, controls: {} },
 			};
 		} else {
-			const edge = margin = Math.max(20, W * 0.06);
-			const tvW = Math.min(W * 0.59, (H * 0.7 * 16) / 9, 1240); const tvX = W - edge - tvW / 2;
-			const bigW = Math.min(W * 0.655, H * 0.8 * 1.6, 1440);
+			const { offsetLeft: edge, offsetWidth: text } = scenes.feed.el.querySelector<HTMLElement>('.copy')!;
+			margin = edge;
+			const tvW = short ? Math.min(W - 2 * edge - text - 28, (H * 0.76 * 16) / 9) : Math.min(W * 0.59, (H * 0.7 * 16) / 9, 1240); const tvX = W - edge - tvW / 2;
+			const bigW = short ? Math.min(W - edge - text - 48, H * 0.88 * 2.1) : Math.min(W * 0.655, H * 0.8 * 1.6, 1440);
+			// In a short window, it is wider than the captures, which lose their lower part.
+			const bigH = short ? Math.min(H * 0.88, bigW * 0.625) : bigW * 0.625;
 			// Between the two columns of text.
-			const free = W - 2 * (edge + Math.min(W * 0.25, 448)) - 56;
-			// It ends above the links to the scenes.
-			const phoneH = Math.min(H * 0.86, 940, (free * 922) / 412, 2 * (H * 0.53 - 70));
-			mini.width = Math.min(mini.width, 320 + margin * 0.8);
-			const heroW = Math.min(W * 0.54, H * 0.93, 1280);
+			const free = W - 2 * (edge + both.querySelector<HTMLElement>('.copy')!.offsetWidth) - 56;
+			// It ends above the links to the scenes. Where that would make it tiny, it rises from the lower edge of the screen instead.
+			const phoneH = short ? (Math.min(free, H * 0.66) * 922) / 412 : Math.min(H * 0.86, 940, (free * 922) / 412, 2 * (H * 0.53 - 70));
+			const normal = parseFloat(getComputedStyle(root).getPropertyValue('--mini'));
+			mini.width = Math.min(mini.width * normal / mini.normal, normal + margin * 0.8); mini.normal = normal;
+			// A short window has no room for the feed behind it.
+			const heroW = short ? Math.min(W * 0.48, H * 1.36) : Math.min(W * 0.54, H * 0.93, 1280);
 			/** The film stays in one window for several features. Only the camera moves. */
-			const frame = { x: (W - edge - Math.min(W * 0.25, 448) - bigW) * 0.4, y: H * 0.47 - bigW * 0.3125, w: bigW, h: bigW * 0.625 };
+			const frame = { x: (W - edge - text - bigW) * 0.4, y: H * (short ? 0.5 : 0.47) - bigH / 2, w: bigW, h: bigH };
 			const close = camera('desktop', frame, 0, column.top, column.width);
 			S = {
-				hero: windowState(W - edge * 0.6 - heroW, H / 2 + heroW * (BACK.shown / 2 - 0.3125), heroW), feed: tvState(tvX, H * 0.46, tvW, true),
+				hero: windowState(W - edge * 0.6 - heroW, H / 2 + heroW * ((short ? 0 : BACK.shown / 2) - 0.3125), heroW), feed: tvState(tvX, H * (short ? 0.44 : 0.46), tvW, true),
 				sponsorblock: close, menu: close, themes: camera('themes', frame, 0, 0, 1440), tabs: camera('tabs', frame, 0, 0, column.width),
-				downloads: windowState(frame.x, frame.y, frame.w), sync: phoneState(W * 0.5, H * 0.47 - phoneH / 2, phoneH),
+				downloads: camera('desktop', frame, 0, 0, 1440), sync: phoneState(W * 0.5, short ? H * 0.08 : H * 0.47 - phoneH / 2, phoneH),
 			};
 		}
 	}
@@ -416,13 +426,13 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 			element.style.setProperty('--reach', `${Math.min(0, 14 - 22 / scale)}px`);
 		}
 		const left = Math.max(0, v.x + Math.max(0, cut.left)); const right = Math.min(W, v.x + v.w - Math.max(0, cut.right));
-		const base = Math.min(H, v.y + height - Math.max(0, cut.bottom)); const shown = right - left;
+		const base = Math.min(H + drop, v.y + height - Math.max(0, cut.bottom)); const shown = right - left;
 		const card = player.state.closed ? 0 : Math.max(state.controls.card ?? 0, layers.toggle ?? 0);
 		// On phones, it goes below the screen.
 		const below = shown < 105;
 		refs.cardToggle.style.opacity = String(card);
 		refs.cardToggle.style.visibility = card > 0.05 ? 'inherit' : 'hidden';
-		refs.cardToggle.style.transform = `translate(${Math.round(below ? f.x + f.w - 32 : left + 6)}px, ${Math.round(below ? f.y + f.h + state.bezel + 10 : base - 42)}px)`;
+		refs.cardToggle.style.transform = `translate(${Math.round(below ? f.x + f.w - 32 : left + 6)}px, ${Math.round(below ? Math.min(f.y + f.h + state.bezel + 10, low - 34) : base - 42)}px)`;
 
 		// Real parts of the interface, placed on the film above its seek bar.
 		const floor = base - (narrow ? (74 * v.w) / CONTROLS.compact : (68 * v.w) / CONTROLS.player);
@@ -430,15 +440,15 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		const notice = narrow ? shown * 0.84 : clamp(shown * 0.42, 176, 380);
 		// It fades on its own.
 		place('notice', 1, right - 10 - notice, floor - notice * tall('notice'), notice);
-		const ceiling = Math.max(v.y, f.y) + 8;
-		const menu = Math.min(shown * 0.66, 620, (floor - ceiling) / tall('menu'));
+		const ceiling = short ? 6 + drop : Math.max(v.y, f.y) + 8;
+		const menu = Math.min(shown * (short ? 0.8 : 0.66), 620, (floor - ceiling) / tall('menu'));
 		// The phone app lays it over the whole player.
 		if (narrow) place('menu', fx.menu * opened(), left, v.y, shown, 1);
 		else place('menu', fx.menu * opened(), right - 12 - menu, floor - menu * tall('menu'), menu);
-		const palette = narrow ? Math.min(f.w - 20, 460, (f.h - 40) / tall('palette')) : Math.min(f.w * 0.76, 700, (f.h * 0.8) / tall('palette'));
-		place('palette', fx.palette, f.x + (f.w - palette) / 2, narrow ? f.y + 30 : f.y + f.h * 0.17, palette);
+		const palette = narrow ? Math.min(f.w - 20, 460, (f.h - 40) / tall('palette')) : short ? Math.min(f.w * 0.88, (f.h * 0.92) / tall('palette')) : Math.min(f.w * 0.76, 700, (f.h * 0.8) / tall('palette'));
+		place('palette', fx.palette, f.x + (f.w - palette) / 2, narrow ? f.y + 30 : short ? f.y + (f.h - palette * tall('palette')) / 2 : f.y + f.h * 0.17, palette);
 		refs.dim.style.clipPath = refs.screen.style.clipPath;
-		const dialog = Math.min(f.w * 0.72, (f.h * 0.8) / tall('downloads'));
+		const dialog = Math.min(f.w * 0.72, (f.h * (short ? 0.92 : 0.8)) / tall('downloads'));
 		place('downloads', fx.downloads, f.x + (f.w - dialog) / 2, f.y + (f.h - dialog * tall('downloads')) / 2, dialog);
 		refs.dim.style.opacity = String(Math.max(fx.palette, fx.downloads) * 0.5);
 		refs.off.style.opacity = String(fx.off);
@@ -547,8 +557,8 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 			const moved = { ...from.frame, y: from.frame.y - gone };
 			state = {
 				...between(from, corner(), leaving / (narrow ? 0.24 : 0.6)), frame: moved, frameRadius: from.frameRadius, bezel: from.bezel,
-				// On phones, it reaches below the screen, so it has to go before the next section comes in there.
-				show: narrow ? 1 - smooth(0, 0.3, leaving) : 1, loose: { ...moved, x: from.video.x - HOLES.phone.x * scale, y: from.video.y - HOLES.phone.y * scale - gone, w: HOLES.phone.w * scale },
+				// Where it reaches below the screen, it has to go before the next section comes in there.
+				show: narrow || short ? 1 - smooth(0, 0.3, leaving) : 1, loose: { ...moved, x: from.video.x - HOLES.phone.x * scale, y: from.video.y - HOLES.phone.y * scale - gone, w: HOLES.phone.w * scale },
 				layers: { phone: 1, lift: narrow ? 0 : smooth(0.05, 0.4, leaving), bar: narrow ? smooth(0.1, 0.2, leaving) : 0 },
 			};
 			if (gone > from.frame.y + from.frame.h + 80) state = corner();
@@ -569,9 +579,15 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		const docked = !narrow && state.controls.mini === 1 && leaving === 1;
 		root.classList.toggle('is-docked', docked);
 		// The page makes room for it on either side.
-		const left = mini.left && entered('wall') > 0.6; const wider = Math.max(0, mini.width - 320);
+		const left = mini.left && entered('wall') > 0.6; const wider = Math.max(0, mini.width - mini.normal);
 		root.classList.toggle('is-left', left);
-		root.style.setProperty('--shift', `${left ? 384 - margin + wider : -wider}px`);
+		root.style.setProperty('--shift', `${left ? mini.normal + 64 - margin + wider : -wider}px`);
+		const dropped = short ? ((low - H) / 2) * (1 - clamp(leaving / 0.6)) : 0;
+		if (dropped !== drop) root.style.setProperty('--drop', `${drop = dropped}px`);
+		if (drop) {
+			const lower = <T extends { y: number }>(rect: T) => ({ ...rect, y: rect.y + drop });
+			state = { ...state, video: lower(state.video), frame: lower(state.frame), loose: state.loose && lower(state.loose) };
+		}
 		render(state);
 		// The feed behind the window in the hero stays there while the window leaves.
 		const { frame } = S.hero; const gone = smooth(0, 0.4, entered('feed'));
@@ -582,7 +598,7 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		const down = smooth(0, 0.3, entered('feed')); const size = (frame.w * 0.52) / POCKET.h;
 		const rest = frame.y + frame.h + Math.min(frame.w * 0.05, (H - frame.y - frame.h) / 2) - POCKET.h * size;
 		refs.pocket.style.visibility = down < 1 ? 'inherit' : 'hidden';
-		refs.pocket.style.transform = `translate(${frame.x + frame.w + (W - frame.x - frame.w) * 0.5 - POCKET.w * size}px, ${mix(rest, full + 40, down)}px) scale(${size})`;
+		refs.pocket.style.transform = `translate(${frame.x + frame.w + (W - frame.x - frame.w) * 0.5 - POCKET.w * size}px, ${mix(rest + drop, full + 40, down)}px) scale(${size})`;
 
 		refs.aside.style.opacity = player.state.closed || mini.moved ? '0' : String(smooth(0.76, 0.92, entered('wall')) * (1 - smooth(0.1, 0.24, entered('end'))));
 		refs.aside.style.visibility = refs.aside.style.opacity === '0' ? 'hidden' : 'inherit';
@@ -644,7 +660,8 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		// The next frame needs the new places of the sections.
 		measure();
 		const after = part.getBoundingClientRect();
-		scrollBy({ top: after.top + at * after.height - middle, behavior: 'instant' });
+		// Not with scrollBy, which would snap to the section before this one if the way goes up.
+		scrollTo({ top: scrollY + after.top + at * after.height - middle, behavior: 'instant' });
 		rest();
 	}
 	for (const close of all('[data-close]')) close.addEventListener('click', () => { if (narrow || !document.startViewTransition) dismiss(); else document.startViewTransition(dismiss); });
@@ -670,7 +687,7 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 			if (!dragged && Math.hypot(dx, dy) < 5) return;
 			dragged = mini.moved = true;
 			root.classList.add('is-dragging');
-			if (resizing) mini.width = clamp(w + (mini.left ? dx : -dx), 240, 320 + margin * 0.8);
+			if (resizing) mini.width = clamp(w + (mini.left ? dx : -dx), mini.normal * 0.75, mini.normal + margin * 0.8);
 			else mini.grab = { x: clamp(x + dx, 0, W - w), y: clamp(y + dy, 0, low - h) };
 			schedule();
 		};

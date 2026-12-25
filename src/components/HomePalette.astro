@@ -48,10 +48,15 @@ const icons = { Tabs: 'tab', 'Local videos': 'history', Settings: 'resolution', 
 	footer { flex: none; display: flex; gap: 14px; padding: 9px 18px; border-top: 1px solid var(--line); font-size: 11px; color: var(--soft); }
 	footer span { display: inline-flex; align-items: center; gap: 4px; }
 	kbd { min-width: 20px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; background: color-mix(in srgb, var(--card) 78%, var(--text)); font: 11px/1 var(--font-app); text-align: center; }
-	@media (max-width: 860px) {
+	@media (max-width: 860px) and (max-aspect-ratio: 3/2) {
 		.palette { width: 420px; height: 330px; }
 		header { padding-block: 8px; }
 		input { height: 40px; }
 		footer { display: none; }
 	}
+	/* The window around it is low there, so a smaller one shrinks less. */
+	:global(.home.is-short) .palette { width: 440px; height: 270px; }
+	:global(.home.is-short) header { padding-block: 8px; }
+	:global(.home.is-short) input { height: 40px; }
+	:global(.home.is-short) footer { display: none; }
 </style>
