@@ -12,7 +12,7 @@ import sharp from 'sharp';
 import { featureCount } from '../data/features';
 import { releaseVersion } from '../data/release';
 import { getStarCount } from '../lib/github-stars';
-import { LENGTH } from '../scripts/home/data';
+import { LENGTH, MOVES, NARROW, SHORT } from '../scripts/home/data';
 // Refreshed by the "Update Website Screenshots" workflow in the app's repository.
 import feedScreenshot from '../assets/screenshots/opentubex-1-dark.webp';
 import filmPoster from '../assets/home/poster.webp';
@@ -94,19 +94,16 @@ const platforms = [
 	{ device: 'tv', os: 'TV', name: 'Android TV and Google TV', note: 'The Android app, with its TV layout', icon: 'lucide:tv', href: '/downloads/#download-android' },
 ];
 
-/** Small or short windows, and visitors who don't want motion, get still captures instead of the stage. */
-const moves = '(prefers-reduced-motion: no-preference) and (((min-width: 861px) and (min-height: 540px)) or ((max-width: 860px) and (min-height: 620px)))';
-
 /** How wide the captures appear. Zoomed ones are wider than the screen. */
 const sizes = {
-	still: '(max-width: 860px) 90vw, 60vw',
-	pair: '(max-width: 860px) 45vw, 30vw',
-	watch: '(max-width: 860px) 90vw, min(98vw, 2145px)',
-	window: '(max-width: 860px) min(78vw, 340px), min(66vw, 1440px)',
-	tabs: '(max-width: 860px) min(78vw, 340px), min(98vw, 2145px)',
-	tv: '(max-width: 860px) 90vw, min(59vw, 1240px)',
-	phone: '(max-width: 860px) min(78vw, 340px), 420px',
-	card: '(max-width: 860px) 85vw, 52vw',
+	still: `${NARROW} 90vw, 60vw`,
+	pair: `${NARROW} 45vw, 30vw`,
+	watch: `${NARROW} 90vw, min(98vw, 2145px)`,
+	window: `${NARROW} min(78vw, 340px), min(66vw, 1440px)`,
+	tabs: `${NARROW} min(78vw, 340px), min(98vw, 2145px)`,
+	tv: `${NARROW} 90vw, min(59vw, 1240px)`,
+	phone: `${NARROW} min(78vw, 340px), 420px`,
+	card: `${NARROW} 85vw, 52vw`,
 	pocket: 'min(13vw, 300px)',
 };
 const organizationId = new URL('/#organization', Astro.site).href;
@@ -155,13 +152,14 @@ const structuredData = {
 		<Font cssVariable="--font-app" />
 		<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 	</Fragment>
-	<main class="home" id="top" data-moves={moves}>
+	<main class="home" id="top" data-moves={MOVES} data-short={SHORT} data-narrow={NARROW}>
 		<script is:inline>
 			// The sections get their final height before the first paint. scripts/home does the rest.
 			(function () {
 				var main = document.currentScript.parentElement;
 				if (!matchMedia(main.dataset.moves).matches) return;
 				main.classList.add('is-live');
+				main.classList.toggle('is-short', matchMedia(main.dataset.short).matches);
 				// Without the rest, only the version with still pictures works.
 				addEventListener('load', function () { if (!('stage' in main.dataset)) main.classList.remove('is-live'); });
 			})();
@@ -435,7 +433,7 @@ const structuredData = {
 	<aside class="credit" aria-label="Film credits"><p><a href="https://studio.blender.org/projects/spring/" rel="noopener noreferrer">Spring</a> is an open movie by Blender Studio, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a>. This page plays a shortened cut of it. The other videos in the pictures are from the channels Blender and Blender Studio.</p></aside>
 	<script slot="end" is:inline>
 		// Starts the pictures of the hero before the first layout. With a preload instead, Safari would load these lazy pictures twice.
-		document.querySelectorAll('.home:not(.is-live) .hero .still img, .is-live ' + (matchMedia('(max-width: 860px)').matches ? '[data-shot-layer="phone"]' : ':is(.back, .pocket, [data-shot-layer="desktop"])') + ' img').forEach(function (image) { image.loading = 'eager'; });
+		document.querySelectorAll('.home:not(.is-live) .hero .still img, .is-live ' + (matchMedia(document.querySelector('.home').dataset.narrow).matches ? '[data-shot-layer="phone"]' : ':is(.back, .pocket, [data-shot-layer="desktop"])') + ' img').forEach(function (image) { image.loading = 'eager'; });
 	</script>
 </SignalLayout>
 
@@ -447,6 +445,9 @@ const structuredData = {
 		/* How much of the strip with the gesture bar of the phone the page covers. */
 		--chin: env(safe-area-inset-bottom, 0px);
 		--edge: max(1.25rem, 6vw);
+		/* The width of the text next to the device, and of the mini player before it is resized. */
+		--text: min(25vw, 28rem);
+		--mini: 320px;
 		--app-bg: #fbf9f7;
 		--phone-top: #ffffff;
 		--window-edge: #cfc9c5;
@@ -509,7 +510,7 @@ const structuredData = {
 	.power-button:hover { border-color: var(--accent); }
 	.swatches { list-style: none; display: grid; gap: 0.35rem; margin-top: 1.5rem; }
 	.swatch { display: flex; align-items: center; gap: 0.75rem; width: 100%; padding: 0.3rem 0; color: var(--slate); transition: color 0.2s; }
-	.swatch:hover { color: var(--ink); }
+	button.swatch:not(:disabled):hover { color: var(--ink); }
 	.swatches i { flex: none; width: 2.4rem; height: 1.5rem; border-radius: 0.35rem; background: linear-gradient(90deg, var(--card) 40%, var(--text) 40% 70%, #0000 70%), linear-gradient(var(--main) 50%, var(--secondary) 50%); box-shadow: 0 0 0 1px var(--ghost-border); transition: box-shadow 0.2s; }
 	.swatches .swatch--ambient i { background: linear-gradient(100deg, #14323c, #b4532a 55%, #f0a04b); }
 	.swatches .is-on .swatch { color: var(--ink); } .swatches .is-on i { box-shadow: 0 0 0 2px var(--mist), 0 0 0 4px var(--accent); }
@@ -553,9 +554,9 @@ const structuredData = {
 		.wall::after { content: ''; flex: 0 0 100%; order: 1; }
 		.wall__row:last-child .wall__card, .wall__row:nth-last-child(2) .wall__card:last-child { order: 2; }
 	}
-	@media (min-width: 861px) {
+	@media not all and (max-width: 860px) and (max-aspect-ratio: 3/2) {
 		/* The right side stays free for the mini player until it is closed. When that changes sides, so does the free space. */
-		.is-live:not(.is-closed) :is(.wall, .reasons, .faq) { padding-right: calc(320px + 1.5rem + 2.5rem); translate: var(--shift, 0) 0; transition: translate 0.45s var(--ease); }
+		.is-live:not(.is-closed) :is(.wall, .reasons, .faq) { padding-right: calc(var(--mini) + 1.5rem + 2.5rem); translate: var(--shift, 0) 0; transition: translate 0.45s var(--ease); }
 	}
 	.reasons { container-type: inline-size; padding-block: clamp(4rem, 12svh, 7rem) 3rem; }
 	.reasons > * { max-width: 52rem; }
@@ -653,7 +654,7 @@ const structuredData = {
 	.pops > :global([data-pop='menu']) { filter: drop-shadow(0 14px 24px #0008); }
 	.pops > :global(.is-open:is([data-pop='palette'], [data-pop='downloads'])), .pops > :global(.is-open .is-shown) { pointer-events: auto; }
 	/* There, it is as large as the player and has no shadow. */
-	@media (max-width: 860px) { .pops > :global([data-pop='menu']) { filter: none; } .pops > :global(.is-open[data-pop='menu']) { pointer-events: auto; } }
+	@media (max-width: 860px) and (max-aspect-ratio: 3/2) { .pops > :global([data-pop='menu']) { filter: none; } .pops > :global(.is-open[data-pop='menu']) { pointer-events: auto; } }
 	.theme { position: absolute; left: 0; top: 0; width: 100%; }
 	.home.is-dark { --window-edge: #3a3a3a; }
 	.scene--dark .copy, .scene--dark .copy > p { transition: color 0.2s; }
@@ -667,8 +668,8 @@ const structuredData = {
 	.shot { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
 	/* The screens load one by one, so the one that is needed first comes first. */
 	.shot[data-shot-layer]:not(.is-loaded) { display: none; }
-	@media (min-width: 861px) { .home .shot[data-shot-layer='desktop'] { display: block; } }
-	@media (max-width: 860px) { .home .shot[data-shot-layer='phone'] { display: block; } }
+	@media not all and (max-width: 860px) and (max-aspect-ratio: 3/2) { .home .shot[data-shot-layer='desktop'] { display: block; } }
+	@media (max-width: 860px) and (max-aspect-ratio: 3/2) { .home .shot[data-shot-layer='phone'] { display: block; } }
 	.shot--black { inset: 0; background: #000; }
 	.shot--tv { width: 1920px; }
 	.shot--window { width: 1440px; }
@@ -677,7 +678,7 @@ const structuredData = {
 	:is(.shot--phone, .theme, .shot--app)::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 60px; background: var(--top, var(--top-light)); }
 	:global([data-theme='dark']) :is(.shot--phone, .theme, .shot--app)::before { background: var(--top, var(--top-dark)); }
 	:is(.shot--phone, .shot--app, .pocket)::after { content: ''; position: absolute; left: 50%; top: -20px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #000; box-shadow: 0 0 0 1px #8883; }
-	@media (min-width: 861px) { :is(.theme, .shot--app)::before, .shot--app::after { display: none; } }
+	@media not all and (max-width: 860px) and (max-aspect-ratio: 3/2) { :is(.theme, .shot--app)::before, .shot--app::after { display: none; } }
 	.pocket::after { top: 10px; }
 	.home :is(.shot, .pocket) :global(img) { width: 100%; max-width: none; height: auto; }
 	/* The key on the side of the phone. */
@@ -727,20 +728,20 @@ const structuredData = {
 		.is-live :is(#tabs, #sync)::after { top: auto; bottom: 0; }
 	}
 	/* The phone app has no palette. */
-	@media (pointer: coarse) and (max-width: 860px) { .is-live #tabs { height: var(--h); } }
-	.is-live .copy { position: absolute; left: var(--edge); top: 46%; width: min(25vw, 28rem); transform: translateY(-50%); opacity: var(--in, 1); }
+	@media (pointer: coarse) and (max-width: 860px) and (max-aspect-ratio: 3/2) { .is-live #tabs { height: var(--h); } }
+	.is-live .copy { position: absolute; left: var(--edge); top: 46%; width: var(--text); transform: translateY(-50%); opacity: var(--in, 1); }
 	.is-live .scene:not(.is-off) .copy > * { pointer-events: auto; }
 	.is-live .scene--right .copy { left: auto; right: var(--edge); }
 	.is-live .copy--second { left: auto; right: var(--edge); opacity: var(--in-second, var(--in, 1)); }
 	/* Where the device changes sides, the text is pinned from before its section comes in. It appears in place as soon as the device is gone, and doesn't pass the links to the scenes. */
-	@media (min-width: 861px) {
+	@media not all and (max-width: 860px) and (max-aspect-ratio: 3/2) {
 		.is-live :is(#sponsorblock, #sync) .rail { position: absolute; inset: calc(var(--h) * -1) 0 0; height: auto; }
 	}
 	.is-live .end { height: calc(var(--h) * 1.45); }
 	.is-live .end .pin { position: sticky; top: var(--nav-h); min-height: var(--h); display: grid; align-items: center; padding: 1.5rem var(--edge); }
 	.is-live .end__copy { width: min(34vw, 30rem); }
 
-	@media (max-width: 860px) {
+	@media (max-width: 860px) and (max-aspect-ratio: 3/2) {
 		h2 { font-size: clamp(1.8rem, 7.6vw, 2.6rem); }
 		.pin, .scene--right .pin, .scene--phone .pin { grid-template-columns: minmax(0, 1fr); }
 		.scene--right .copy { order: 0; }
@@ -795,7 +796,7 @@ const structuredData = {
 		.is-live .end:not(.has-dock) { height: auto; }
 		.is-live .end:not(.has-dock) .pin { position: static; min-height: 0; padding-block: 3rem 7rem; }
 	}
-	@media (max-width: 860px) and (max-height: 740px) {
+	@media (max-width: 860px) and (max-aspect-ratio: 3/2) and (max-height: 740px) {
 		.is-live .copy :is(.also, .fine), .is-live #themes .copy > p { display: none; }
 		.hero__stars { margin-top: 0.9rem; }
 	}
@@ -829,6 +830,73 @@ const structuredData = {
 	@media (max-width: 380px) {
 		.end .actions { flex-wrap: wrap; }
 		.end .actions .btn { flex-basis: 100%; }
+	}
+	/* Next to each other, the text and the picture need the same space there. */
+	@media (max-width: 1000px) and (min-aspect-ratio: 3/2) {
+		.home:not(.is-live) .pin { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+		.home:not(.is-live) .still--pair { grid-template-columns: 1fr; }
+	}
+	/* Low windows, such as a phone held sideways. The text gets more of the width instead of the height, and what doesn't fit goes. */
+	.is-short { --edge: max(1.25rem, 4vw); --text: clamp(14rem, 36vw, 28rem); --mini: 200px; }
+	.is-short :is(.hero__logo, .stops, .aside, .back) { display: none; }
+	.is-short h2 { font-size: clamp(1.3rem, 2.9vw, 1.9rem); line-height: 1.08; }
+	/* Their height doesn't change with the address bar, unlike the one of the window. */
+	.is-short :is(.hero, .scene .pin) { container-type: size; }
+	.is-short .hero { grid-template-columns: minmax(0, 1fr); }
+	.is-short .hero__copy { max-width: calc(52vw - var(--edge) * 1.6 - 1rem); }
+	.is-short .hero .actions { gap: 0.4rem 0.9rem; }
+	.is-short .hero .btn { padding: 0.65rem 1rem; font-size: 0.9rem; }
+	.is-short .hero__follow { padding-block: 0.5rem; font-size: 0.9rem; }
+	.is-short .hero h1 { font-size: clamp(1.7rem, 4.6vw, 2.9rem); }
+	.is-short .hero p { margin: 0.7rem 0 1rem; font-size: 1rem; line-height: 1.4; }
+	.is-short .hero__stars { margin-top: 0.7rem; }
+	.is-short .copy { top: 50%; }
+	.is-short :is(.hero__copy, .copy) { translate: 0 var(--drop, 0); }
+	.is-short .copy > p { margin-top: 0.55rem; font-size: 0.95rem; line-height: 1.4; }
+	.is-short .copy h3 { font-size: 1.1rem; }
+	.is-short .also { gap: 0.3rem; margin-top: 0.7rem; font-size: 0.9rem; }
+	.is-short .also svg { width: 1.1rem; height: 1.1rem; }
+	.is-short .also--parts { gap: 0; }
+	.is-short .part { padding: 0.15rem 0; }
+	.is-short .fine { margin-top: 0.55rem; font-size: 0.8rem !important; }
+	/* As far to scroll as in higher windows. Otherwise, one swipe would pass all themes, or the palette. */
+	.is-short #themes { height: calc(var(--h) + 850px); }
+	.is-short :is(#tabs, #sync) { height: calc(var(--h) + 320px); }
+	.is-short #themes .copy > p { display: none; }
+	.is-short .swatches { grid-template-columns: auto auto; justify-content: space-between; gap: 0.1rem 0.5rem; margin-top: 0.8rem; font-size: clamp(0.75rem, 1.6cqi, 0.9rem); }
+	.is-short .swatch { gap: 0.6em; padding: 0.3rem 0; white-space: nowrap; }
+	.is-short .swatches i { width: 2em; height: 1.4em; }
+	.is-short .strength { margin-top: 0.6rem; font-size: 0.85rem; }
+	.is-short .scene--phone .copy { width: min(29vw, 20rem); }
+	.is-short .power-button { margin-top: 0.8rem; font-size: 0.85rem; }
+	.is-short .copy > .listening { margin-top: 0.8rem; font-size: 0.85rem; }
+	.is-short .listening .wide { display: none; } .is-short .listening .narrow { display: revert; }
+	@container (max-height: 295px) {
+		.is-short :is(.also:not(.also--parts), #sponsorblock .fine, .hero__stars) { display: none; }
+	}
+	/* The themes only fit below each other there. */
+	@container (max-width: 750px) {
+		.is-short .copy > p { font-size: 0.88rem; }
+		.is-short .part { gap: 0.5rem; font-size: 0.85rem; }
+		.is-short .swatches { grid-template-columns: 1fr; margin-top: 0.5rem; font-size: 0.85rem; }
+		.is-short .strength { margin-top: 0.3rem; }
+		.is-short .swatch { padding: 0.05rem 0; }
+	}
+	@container (max-width: 750px) and (max-height: 245px) {
+		.is-short :is(.strength, .hero__follow) { display: none; }
+		.is-short .copy > p { font-size: 0.8rem; line-height: 1.3; }
+	}
+	/* The list is higher than the window, so nothing docks next to it. The mini player stays. */
+	.is-short .end { height: auto; }
+	.is-short:not(.is-closed) .end { padding-right: calc(var(--mini) + 1.5rem); translate: var(--shift, 0) 0; transition: translate 0.45s var(--ease); }
+	.is-short .end .pin { position: static; display: block; min-height: 0; padding-block: 2.5rem; }
+	.is-short .end__copy { width: auto; }
+	.is-short .platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); column-gap: 1.5rem; }
+	@media (max-width: 760px) {
+		.is-short .wall__row { flex-direction: column; }
+		.is-short .wall__card { flex: none; }
+		.is-short .reasons li { grid-template-columns: 2.2rem minmax(0, 1fr); }
+		.is-short .reasons li p { grid-column: 2; }
 	}
 	/* These colors carry a meaning, so they stay in high contrast modes. */
 	@media (forced-colors: active) {

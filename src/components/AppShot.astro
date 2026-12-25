@@ -6,6 +6,7 @@
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import type { HTMLAttributes } from 'astro/types';
+import { NARROW } from '../scripts/home/data';
 
 interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'width' | 'height'> {
 	name: string;
@@ -19,7 +20,7 @@ const captures = import.meta.glob<ImageMetadata>('../assets/home/*.webp', { eage
 const files = (capture: string, viewport?: string) => ['-dark', '-light', '']
 	.map((suffix) => ({ image: captures[`../assets/home/${capture}${suffix}.webp`], theme: suffix.slice(1) || undefined, viewport }))
 	.filter(({ image }) => image);
-const all = [...(phone ? files(phone, '(max-width: 860px)') : []), ...files(name)];
+const all = [...(phone ? files(phone, NARROW) : []), ...files(name)];
 const main = all.at(-1)!.image;
 const sources = await Promise.all((['avif', 'webp'] as const).flatMap((format) => all.map(async ({ image, theme, viewport }) => {
 	const widths = format === 'webp' ? [Math.min(image.width, 1600)]

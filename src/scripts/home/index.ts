@@ -1,10 +1,11 @@
 /** Decides between the moving stage and the still captures of the homepage. */
 import { detectOS } from '../../lib/detect-os';
+import { MOVES, SHORT } from './data';
 import { startStage } from './film';
 
 const root = document.querySelector<HTMLElement>('.home')!;
-/** The same condition as in the script at the top of index.astro, which sets `is-live` before the first paint. */
-const moves = matchMedia(root.dataset.moves!);
+/** The same condition as in the script at the top of index.astro, which sets `is-live` and `is-short` before the first paint. */
+const moves = matchMedia(MOVES); const short = matchMedia(SHORT);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const video = root.querySelector('video') as HTMLVideoElement & { webkitDisplayingFullscreen?: boolean };
 let stage: ReturnType<typeof startStage> | undefined;
@@ -34,6 +35,7 @@ function change() {
 	const { width, height, reduced: still } = now();
 	if (width === seen.width && Math.abs(height - seen.height) < 130 && still === seen.reduced && matchMedia('(hover: none)').matches) return;
 	seen = now();
+	root.classList.toggle('is-short', moves.matches && short.matches);
 	if (moves.matches === root.classList.contains('is-live')) return;
 	root.classList.toggle('is-live', moves.matches);
 	if (stage) stage.set(moves.matches); else if (moves.matches) start();

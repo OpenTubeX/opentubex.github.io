@@ -142,7 +142,7 @@ const choices = [
 	.menu__close { display: none; }
 
 	/* As large as the player of the phone app. Only the part below the header scrolls. */
-	@media (max-width: 860px) {
+	@media (max-width: 860px) and (max-aspect-ratio: 3/2) {
 		.menu { position: relative; width: 412px; height: 231.75px; align-items: stretch; overflow: clip; background: linear-gradient(145deg, #ffffff1a, #ffffff05), #000000ad; box-shadow: inset 0 1px #ffffff29; -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15); }
 		.menu__close { position: absolute; z-index: 1; right: 0; top: 0; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; background: none; }
 		.menu__view { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; }
