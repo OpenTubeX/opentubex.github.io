@@ -259,10 +259,10 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 			<p class="section__eyebrow reveal">Install</p>
 			<h2 class="section__title reveal" id="platforms-heading">Choose your platform</h2>
 
-			<SignalTabs class="sig-tabs--channel" label="Release channel" tabs={channelTabs} fade>
+			<SignalTabs id="release-channel" class="sig-tabs--channel" label="Release channel" tabs={channelTabs} fade>
 				<div slot="stable" id="stable">
 					<div class="chooser">
-						<SignalTabs syncKey="download-platform" tabs={platformTabs}>
+						<SignalTabs id="stable-platform" syncKey="download-platform" tabs={platformTabs}>
 							<div slot="windows" class="choice" id="download-windows">
 								<aside class="caution reveal" role="note">
 									<p class="caution__title">
@@ -322,7 +322,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 							</div>
 
 							<div slot="linux" class="choice" id="download-linux">
-								<SignalTabs syncKey="package-platform" tabs={linuxTabs}>
+								<SignalTabs id="stable-package" syncKey="package-platform" tabs={linuxTabs}>
 									<div slot="flatpak" id="install-flatpak">
 										<p class="pkg__body">
 											Open the install file with GNOME Software, KDE Discover, or another software store. It adds the
@@ -395,7 +395,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 											{' '}<a href="https://github.com/Jguer/yay" rel="noopener noreferrer">yay</a>, or
 											{' '}<a href="https://github.com/Seafoam-Labs/Shelly-ALPM" rel="noopener noreferrer">shelly</a>.
 										</p>
-										<SignalTabs syncKey="aur-helper" tabs={aurTabs}>
+										<SignalTabs id="stable-aur" syncKey="aur-helper" tabs={aurTabs}>
 											<div slot="paru">
 												<CmdCode code="paru -S opentubex-bin" lang="shell" title="Prebuilt binary" />
 												<CmdCode code="paru -S opentubex" lang="shell" title="Build from source" />
@@ -573,7 +573,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 							<span class="pkg__index" aria-hidden="true">01</span>
 							<div>
 								<h3 class="pkg__title">Nightly package channels</h3>
-								<SignalTabs syncKey="download-platform" tabs={platformTabs}>
+								<SignalTabs id="nightly-platform" syncKey="download-platform" tabs={platformTabs}>
 									<div slot="windows">
 										<p class="pkg__body">
 											Add the <a href={scoopBucketUrl} rel="noopener noreferrer">OpenTubeX Scoop bucket</a> and install the
@@ -589,7 +589,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 										<CmdCode code={homebrewNightlyCode} lang="shell" />
 									</div>
 									<div slot="linux">
-										<SignalTabs syncKey="package-platform" tabs={nightlyLinuxTabs}>
+										<SignalTabs id="nightly-package" syncKey="package-platform" tabs={nightlyLinuxTabs}>
 											<div slot="flatpak">
 												<p class="pkg__body">Open the nightly install file with a software store:</p>
 												<DownloadLinks links={flatpakNightlyStoreLinks} label="Flatpak nightly install file" />
@@ -631,7 +631,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 													>{' '}package for x86_64 or aarch64. It is updated automatically after each nightly release;
 													use your AUR helper to install updates. It replaces the stable package and uses the same application data.
 												</p>
-												<SignalTabs syncKey="aur-helper" tabs={aurTabs}>
+												<SignalTabs id="nightly-aur" syncKey="aur-helper" tabs={aurTabs}>
 													<div slot="paru">
 														<CmdCode code="paru -S opentubex-nightly-bin" lang="shell" title="Nightly binary" />
 														</div>
@@ -735,7 +735,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 											><code>opentubex-git</code></a
 										>:
 									</p>
-									<SignalTabs syncKey="aur-helper" tabs={aurTabs}>
+									<SignalTabs id="automated-aur" syncKey="aur-helper" tabs={aurTabs}>
 										<div slot="paru">
 											<CmdCode code="paru -S opentubex-git" lang="shell" title="Automated build" />
 										</div>
