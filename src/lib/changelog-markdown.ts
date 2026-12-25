@@ -10,7 +10,6 @@ import {
 	remarkCacheChangelogImages,
 } from '../plugins/remark-cache-changelog-images.mjs';
 import rehypeChangelogTweaks from '../plugins/rehype-changelog-tweaks.mjs';
-import { resolveGithubRefTypes, type GithubRefKind } from './github-ref-types';
 
 const changelogSanitizeSchema = {
 	...defaultSchema,
@@ -37,7 +36,7 @@ function sanitizeChangelogHtml(html: string): string {
 	return toHtml(sanitize(tree, changelogSanitizeSchema));
 }
 
-async function createProcessor(refTypes: Map<number, GithubRefKind>) {
+async function createProcessor() {
 	return createMarkdownProcessor({
 		syntaxHighlight: 'shiki',
 		shikiConfig: {
@@ -49,17 +48,16 @@ async function createProcessor(refTypes: Map<number, GithubRefKind>) {
 		},
 		remarkPlugins: [
 			remarkGithubAlerts,
-			[remarkGithubReferences, { refTypes }],
+			remarkGithubReferences,
 			remarkCacheChangelogImages,
 		],
 		rehypePlugins: [rehypeCacheChangelogImages, rehypeChangelogTweaks],
 	});
 }
 
-/** Render release bodies with shared issue/PR type resolution across the page. */
+/** Render release bodies with one processor for the whole page. */
 export async function renderChangelogBodies(bodies: string[]): Promise<string[]> {
-	const refTypes = await resolveGithubRefTypes(bodies);
-	const processor = await createProcessor(refTypes);
+	const processor = await createProcessor();
 
 	return Promise.all(
 		bodies.map(async (markdown) => {
