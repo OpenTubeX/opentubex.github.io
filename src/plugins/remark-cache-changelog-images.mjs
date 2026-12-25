@@ -104,8 +104,16 @@ async function fetchAsset(url, accept) {
 				if (Number(response.headers.get('content-length')) > MAX_ASSET_BYTES) {
 					throw new Error(`Asset exceeds ${MAX_ASSET_BYTES} byte limit`);
 				}
+				// The header can be missing, so count what arrives too.
+				const chunks = [];
+				let receivedBytes = 0;
+				for await (const chunk of response.body) {
+					receivedBytes += chunk.byteLength;
+					if (receivedBytes > MAX_ASSET_BYTES) throw new Error(`Asset exceeds ${MAX_ASSET_BYTES} byte limit`);
+					chunks.push(chunk);
+				}
 				return {
-					bytes: Buffer.from(await response.arrayBuffer()),
+					bytes: Buffer.concat(chunks),
 					contentType: response.headers.get('content-type')?.split(';')[0]?.trim(),
 					downloadHost: new URL(response.url).hostname,
 				};
