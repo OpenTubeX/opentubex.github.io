@@ -1,12 +1,15 @@
 ---
 import { Icon } from 'astro-icon/components';
 import SignalLayout from '../../layouts/SignalLayout.astro';
+import ImageLightbox from '../../components/ImageLightbox.astro';
 import PageHeroTitle from '../../components/PageHeroTitle.astro';
 import PageIndex, { type IndexGroup } from '../../components/PageIndex.astro';
 import FeatureCategoryContent from '../../components/FeatureCategoryContent.astro';
 import { Content } from '../../content/extra-features.md';
 import { featureCategories } from '../../data/features';
 import { FEATURES_PATH } from '../../lib/feature-catalog';
+import '../../styles/feature-doc.css';
+import '../../styles/features.css';
 
 export function getStaticPaths() {
 	return featureCategories.map((category, index) => ({ params: { category: category.slug }, props: { index } }));
@@ -85,6 +88,7 @@ const count = category.features.length;
 			</div>
 		</section>
 	</main>
+	<ImageLightbox />
 </SignalLayout>
 
 <script>

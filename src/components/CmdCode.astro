@@ -11,13 +11,7 @@ const { code, lang = 'shell', title } = Astro.props;
 ---
 
 <div class="cmd-block">
-	{
-		title ? (
-			<Code code={code} lang={lang} title={title} frame="code" />
-		) : (
-			<Code code={code} lang={lang} frame="code" />
-		)
-	}
+	<Code code={code} lang={lang} title={title} frame="code" />
 </div>
 
 <style is:global>
@@ -58,12 +52,8 @@ const { code, lang = 'shell', title } = Astro.props;
 	}
 
 	function enhanceFrame(frame: HTMLElement) {
-		if (frame.dataset.cmdScroll === '1') return;
-
 		const pre = frame.querySelector('pre');
 		if (!(pre instanceof HTMLElement)) return;
-
-		frame.dataset.cmdScroll = '1';
 
 		const track = document.createElement('div');
 		track.className = 'cmd-hscroll';
@@ -173,10 +163,5 @@ const { code, lang = 'shell', title } = Astro.props;
 		requestAnimationFrame(refresh);
 	}
 
-	function enhance(root: ParentNode = document) {
-		root.querySelectorAll<HTMLElement>('.cmd-block .expressive-code .frame').forEach(enhanceFrame);
-	}
-
-	enhance();
-	document.addEventListener('astro:page-load', () => enhance());
+	document.querySelectorAll<HTMLElement>('.cmd-block .expressive-code .frame').forEach(enhanceFrame);
 </script>

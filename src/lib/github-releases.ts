@@ -1,12 +1,12 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import fallbackData from '../data/changelog-releases.fallback.json';
+import { githubHeaders, isOfflineBuild } from './github';
 
 const REPO = 'OpenTubeX/OpenTubeX';
 const API = `https://api.github.com/repos/${REPO}/releases`;
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const CACHE_PATH = resolve('.cache/github-releases.json');
-const OFFLINE_BUILD = process.env.OPENTUBEX_OFFLINE_BUILD === '1';
 
 export type ChangelogRelease = {
 	id: number;
@@ -48,17 +48,6 @@ function writeCache(releases: ChangelogRelease[]) {
 	writeFileSync(CACHE_PATH, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
 }
 
-function authHeaders(): HeadersInit {
-	const headers: Record<string, string> = {
-		Accept: 'application/vnd.github+json',
-		'User-Agent': 'opentubex.github.io-changelog',
-		'X-GitHub-Api-Version': '2022-11-28',
-	};
-	const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
-	if (token) headers.Authorization = `Bearer ${token}`;
-	return headers;
-}
-
 function isStableRelease(release: GithubRelease): boolean {
 	return !release.draft && !release.prerelease;
 }
@@ -80,7 +69,7 @@ async function fetchFromGithub(): Promise<ChangelogRelease[]> {
 
 	while (page <= 10) {
 		const response = await fetch(`${API}?per_page=100&page=${page}`, {
-			headers: authHeaders(),
+			headers: githubHeaders(),
 			signal: AbortSignal.timeout(30_000),
 		});
 
@@ -104,7 +93,7 @@ async function fetchFromGithub(): Promise<ChangelogRelease[]> {
 
 /** Stable (non-prerelease) releases, refreshed at most once per day at build time. */
 export async function getChangelogReleases(): Promise<ChangelogRelease[]> {
-	if (OFFLINE_BUILD) return fallbackData.releases;
+	if (isOfflineBuild()) return fallbackData.releases;
 
 	const cached = readCache();
 	if (cached && Date.now() - cached.fetchedAt <= CACHE_TTL_MS) return cached.releases;

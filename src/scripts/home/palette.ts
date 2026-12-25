@@ -2,7 +2,7 @@ import { SPEEDS } from './data';
 import type { Player } from './player';
 
 interface Command { group: string; label: string; detail?: string; words?: string; current?: () => boolean; run: () => void }
-type Themes = { apply: (preference: string) => void; preference: () => string };
+type Themes = { apply: (preference: string) => void };
 
 /** The app's command palette. Here, its tabs are the scenes of the page. */
 export function createPalette(root: HTMLElement, element: HTMLElement, player: Player, stage: { open: () => boolean; close: () => void; ambient: (strength: number) => void; visit: (section: HTMLElement) => void }) {
@@ -106,5 +106,5 @@ export function createPalette(root: HTMLElement, element: HTMLElement, player: P
 		if (stage.open()) event.preventDefault();
 	});
 	render();
-	return { focus: () => { input.focus({ preventScroll: true }); input.select(); }, render };
+	return { focus: () => { input.focus({ preventScroll: true }); input.select(); } };
 }

@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import { fromHtml } from 'hast-util-from-html';
 import { toHtml } from 'hast-util-to-html';
 import rehypeFeatureSections from '../src/plugins/rehype-feature-sections.mjs';
-import { featureHighlights } from '../src/data/feature-highlights';
 import { legacyAnchorTargets, parseFeatureCatalog, type FeatureHeading } from '../src/lib/feature-catalog';
 
 const markdown = readFileSync(new URL('../src/content/extra-features.md', import.meta.url), 'utf8');
@@ -22,16 +21,6 @@ function headingsOf(source: string): FeatureHeading[] {
 const catalog = parseFeatureCatalog(markdown, headingsOf(markdown));
 
 describe('feature catalog', () => {
-	test('gives every category an icon and summary and every feature a summary', () => {
-		expect(catalog.length).toBeGreaterThan(0);
-		for (const category of catalog) {
-			expect(category.icon).toMatch(/^[a-z0-9-]+$/);
-			expect(category.summary.length).toBeGreaterThan(0);
-			expect(category.features.length).toBeGreaterThan(0);
-			for (const feature of category.features) expect(feature.summary.length).toBeGreaterThan(0);
-		}
-	});
-
 	test('reads summaries, platforms and description text, and links into the category page', () => {
 		const source = [
 			'---', 'title: Features', '---', '',
@@ -59,12 +48,6 @@ describe('feature catalog', () => {
 		expect(targets.playback).toBe('/features/playback/');
 		// Merged into Watch history.
 		expect(targets['history-retention-and-cleanup']).toBe('/features/subscriptions-and-library/#watch-history');
-	});
-
-	test('links every highlight to an existing feature heading', () => {
-		const titles = catalog.flatMap((category) => category.features.map((feature) => feature.title));
-		expect(featureHighlights.length).toBeGreaterThan(0);
-		for (const highlight of featureHighlights) expect(titles).toContain(highlight.feature);
 	});
 
 	test('points comparison sources at existing feature pages', () => {

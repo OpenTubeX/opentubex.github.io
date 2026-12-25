@@ -1,6 +1,6 @@
 export {};
 
-const toc = document.querySelector<HTMLElement>('.docs-layout .page-index, .features-layout .page-index');
+const toc = document.querySelector<HTMLElement>('.docs-layout .page-index, .features-layout .page-index, .privacy-toc');
 const sections = Array.from(toc?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? [])
 	.map((link) => {
 		const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
@@ -11,7 +11,7 @@ const sections = Array.from(toc?.querySelectorAll<HTMLAnchorElement>('a[href^="#
 if (sections.length) {
 	const select = toc?.querySelector<HTMLSelectElement>('[data-jump-select]');
 	const scroller = toc?.querySelector<HTMLElement>('.feature-toc__scroll');
-	// The changelog highlights nothing until its first release is reached.
+	// The changelog and the privacy policy highlight nothing until their first section is reached.
 	const initial = toc?.closest('.resource-page') ? sections[0] : undefined;
 	let active: HTMLAnchorElement | undefined;
 	let scheduled = false;

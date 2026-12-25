@@ -1,17 +1,11 @@
-const OFFLINE_BUILD = process.env.OPENTUBEX_OFFLINE_BUILD === '1';
+import { githubHeaders, isOfflineBuild } from './github';
 
 /** How many stars the app's repository has. Read at build time, so visitors make no request to GitHub. */
 export async function getStarCount(): Promise<number | undefined> {
-	if (OFFLINE_BUILD) return undefined;
-	const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+	if (isOfflineBuild()) return undefined;
 	try {
 		const response = await fetch('https://api.github.com/repos/OpenTubeX/OpenTubeX', {
-			headers: {
-				Accept: 'application/vnd.github+json',
-				'User-Agent': 'opentubex.github.io',
-				'X-GitHub-Api-Version': '2022-11-28',
-				...(token && { Authorization: `Bearer ${token}` }),
-			},
+			headers: githubHeaders(),
 			signal: AbortSignal.timeout(10_000),
 		});
 		if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);

@@ -13,7 +13,6 @@ export const rpmRepositoryUrl = 'https://rpm.opentubex.org';
 export const opensuseOneClickUrl = `${rpmRepositoryUrl}/opentubex.ymp`;
 export const opensuseNightlyOneClickUrl = `${rpmRepositoryUrl}/opentubex-nightly.ymp`;
 export const archRepositoryUrl = 'https://arch.opentubex.org';
-export const flatpakRemoteUrl = 'https://flatpak.opentubex.org/opentubex.flatpakrepo';
 export const flatpakSiteUrl = 'https://flatpak.opentubex.org';
 export const flatpakRefUrl = `${flatpakSiteUrl}/opentubex.flatpakref`;
 export const flatpakNightlyRefUrl = `${flatpakSiteUrl}/opentubex-nightly.flatpakref`;
@@ -44,7 +43,6 @@ export type DownloadLink = {
 	url: string;
 	icon: string;
 	preferred?: boolean;
-	isExternal?: boolean;
 };
 
 export type DownloadGroup = {
@@ -53,104 +51,33 @@ export type DownloadGroup = {
 	links: DownloadLink[];
 };
 
-const linuxPortableDownloads: DownloadLink[] = [
-	{
-		label: '.zip (x64)',
-		url: downloadUrl(`opentubex-${releaseVersion}-beta-linux-x64-portable.zip`),
-		icon: 'lucide:download',
-	},
-	{
-		label: '.zip (arm64)',
-		url: downloadUrl(`opentubex-${releaseVersion}-beta-linux-arm64-portable.zip`),
-		icon: 'lucide:download',
-	},
-	{
-		label: '.7z (x64)',
-		url: downloadUrl(`opentubex-${releaseVersion}-beta-linux-x64-portable.7z`),
-		icon: 'lucide:download',
-	},
-	{
-		label: '.7z (arm64)',
-		url: downloadUrl(`opentubex-${releaseVersion}-beta-linux-arm64-portable.7z`),
-		icon: 'lucide:download',
-	},
-];
+const file = (label: string, asset: string, preferred = false): DownloadLink => ({
+	label, url: downloadUrl(asset), icon: 'lucide:download', preferred,
+});
 
 export const downloadGroups: DownloadGroup[] = [
 	{
 		title: 'Windows',
 		icon: 'simple-icons:windows',
 		links: [
-			{
-				label: 'Download for most PCs (x64)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-setup-x64.exe`),
-				icon: 'lucide:download',
-				preferred: true,
-			},
-			{
-				label: 'Download for ARM PCs (arm64)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-setup-arm64.exe`),
-				icon: 'lucide:download',
-				preferred: true,
-			},
-			{
-				label: '.zip portable (x64)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-win-x64-portable.zip`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.7z portable (x64)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-win-x64-portable.7z`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.zip portable (arm64)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-win-arm64-portable.zip`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.7z portable (arm64)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-win-arm64-portable.7z`),
-				icon: 'lucide:download',
-			},
+			file('Download for most PCs (x64)', `opentubex-${releaseVersion}-beta-setup-x64.exe`, true),
+			file('Download for ARM PCs (arm64)', `opentubex-${releaseVersion}-beta-setup-arm64.exe`, true),
+			file('.zip portable (x64)', `opentubex-${releaseVersion}-beta-win-x64-portable.zip`),
+			file('.7z portable (x64)', `opentubex-${releaseVersion}-beta-win-x64-portable.7z`),
+			file('.zip portable (arm64)', `opentubex-${releaseVersion}-beta-win-arm64-portable.zip`),
+			file('.7z portable (arm64)', `opentubex-${releaseVersion}-beta-win-arm64-portable.7z`),
 		],
 	},
 	{
 		title: 'macOS',
 		icon: 'simple-icons:apple',
 		links: [
-			{
-				label: 'Download for Apple silicon Macs',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-mac-arm64.dmg`),
-				icon: 'lucide:download',
-				preferred: true,
-			},
-			{
-				label: 'Download for Intel Macs',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-mac-x64.dmg`),
-				icon: 'lucide:download',
-				preferred: true,
-			},
-			{
-				label: '.zip (Apple silicon)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-mac-arm64.zip`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.zip (Intel)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-mac-x64.zip`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.7z (Apple silicon)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-mac-arm64.7z`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.7z (Intel)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-mac-x64.7z`),
-				icon: 'lucide:download',
-			},
+			file('Download for Apple silicon Macs', `opentubex-${releaseVersion}-beta-mac-arm64.dmg`, true),
+			file('Download for Intel Macs', `opentubex-${releaseVersion}-beta-mac-x64.dmg`, true),
+			file('.zip (Apple silicon)', `opentubex-${releaseVersion}-beta-mac-arm64.zip`),
+			file('.zip (Intel)', `opentubex-${releaseVersion}-beta-mac-x64.zip`),
+			file('.7z (Apple silicon)', `opentubex-${releaseVersion}-beta-mac-arm64.7z`),
+			file('.7z (Intel)', `opentubex-${releaseVersion}-beta-mac-x64.7z`),
 		],
 	},
 	{
@@ -162,65 +89,23 @@ export const downloadGroups: DownloadGroup[] = [
 				url: fdroidSiteUrl,
 				icon: 'simple-icons:fdroid',
 				preferred: true,
-				isExternal: true,
 			},
 			{
 				label: 'Install with Obtainium',
 				url: obtainiumUrl,
 				icon: 'lucide:package-check',
 				preferred: true,
-				isExternal: true,
 			},
-			{
-				label: '.apk (universal)',
-				url: downloadUrl(`org.opentubex.app-${releaseVersion}-beta.apk`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.apk (arm64-v8a)',
-				url: downloadUrl(`org.opentubex.app-${releaseVersion}-beta-arm64-v8a.apk`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.apk (armeabi-v7a)',
-				url: downloadUrl(`org.opentubex.app-${releaseVersion}-beta-armeabi-v7a.apk`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.apk (x86)',
-				url: downloadUrl(`org.opentubex.app-${releaseVersion}-beta-x86.apk`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.apk (x86_64)',
-				url: downloadUrl(`org.opentubex.app-${releaseVersion}-beta-x86_64.apk`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.apk Lite (universal)',
-				url: downloadUrl(`org.opentubex.app-${releaseVersion}-beta-lite.apk`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.apk Lite (arm64-v8a)',
-				url: downloadUrl(`org.opentubex.app-${releaseVersion}-beta-lite-arm64-v8a.apk`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.apk Lite (armeabi-v7a)',
-				url: downloadUrl(`org.opentubex.app-${releaseVersion}-beta-lite-armeabi-v7a.apk`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.apk Lite (x86)',
-				url: downloadUrl(`org.opentubex.app-${releaseVersion}-beta-lite-x86.apk`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.apk Lite (x86_64)',
-				url: downloadUrl(`org.opentubex.app-${releaseVersion}-beta-lite-x86_64.apk`),
-				icon: 'lucide:download',
-			},
+			file('.apk (universal)', `org.opentubex.app-${releaseVersion}-beta.apk`),
+			file('.apk (arm64-v8a)', `org.opentubex.app-${releaseVersion}-beta-arm64-v8a.apk`),
+			file('.apk (armeabi-v7a)', `org.opentubex.app-${releaseVersion}-beta-armeabi-v7a.apk`),
+			file('.apk (x86)', `org.opentubex.app-${releaseVersion}-beta-x86.apk`),
+			file('.apk (x86_64)', `org.opentubex.app-${releaseVersion}-beta-x86_64.apk`),
+			file('.apk Lite (universal)', `org.opentubex.app-${releaseVersion}-beta-lite.apk`),
+			file('.apk Lite (arm64-v8a)', `org.opentubex.app-${releaseVersion}-beta-lite-arm64-v8a.apk`),
+			file('.apk Lite (armeabi-v7a)', `org.opentubex.app-${releaseVersion}-beta-lite-armeabi-v7a.apk`),
+			file('.apk Lite (x86)', `org.opentubex.app-${releaseVersion}-beta-lite-x86.apk`),
+			file('.apk Lite (x86_64)', `org.opentubex.app-${releaseVersion}-beta-lite-x86_64.apk`),
 		],
 	},
 	{
@@ -238,11 +123,7 @@ export const downloadGroups: DownloadGroup[] = [
 				url: '/docs/installing/#ios--ipados-experimental',
 				icon: 'lucide:list',
 			},
-			{
-				label: '.ipa (unsigned)',
-				url: downloadUrl(`opentubex-${releaseVersion}-ios-unsigned.ipa`),
-				icon: 'lucide:download',
-			},
+			file('.ipa (unsigned)', `opentubex-${releaseVersion}-ios-unsigned.ipa`),
 		],
 	},
 	{
@@ -254,18 +135,9 @@ export const downloadGroups: DownloadGroup[] = [
 				url: aptRepositoryUrl,
 				icon: 'lucide:boxes',
 				preferred: true,
-				isExternal: true,
 			},
-			{
-				label: 'Download for most PCs (x64)',
-				url: downloadUrl(`opentubex_${releaseVersion}_beta_amd64.deb`),
-				icon: 'lucide:download',
-			},
-			{
-				label: 'Download for ARM PCs (arm64)',
-				url: downloadUrl(`opentubex_${releaseVersion}_beta_arm64.deb`),
-				icon: 'lucide:download',
-			},
+			file('Download for most PCs (x64)', `opentubex_${releaseVersion}_beta_amd64.deb`),
+			file('Download for ARM PCs (arm64)', `opentubex_${releaseVersion}_beta_arm64.deb`),
 		],
 	},
 	{
@@ -277,24 +149,14 @@ export const downloadGroups: DownloadGroup[] = [
 				url: coprRepositoryUrl,
 				icon: 'lucide:boxes',
 				preferred: true,
-				isExternal: true,
 			},
 			{
 				label: 'Install RPM repository',
 				url: rpmRepositoryUrl,
 				icon: 'lucide:boxes',
-				isExternal: true,
 			},
-			{
-				label: 'Download for most PCs (x64)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta.amd64.rpm`),
-				icon: 'lucide:download',
-			},
-			{
-				label: 'Download for ARM PCs (arm64)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta.arm64.rpm`),
-				icon: 'lucide:download',
-			},
+			file('Download for most PCs (x64)', `opentubex-${releaseVersion}-beta.amd64.rpm`),
+			file('Download for ARM PCs (arm64)', `opentubex-${releaseVersion}-beta.arm64.rpm`),
 		],
 	},
 	{
@@ -306,18 +168,9 @@ export const downloadGroups: DownloadGroup[] = [
 				url: rpmRepositoryUrl,
 				icon: 'lucide:boxes',
 				preferred: true,
-				isExternal: true,
 			},
-			{
-				label: '.rpm (x64)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta.amd64.rpm`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.rpm (arm64)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta.arm64.rpm`),
-				icon: 'lucide:download',
-			},
+			file('.rpm (x64)', `opentubex-${releaseVersion}-beta.amd64.rpm`),
+			file('.rpm (arm64)', `opentubex-${releaseVersion}-beta.arm64.rpm`),
 		],
 	},
 	{
@@ -329,46 +182,27 @@ export const downloadGroups: DownloadGroup[] = [
 				url: archRepositoryUrl,
 				icon: 'lucide:boxes',
 				preferred: true,
-				isExternal: true,
 			},
 			{
 				label: 'AUR (opentubex-bin)',
 				url: 'https://aur.archlinux.org/packages/opentubex-bin/',
 				icon: 'simple-icons:archlinux',
-				isExternal: true,
 			},
 			{
 				label: 'AUR (opentubex)',
 				url: 'https://aur.archlinux.org/packages/opentubex/',
 				icon: 'simple-icons:archlinux',
-				isExternal: true,
 			},
-			{
-				label: '.pacman (x64)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-amd64.pacman`),
-				icon: 'lucide:download',
-			},
-			{
-				label: '.pacman (arm64)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-arm64.pacman`),
-				icon: 'lucide:download',
-			},
+			file('.pacman (x64)', `opentubex-${releaseVersion}-beta-amd64.pacman`),
+			file('.pacman (arm64)', `opentubex-${releaseVersion}-beta-arm64.pacman`),
 		],
 	},
 	{
 		title: 'AppImage',
 		icon: 'simple-icons:appimage',
 		links: [
-			{
-				label: 'Download for most PCs (x64)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-amd64.AppImage`),
-				icon: 'lucide:download',
-			},
-			{
-				label: 'Download for ARM PCs (arm64)',
-				url: downloadUrl(`opentubex-${releaseVersion}-beta-arm64.AppImage`),
-				icon: 'lucide:download',
-			},
+			file('Download for most PCs (x64)', `opentubex-${releaseVersion}-beta-amd64.AppImage`),
+			file('Download for ARM PCs (arm64)', `opentubex-${releaseVersion}-beta-arm64.AppImage`),
 		],
 	},
 	{
@@ -380,25 +214,21 @@ export const downloadGroups: DownloadGroup[] = [
 				url: flatpakSiteUrl,
 				icon: 'simple-icons:flatpak',
 				preferred: true,
-				isExternal: true,
 			},
 			{
 				label: 'Install with Flatpark',
 				url: flatparkSiteUrl,
 				icon: 'simple-icons:flatpak',
-				isExternal: true,
 			},
 			{
 				label: '.flatpak (x86_64)',
 				url: `${flatpakReleaseBaseUrl}/org.opentubex.OpenTubeX-${releaseTag}-x86_64.flatpak`,
 				icon: 'lucide:download',
-				isExternal: true,
 			},
 			{
 				label: '.flatpak (aarch64)',
 				url: `${flatpakReleaseBaseUrl}/org.opentubex.OpenTubeX-${releaseTag}-aarch64.flatpak`,
 				icon: 'lucide:download',
-				isExternal: true,
 			},
 		],
 	},
@@ -411,19 +241,16 @@ export const downloadGroups: DownloadGroup[] = [
 				url: snapSiteUrl,
 				icon: 'simple-icons:snapcraft',
 				preferred: true,
-				isExternal: true,
 			},
 			{
 				label: '.snap (amd64)',
 				url: `${snapReleaseBaseUrl}/opentubex_${releaseVersion}_amd64.snap`,
 				icon: 'lucide:download',
-				isExternal: true,
 			},
 			{
 				label: '.snap (arm64)',
 				url: `${snapReleaseBaseUrl}/opentubex_${releaseVersion}_arm64.snap`,
 				icon: 'lucide:download',
-				isExternal: true,
 			},
 		],
 	},
@@ -441,14 +268,18 @@ export const downloadGroups: DownloadGroup[] = [
 				label: 'Official Nix flake',
 				url: nixRepositoryUrl,
 				icon: 'simple-icons:github',
-				isExternal: true,
 			},
 		],
 	},
 	{
 		title: 'Other Linux Distributions',
 		icon: 'simple-icons:linux',
-		links: linuxPortableDownloads,
+		links: [
+			file('.zip (x64)', `opentubex-${releaseVersion}-beta-linux-x64-portable.zip`),
+			file('.zip (arm64)', `opentubex-${releaseVersion}-beta-linux-arm64-portable.zip`),
+			file('.7z (x64)', `opentubex-${releaseVersion}-beta-linux-x64-portable.7z`),
+			file('.7z (arm64)', `opentubex-${releaseVersion}-beta-linux-arm64-portable.7z`),
+		],
 	},
 ];
 

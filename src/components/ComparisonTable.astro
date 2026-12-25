@@ -154,222 +154,158 @@ import { clients, groups, support } from '../data/comparisons';
 	}
 </style>
 
-<script is:inline>
-	(function () {
-		const details = document.querySelectorAll('.comparison-detail');
-		const scroll = document.querySelector('.comparison-scroll');
-		const stickyScroll = document.querySelector('.comparison-sticky-clients__scroll');
+<script>
+	const scroll = document.querySelector('.comparison-scroll')!;
+	const stickyScroll = document.querySelector('.comparison-sticky-clients__scroll')!;
 
-		// Horizontal scrolling is the only state that needs synchronizing. Vertical
-		// position is native CSS sticky, avoiding compositor-vs-JS scroll jitter on
-		// mobile Chrome.
-		if (scroll && stickyScroll) {
-			const syncHeaderX = function () {
-				stickyScroll.scrollLeft = scroll.scrollLeft;
-			};
-			scroll.addEventListener('scroll', syncHeaderX, { passive: true });
-			syncHeaderX();
-		}
+	// Horizontal scrolling is the only state that needs synchronizing. Vertical
+	// position is native CSS sticky, avoiding compositor-vs-JS scroll jitter on
+	// mobile Chrome.
+	const syncHeaderX = () => { stickyScroll.scrollLeft = scroll.scrollLeft; };
+	scroll.addEventListener('scroll', syncHeaderX, { passive: true });
+	syncHeaderX();
 
-		const frame = document.querySelector('.comparison-frame');
-		const filter = document.getElementById('comparison-filter');
-		const list = filter && filter.querySelector('.comparison-filter__list');
-		const reset = filter && filter.querySelector('.comparison-filter__reset');
-		const status = document.getElementById('comparison-filter-status');
-		const summaries = document.querySelectorAll('.comparison-filter-summary');
-		// Client cells per row, indexed by their original column, so they can be
-		// re-appended in any order.
-		const rows = frame ? Array.from(frame.querySelectorAll('tr')).map(function (row) {
-			return { row: row, cells: Array.from(row.children).slice(1) };
-		}) : [];
+	const frame = document.querySelector<HTMLElement>('.comparison-frame')!;
+	const filter = document.getElementById('comparison-filter')!;
+	const list = filter.querySelector<HTMLElement>('.comparison-filter__list')!;
+	const reset = filter.querySelector<HTMLButtonElement>('.comparison-filter__reset')!;
+	const status = document.getElementById('comparison-filter-status')!;
+	const summaries = document.querySelectorAll('.comparison-filter-summary');
+	// Client cells per row, indexed by their original column, so they can be
+	// re-appended in any order.
+	const rows = [...frame.querySelectorAll('tr')].map((row) => ({ row, cells: [...row.cells].slice(1) }));
+	const items = () => [...list.children] as HTMLElement[];
+	const checkbox = (item: HTMLElement) => item.querySelector('input')!;
 
-		// The popover list is the source of truth: its order is the column order
-		// and its checkboxes are the visibility. Hidden cells drop out of the column
-		// layout. Group headings span every column, so their colspan must follow
-		// the visible count, or fixed table layout would hand the leftover width to
-		// phantom columns.
-		function applyFilter() {
-			const order = Array.from(list.children).map(function (item) {
-				return { index: Number(item.dataset.client), box: item.querySelector('input') };
-			});
-			const visible = order.filter(function (client) { return client.box.checked; }).length;
-			rows.forEach(function (entry) {
-				if (!entry.cells.length) {
-					entry.row.firstElementChild.colSpan = visible + 1;
-					return;
-				}
-				order.forEach(function (client) {
-					const cell = entry.cells[client.index];
-					cell.hidden = !client.box.checked;
-					entry.row.append(cell);
-				});
-			});
-			frame.style.setProperty('--comparison-clients', visible);
-			// Keep at least one client so the table never collapses to labels only.
-			order.forEach(function (client) { client.box.disabled = client.box.checked && visible === 1; });
-			reset.disabled = visible === order.length && order.every(function (client, position) { return client.index === position; });
-			summaries.forEach(function (summary) {
-				summary.textContent = visible === order.length ? 'All clients' : visible + ' of ' + order.length;
-			});
-		}
-
-		function isChecked(item) {
-			return item.querySelector('input').checked;
-		}
-
-		// Animate rows from their old to their new positions after a DOM move.
-		function flip(mutate) {
-			const items = Array.from(list.children);
-			const before = items.map(function (item) { return item.offsetTop; });
-			mutate();
-			items.forEach(function (item, index) {
-				const delta = before[index] - item.offsetTop;
-				if (!delta) return;
-				item.style.transition = 'none';
-				item.style.transform = 'translateY(' + delta + 'px)';
-			});
-			list.getBoundingClientRect();
-			items.forEach(function (item) {
-				item.style.transition = '';
-				item.style.transform = '';
-			});
-		}
-
-		// Pointer-driven sorting, so the row follows the cursor or finger (native
-		// drag and drop shows a detached ghost and doesn't work with touch).
-		function startDrag(event, handle) {
-			const item = handle.parentElement;
-			const items = Array.from(list.children);
-			const from = items.indexOf(item);
-			// Hidden clients stay below the visible ones, so only sort among those.
-			const last = items.filter(isChecked).length - 1;
-			const step = items[1].offsetTop - items[0].offsetTop;
-			const startY = event.clientY;
-			let offset = 0;
-			let to = from;
-			handle.setPointerCapture(event.pointerId);
-			list.classList.add('is-sorting');
-			item.classList.add('is-dragging');
-
-			function move(moveEvent) {
-				offset = Math.max(-from * step, Math.min((last - from) * step, moveEvent.clientY - startY));
-				to = from + Math.round(offset / step);
-				item.style.transform = 'translateY(' + offset + 'px)';
-				items.forEach(function (other, index) {
-					const shift = index > from && index <= to ? -step : index < from && index >= to ? step : 0;
-					if (other !== item) other.style.transform = shift ? 'translateY(' + shift + 'px)' : '';
-				});
+	// The popover list is the source of truth: its order is the column order
+	// and its checkboxes are the visibility. Hidden cells drop out of the column
+	// layout. Group headings span every column, so their colspan must follow
+	// the visible count, or fixed table layout would hand the leftover width to
+	// phantom columns.
+	function applyFilter() {
+		const order = items().map((item) => ({ index: Number(item.dataset.client), box: checkbox(item) }));
+		const visible = order.filter(({ box }) => box.checked).length;
+		for (const { row, cells } of rows) {
+			if (!cells.length) row.cells[0].colSpan = visible + 1;
+			else for (const { index, box } of order) {
+				cells[index].hidden = !box.checked;
+				row.append(cells[index]);
 			}
-			function end(endEvent) {
-				handle.removeEventListener('pointermove', move);
-				handle.removeEventListener('pointerup', end);
-				handle.removeEventListener('pointercancel', end);
-				if (endEvent.type === 'pointercancel') to = from;
-				// Commit the new order without animating the siblings a second time.
-				items.forEach(function (other) {
-					other.style.transition = 'none';
-					other.style.transform = '';
-				});
-				if (to !== from) list.insertBefore(item, items[to > from ? to + 1 : to] || null);
-				// Then glide the dragged row from where it was released into its slot.
-				item.style.transform = 'translateY(' + (offset - (to - from) * step) + 'px)';
-				item.getBoundingClientRect();
-				items.forEach(function (other) { other.style.transition = ''; });
-				item.classList.remove('is-dragging');
-				list.classList.remove('is-sorting');
-				item.style.transform = '';
-				if (to !== from) applyFilter();
+		}
+		frame.style.setProperty('--comparison-clients', String(visible));
+		// Keep at least one client so the table never collapses to labels only.
+		for (const { box } of order) box.disabled = box.checked && visible === 1;
+		reset.disabled = visible === order.length && order.every(({ index }, position) => index === position);
+		for (const summary of summaries) summary.textContent = visible === order.length ? 'All clients' : `${visible} of ${order.length}`;
+	}
+
+	// Animate rows from their old to their new positions after a DOM move.
+	function flip(mutate: () => void) {
+		const before = items().map((item) => ({ item, top: item.offsetTop }));
+		mutate();
+		for (const { item, top } of before) {
+			if (top === item.offsetTop) continue;
+			item.style.transition = 'none';
+			item.style.transform = `translateY(${top - item.offsetTop}px)`;
+		}
+		list.getBoundingClientRect();
+		for (const { item } of before) {
+			item.style.transition = '';
+			item.style.transform = '';
+		}
+	}
+
+	// Pointer-driven sorting, so the row follows the cursor or finger (native
+	// drag and drop shows a detached ghost and doesn't work with touch).
+	function startDrag(event: PointerEvent, handle: HTMLElement) {
+		const item = handle.parentElement!;
+		const all = items();
+		const from = all.indexOf(item);
+		// Hidden clients stay below the visible ones, so only sort among those.
+		const last = all.filter((other) => checkbox(other).checked).length - 1;
+		const step = all[1].offsetTop - all[0].offsetTop;
+		const startY = event.clientY;
+		let offset = 0;
+		let to = from;
+		handle.setPointerCapture(event.pointerId);
+		list.classList.add('is-sorting');
+		item.classList.add('is-dragging');
+
+		function move(moveEvent: PointerEvent) {
+			offset = Math.max(-from * step, Math.min((last - from) * step, moveEvent.clientY - startY));
+			to = from + Math.round(offset / step);
+			item.style.transform = `translateY(${offset}px)`;
+			all.forEach((other, index) => {
+				const shift = index > from && index <= to ? -step : index < from && index >= to ? step : 0;
+				if (other !== item) other.style.transform = shift ? `translateY(${shift}px)` : '';
+			});
+		}
+		function end(endEvent: PointerEvent) {
+			handle.removeEventListener('pointermove', move);
+			handle.removeEventListener('pointerup', end);
+			handle.removeEventListener('pointercancel', end);
+			if (endEvent.type === 'pointercancel') to = from;
+			// Commit the new order without animating the siblings a second time.
+			for (const other of all) {
+				other.style.transition = 'none';
+				other.style.transform = '';
 			}
-			handle.addEventListener('pointermove', move);
-			handle.addEventListener('pointerup', end);
-			handle.addEventListener('pointercancel', end);
+			if (to !== from) list.insertBefore(item, all[to > from ? to + 1 : to] ?? null);
+			// Then glide the dragged row from where it was released into its slot.
+			item.style.transform = `translateY(${offset - (to - from) * step}px)`;
+			item.getBoundingClientRect();
+			for (const other of all) other.style.transition = '';
+			item.classList.remove('is-dragging');
+			list.classList.remove('is-sorting');
+			item.style.transform = '';
+			if (to !== from) applyFilter();
 		}
+		handle.addEventListener('pointermove', move);
+		handle.addEventListener('pointerup', end);
+		handle.addEventListener('pointercancel', end);
+	}
 
-		if (frame && filter) {
-			// A toggled client moves to the boundary between the visible and hidden
-			// groups: the end of the visible columns, or the top of the hidden list.
-			filter.addEventListener('change', function (event) {
-				const item = event.target.closest('li');
-				const boundary = Array.from(list.children).find(function (other) { return other !== item && !isChecked(other); });
-				flip(function () { list.insertBefore(item, boundary || null); });
-				// Moving the row drops focus from its checkbox.
-				event.target.focus();
-				applyFilter();
-			});
-			list.addEventListener('pointerdown', function (event) {
-				const handle = event.target.closest('.comparison-filter__handle');
-				if (handle && event.isPrimary && event.button === 0) {
-					event.preventDefault();
-					startDrag(event, handle);
-				}
-			});
-			list.addEventListener('keydown', function (event) {
-				const handle = event.target.closest('.comparison-filter__handle');
-				if (!handle || (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')) return;
-				event.preventDefault();
-				const item = handle.parentElement;
-				const up = event.key === 'ArrowUp';
-				const sibling = up ? item.previousElementSibling : item.nextElementSibling;
-				if (!sibling || !isChecked(sibling)) return;
-				// Move the neighbor rather than the item, so the handle keeps focus.
-				flip(function () { list.insertBefore(sibling, up ? item.nextElementSibling : item); });
-				applyFilter();
-				status.textContent = item.textContent.trim() + ', position ' + (Array.from(list.children).indexOf(item) + 1) + ' of ' + list.children.length;
-			});
-			reset.addEventListener('click', function () {
-				flip(function () {
-					Array.from(list.children)
-						.sort(function (a, b) { return a.dataset.client - b.dataset.client; })
-						.forEach(function (item) {
-							item.querySelector('input').checked = true;
-							list.append(item);
-						});
-				});
-				applyFilter();
-			});
-			// Browsers may restore checkbox state on reload or back navigation.
-			applyFilter();
-		}
+	const handleOf = (event: Event) => (event.target as Element).closest<HTMLElement>('.comparison-filter__handle');
 
-		// The filter has two invokers (the real header and its sticky copy), so
-		// position each popover next to the button that actually opened it.
-		let lastTrigger = null;
-		document.addEventListener('click', function (event) {
-			const button = event.target.closest && event.target.closest('[popovertarget]:not([popovertargetaction])');
-			if (button) lastTrigger = button;
-		}, true);
-
-		function position(panel) {
-			const trigger = lastTrigger && lastTrigger.getAttribute('popovertarget') === panel.id
-				? lastTrigger
-				: document.querySelector('[popovertarget="' + panel.id + '"]:not([popovertargetaction])');
-			if (!trigger) return;
-			const rect = trigger.getBoundingClientRect();
-			const width = panel.offsetWidth;
-			const height = panel.offsetHeight;
-			const preferred = panel === filter ? rect.left : rect.left + rect.width / 2 - width / 2;
-			const left = Math.max(12, Math.min(preferred, window.innerWidth - width - 12));
-			const top = rect.bottom + height + 8 < window.innerHeight - 12 ? rect.bottom + 8 : Math.max(12, rect.top - height - 8);
-			panel.style.left = left + 'px';
-			panel.style.top = top + 'px';
-		}
-		details.forEach(function (panel) {
-			panel.addEventListener('beforetoggle', function (event) {
-				// The toggle event can arrive after the first paint, including on reopen.
-				if (event.newState === 'open') panel.style.visibility = 'hidden';
-			});
-			panel.addEventListener('toggle', function () {
-				if (panel.matches(':popover-open')) {
-					position(panel);
-					panel.style.visibility = '';
-				}
-			});
+	// A toggled client moves to the boundary between the visible and hidden
+	// groups: the end of the visible columns, or the top of the hidden list.
+	filter.addEventListener('change', (event) => {
+		const box = event.target as HTMLInputElement;
+		const item = box.closest('li')!;
+		const boundary = items().find((other) => other !== item && !checkbox(other).checked);
+		flip(() => list.insertBefore(item, boundary ?? null));
+		// Moving the row drops focus from its checkbox.
+		box.focus();
+		applyFilter();
+	});
+	list.addEventListener('pointerdown', (event) => {
+		const handle = handleOf(event);
+		if (!handle || !event.isPrimary || event.button !== 0) return;
+		event.preventDefault();
+		startDrag(event, handle);
+	});
+	list.addEventListener('keydown', (event) => {
+		const handle = handleOf(event);
+		if (!handle || (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')) return;
+		event.preventDefault();
+		const item = handle.parentElement!;
+		const up = event.key === 'ArrowUp';
+		const sibling = (up ? item.previousElementSibling : item.nextElementSibling) as HTMLElement | null;
+		if (!sibling || !checkbox(sibling).checked) return;
+		// Move the neighbor rather than the item, so the handle keeps focus.
+		flip(() => list.insertBefore(sibling, up ? item.nextElementSibling : item));
+		applyFilter();
+		status.textContent = `${item.textContent.trim()}, position ${items().indexOf(item) + 1} of ${list.children.length}`;
+	});
+	reset.addEventListener('click', () => {
+		flip(() => {
+			for (const item of items().sort((a, b) => Number(a.dataset.client) - Number(b.dataset.client))) {
+				checkbox(item).checked = true;
+				list.append(item);
+			}
 		});
-		function reposition() {
-			const panel = document.querySelector('.comparison-detail:popover-open');
-			if (panel) position(panel);
-		}
-		window.addEventListener('resize', reposition);
-		document.addEventListener('scroll', reposition, true);
-	})();
+		applyFilter();
+	});
+	// Browsers may restore checkbox state on reload or back navigation.
+	applyFilter();
 </script>

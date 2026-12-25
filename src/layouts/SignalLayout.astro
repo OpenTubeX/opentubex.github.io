@@ -3,7 +3,6 @@ import '../styles/signal.css';
 import '../styles/resources.css';
 import { Font } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import ImageLightbox from '../components/ImageLightbox.astro';
 import ThemeSelect from '../components/ThemeSelect.astro';
 import markDark from '../assets/mark-dark.svg';
 import markLight from '../assets/mark-light.svg';
@@ -24,9 +23,6 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 // The 404 page is served for every missing URL, so it has no canonical address.
 const isNotFound = /^\/404\/?$/.test(Astro.url.pathname);
 const ogImage = new URL('/og.jpg', Astro.site).href;
-
-const markDarkSrc = typeof markDark === 'string' ? markDark : markDark.src;
-const markLightSrc = typeof markLight === 'string' ? markLight : markLight.src;
 
 const social = [
 	{ href: '/donate/', label: 'Donate', icon: 'lucide:heart' },
@@ -98,8 +94,8 @@ const primaryNav = [
 			<div class="nav__inner">
 				<a class="nav__brand" href="/" aria-label="OpenTubeX home" aria-current={active === 'home' ? 'page' : undefined}>
 					<picture>
-						<source data-logo-theme="dark" media="(prefers-color-scheme: dark)" srcset={markDarkSrc} type="image/svg+xml" />
-						<img src={markLightSrc} alt="" width="32" height="32" />
+						<source data-logo-theme="dark" media="(prefers-color-scheme: dark)" srcset={markDark.src} type="image/svg+xml" />
+						<img src={markLight.src} alt="" width="32" height="32" />
 					</picture>
 					<span>OpenTubeX</span>
 				</a>
@@ -121,7 +117,6 @@ const primaryNav = [
 							{
 								social.map(({ href, label, icon }) => (
 									<a href={href} rel="noopener noreferrer" aria-label={label} title={label}>
-										<span class="sr-only">{label}</span>
 										<Icon name={icon} />
 									</a>
 								))
@@ -145,8 +140,8 @@ const primaryNav = [
 				<div class="site-footer__about">
 					<a class="site-footer__brand" href="/">
 						<picture>
-							<source data-logo-theme="dark" media="(prefers-color-scheme: dark)" srcset={markDarkSrc} type="image/svg+xml" />
-							<img src={markLightSrc} alt="" width="28" height="28" />
+							<source data-logo-theme="dark" media="(prefers-color-scheme: dark)" srcset={markDark.src} type="image/svg+xml" />
+							<img src={markLight.src} alt="" width="28" height="28" />
 						</picture>
 						OpenTubeX
 					</a>
@@ -221,67 +216,11 @@ const primaryNav = [
 			</div>
 		</footer>
 
-		<ImageLightbox />
-
-		<script is:inline>
-			(function () {
-				var nav = document.getElementById('nav');
-				var toggle = nav.querySelector('.nav__toggle');
-				var links = document.getElementById('nav-links');
-
-				toggle.addEventListener('click', function () {
-					var open = nav.classList.toggle('is-open');
-					toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-				});
-
-				links.querySelectorAll('a').forEach(function (a) {
-					a.addEventListener('click', function () {
-						nav.classList.remove('is-open');
-						toggle.setAttribute('aria-expanded', 'false');
-					});
-				});
-
-				var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-				var targets = Array.from(document.querySelectorAll('.pillar, .pkg, .reveal'));
-
-				if (reduce || !('IntersectionObserver' in window)) {
-					targets.forEach(function (el) {
-						el.classList.add('is-visible');
-					});
-					document.querySelectorAll('animate').forEach(function (el) {
-						el.remove();
-					});
-					return;
-				}
-
-				var nextRevealAt = 0;
-				var observer = new IntersectionObserver(
-					function (entries) {
-						// Stagger each newly visible batch in page order, without wrapping mid-row.
-						var visible = entries.filter(function (entry) { return entry.isIntersecting; });
-						visible.sort(function (a, b) { return targets.indexOf(a.target) - targets.indexOf(b.target); });
-						// Quick scrolling can deliver another batch before the previous one has started.
-						var now = performance.now();
-						nextRevealAt = Math.max(nextRevealAt, now);
-						visible.forEach(function (entry) {
-							entry.target.style.transitionDelay = (nextRevealAt - now) / 1000 + 's';
-							nextRevealAt += 50;
-							entry.target.classList.add('is-visible');
-							observer.unobserve(entry.target);
-						});
-					},
-					{ rootMargin: '0px 0px -40px 0px', threshold: 0 },
-				);
-
-				targets.forEach(function (el) {
-					observer.observe(el);
-				});
-			})();
-		</script>
 		<script is:inline set:html={themeScript}></script>
 		{/* For scripts that need the pictures of the current theme. */}
 		<slot name="end" />
 		<script>
+			import '../scripts/nav';
 			import '../scripts/animations';
 			import '../scripts/email-reveal';
 		</script>
