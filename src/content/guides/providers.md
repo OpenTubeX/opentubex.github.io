@@ -25,11 +25,7 @@ Neither option requires you to transfer your local subscriptions to a YouTube ac
 
 In the web demo, **Local API** is only offered when the [OpenTubeX Local API extension](/docs/self-hosting/#use-the-local-api) is installed. Without it, OpenTubeX uses Invidious or Yattee Server, and fallback and **Trending** are unavailable.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/providers-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/providers-light.webp" type="image/webp" />
-  <img src="/docs-images/providers-light.webp" alt="Advanced settings showing Preferred API backend, fallback, stream extraction, and backup media server controls." width="1232" height="820" loading="lazy" decoding="async" />
-</picture>
+![Advanced settings showing Preferred API backend, fallback, stream extraction, and backup media server controls.](/docs-images/providers-dark.webp "1232x820")
 
 *Preferred API backend and fallback are in the Video and metadata providers section of Advanced settings.*
 
@@ -48,11 +44,7 @@ In **Settings → Advanced → Providers → Video and metadata providers**, fin
 
 </div>
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/stream-extraction-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/stream-extraction-light.webp" type="image/webp" />
-  <img src="/docs-images/stream-extraction-light.webp" alt="Stream extraction method menu offering Built-in and yt-dlp below the separate Preferred API backend control." width="728" height="361" loading="lazy" decoding="async" />
-</picture>
+![Stream extraction method menu offering Built-in and yt-dlp below the separate Preferred API backend control.](/docs-images/stream-extraction-dark.webp "728x361")
 
 *Stream extraction method selects how to obtain playable streams; Preferred API backend is a separate choice.*
 

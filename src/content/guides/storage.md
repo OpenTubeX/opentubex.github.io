@@ -74,11 +74,7 @@ If you need a full desktop profile backup, close OpenTubeX before copying its pr
 3. Read the confirmation before clearing history or other library records.
 4. To remove downloaded media, use the **Downloads** panel and review whether the action clears its list entry or removes the file. On desktop, you can move removed files to the trash or delete them permanently.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/storage-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/storage-light.webp" type="image/webp" />
-  <img src="/docs-images/storage-light.webp" alt="Storage tab with a disk-usage chart and separate cards for tracked downloaded media and download history records." width="1232" height="820" loading="lazy" decoding="async" />
-</picture>
+![Storage tab with a disk-usage chart and separate cards for tracked downloaded media and download history records.](/docs-images/storage-dark.webp "1232x820")
 
 *The Storage tab separates downloaded media, records, and temporary data so you can choose what to clear.*
 

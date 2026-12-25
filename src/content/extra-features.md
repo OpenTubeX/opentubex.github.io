@@ -24,17 +24,9 @@ Subscription settings turns all channel playback settings off without deleting
 them, and the same tab imports speeds saved by the Youtube Speed By Channel
 userscript.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/channel-playback-speed-button-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/channel-playback-speed-button-light.webp">
-  <img width="700" height="293" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Save channel setting menu under a video, with options to save the channel's playback speed, video quality, subtitles state and volume" src="/features/images/channel-playback-speed-button-dark.webp">
-</picture>
+![Save channel setting menu under a video, with options to save the channel's playback speed, video quality, subtitles state and volume](/features/images/channel-playback-speed-button-dark.webp "700x293")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/channel-playback-settings-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/channel-playback-settings-light.webp">
-  <img width="579" height="420" style="max-width: min(100%, 579px); height: auto;" loading="lazy" decoding="async" alt="Playback per channel settings with channel playback settings and automatic saving of speed and volume turned on" src="/features/images/channel-playback-settings-dark.webp">
-</picture>
+![Playback per channel settings with channel playback settings and automatic saving of speed and volume turned on](/features/images/channel-playback-settings-dark.webp "579x420")
 
 ### Music player and Music Mode
 
@@ -50,11 +42,7 @@ The mode resets when you restart the app. Video cards mark music videos with a
 music note, and music videos opened from lists, the queue or autoplay start at
 normal speed.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/music-player-visualizer-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/music-player-visualizer-light.webp">
-  <img width="700" height="394" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Music player with the track's artwork, title and artist over an audio visualizer" src="/features/images/music-player-visualizer-dark.webp">
-</picture>
+![Music player with the track's artwork, title and artist over an audio visualizer](/features/images/music-player-visualizer-dark.webp "700x394")
 
 ### Audio-only listening
 
@@ -80,11 +68,7 @@ Twitch live streams can be rewound to the start of the broadcast when the
 channel keeps its videos. Watching media from other sites counts toward your
 watch statistics.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/external-media-side-panels-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/external-media-side-panels-light.webp">
-  <img width="676" height="420" style="max-width: min(100%, 676px); height: auto;" loading="lazy" decoding="async" alt="Watch page playing media from another site with chapters, transcript and chat replay panels beside the player" src="/features/images/external-media-side-panels-dark.webp">
-</picture>
+![Watch page playing media from another site with chapters, transcript and chat replay panels beside the player](/features/images/external-media-side-panels-dark.webp "676x420")
 
 ### Preload upcoming videos and playlists
 
@@ -96,11 +80,7 @@ many upcoming videos to prepare, or none to turn preloading off.
 Preloading prepares stream URLs to reduce playback delays; use Downloads to
 save videos for offline playback.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/preload-playlist-menu-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/preload-playlist-menu-light.webp">
-  <img width="700" height="415" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Playlist page with its More menu preloading all videos and the preload progress notification" src="/features/images/preload-playlist-menu-dark.webp">
-</picture>
+![Playlist page with its More menu preloading all videos and the preload progress notification](/features/images/preload-playlist-menu-dark.webp "700x415")
 
 ### Chapters
 
@@ -112,11 +92,7 @@ stays where you scroll it, and **Sync to video time** brings it back to the
 current chapter. Each chapter has a loop button that repeats it until you
 press it again. YouTube's auto-generated chapters are shown with a note.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/chapters-panel-loop-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/chapters-panel-loop-light.webp">
-  <img width="412" height="289" style="max-width: min(100%, 412px); height: auto;" loading="lazy" decoding="async" alt="Chapters side panel with the loop button turned on for one chapter" src="/features/images/chapters-panel-loop-dark.webp">
-</picture>
+![Chapters side panel with the loop button turned on for one chapter](/features/images/chapters-panel-loop-dark.webp "412x289")
 
 ### Most-replayed moments
 
@@ -127,11 +103,7 @@ Peak previews identify the most-replayed moments alongside chapter and
 SponsorBlock labels. Hide the graph in Focus settings if you prefer a simpler
 timeline.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/most-replayed-graph-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/most-replayed-graph-light.webp">
-  <img width="700" height="123" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Most-replayed graph above the seek bar on hover, with a Most replayed tooltip" src="/features/images/most-replayed-graph-dark.webp">
-</picture>
+![Most-replayed graph above the seek bar on hover, with a Most replayed tooltip](/features/images/most-replayed-graph-dark.webp "700x123")
 
 ### Seek bar filmstrip and precise seeking
 
@@ -145,11 +117,7 @@ cancels the drag. Fullscreen swipe-to-seek shows the same preview. Turn off
 **Seek bar filmstrip** in Player settings to see a single thumbnail
 instead.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/seek-filmstrip-precise-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/seek-filmstrip-precise-light.webp">
-  <img width="700" height="166" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Seek bar drag pulled up onto a strip of frames, with the Precise seeking hint at the marker" src="/features/images/seek-filmstrip-precise-dark.webp">
-</picture>
+![Seek bar drag pulled up onto a strip of frames, with the Precise seeking hint at the marker](/features/images/seek-filmstrip-precise-dark.webp "700x166")
 
 ### Transcript panel
 
@@ -157,11 +125,7 @@ instead.
 
 Follow a video's transcript in a dedicated panel.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/transcript-panel-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/transcript-panel-light.webp">
-  <img width="333" height="420" style="max-width: min(100%, 333px); height: auto;" loading="lazy" decoding="async" alt="Transcript panel with timestamped lines and the current line highlighted" src="/features/images/transcript-panel-dark.webp">
-</picture>
+![Transcript panel with timestamped lines and the current line highlighted](/features/images/transcript-panel-dark.webp "333x420")
 
 ### Caption style and timing
 
@@ -178,17 +142,9 @@ If captions appear too early or late, open **Adjust timing** in the Captions
 menu to shift them by a chosen number of seconds. Changes apply immediately to
 the current video; opening another video resets the offset.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/caption-style-menu-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/caption-style-menu-light.webp">
-  <img width="700" height="394" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Caption Style page in the player menu next to large yellow captions" src="/features/images/caption-style-menu-dark.webp">
-</picture>
+![Caption Style page in the player menu next to large yellow captions](/features/images/caption-style-menu-dark.webp "700x394")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/b0c31f98-4ddd-4d3f-beab-76eec5e9765c">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/182741c5-00d3-4da4-8744-5ebc5cbde1dd">
-  <img width="389" height="269" style="max-width: min(100%, 389px); height: auto;" loading="lazy" decoding="async" alt="Per-video caption timing controls with Earlier, Later, and Reset" src="https://github.com/user-attachments/assets/b0c31f98-4ddd-4d3f-beab-76eec5e9765c">
-</picture>
+![Per-video caption timing controls with Earlier, Later, and Reset](/features/images/caption-style-and-timing-dark.webp "389x269")
 
 ### Caption translation and secondary captions
 
@@ -201,13 +157,9 @@ together. The
 auto-translation you pick in the player is kept for later videos. You can also
 load a local SRT or WebVTT file for the current video from the captions menu.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/caption-secondary-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/caption-secondary-light.webp">
-  <img width="700" height="394" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Korean secondary captions at the top of the player and English captions at the bottom" src="/features/images/caption-secondary-dark.webp">
-</picture>
+![Korean secondary captions at the top of the player and English captions at the bottom](/features/images/caption-secondary-dark.webp "700x394")
 
-<img width="401" height="144" style="max-width: min(100%, 401px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/b16b0a5a-342a-4f38-9027-514b03ee7e6f" alt="Captions menu with a loaded local subtitle file and the Load subtitle file action">
+<img width="401" height="144" style="max-width: min(100%, 401px); height: auto;" loading="lazy" decoding="async" src="/features/images/caption-translation-and-secondary-captions.webp" alt="Captions menu with a loaded local subtitle file and the Load subtitle file action">
 
 ### Translations and original languages
 
@@ -233,23 +185,11 @@ translations, or ask first. Your own Twitch
 chat messages can be sent in the stream's language, and you can edit the
 translation before sending it.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/fde70fa0-e223-4077-b521-3fecf9f9e3e5">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/15ebaccb-d789-4dec-ac4d-084372b0e0f4">
-  <img width="700" height="279" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Community post translated into English with a Show original button" src="https://github.com/user-attachments/assets/fde70fa0-e223-4077-b521-3fecf9f9e3e5">
-</picture>
+![Community post translated into English with a Show original button](/features/images/translations-and-original-languages-dark.webp "700x279")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/translations-original-channel-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/translations-original-channel-light.webp">
-  <img width="700" height="284" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Channel page showing its original German name and description in the English interface, with a Translate to English button" src="/features/images/translations-original-channel-dark.webp">
-</picture>
+![Channel page showing its original German name and description in the English interface, with a Translate to English button](/features/images/translations-original-channel-dark.webp "700x284")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/b5033924-3df7-4b12-a310-0755fcc8bd1e">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/d2ce4eed-b227-4e36-8bda-29b5731170a3">
-  <img width="378" height="300" style="max-width: min(100%, 378px); height: auto;" loading="lazy" decoding="async" alt="Live chat with German and Japanese messages translated into English below them" src="https://github.com/user-attachments/assets/b5033924-3df7-4b12-a310-0755fcc8bd1e">
-</picture>
+![Live chat with German and Japanese messages translated into English below them](/features/images/translations-and-original-languages-2-dark.webp "378x300")
 
 ### Auto Picture-in-Picture
 
@@ -260,11 +200,7 @@ or switch windows. On desktop, the Picture-in-Picture window reopens where you
 left it and at the same size, even after a restart. On Linux, this needs KDE
 Plasma.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/auto-picture-in-picture-settings-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/auto-picture-in-picture-settings-light.webp">
-  <img width="700" height="196" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Automatically enter Picture-in-Picture setting with minimizing the window and losing focus selected" src="/features/images/auto-picture-in-picture-settings-dark.webp">
-</picture>
+![Automatically enter Picture-in-Picture setting with minimizing the window and losing focus selected](/features/images/auto-picture-in-picture-settings-dark.webp "700x196")
 
 ### Cast to Google Cast, FCast and DLNA devices
 
@@ -279,11 +215,7 @@ becomes a remote with seek and volume sliders, playback buttons, and subtitle
 choices. FCast receivers don't get subtitles. Stop casting to return to
 playback in OpenTubeX.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/b8379383-2737-4f33-a4a2-1f7aad5d696e">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/e0bfca57-dd14-461f-a28f-a7427602f293">
-  <img width="328" height="300" style="max-width: min(100%, 328px); height: auto;" loading="lazy" decoding="async" alt="Cast menu with remote controls while casting" src="https://github.com/user-attachments/assets/b8379383-2737-4f33-a4a2-1f7aad5d696e">
-</picture>
+![Cast menu with remote controls while casting](/features/images/cast-to-google-cast-fcast-and-dlna-devices-dark.webp "328x300")
 
 ### Mini player and pinned player
 
@@ -306,19 +238,11 @@ previous video, or swipe down to close the player. Choose which buttons each
 mini player shows, and in which order, in the **Mini player** tab of
 **Customize interface**. With fewer buttons, the bottom player fits in one row.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/mini-player-desktop-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/mini-player-desktop-light.webp">
-  <img width="586" height="330" style="max-width: min(100%, 586px); height: auto;" loading="lazy" decoding="async" alt="Desktop mini player with its seek bar, volume, play, Picture-in-Picture and close controls, floating over the History page" src="/features/images/mini-player-desktop-dark.webp">
-</picture>
+![Desktop mini player with its seek bar, volume, play, Picture-in-Picture and close controls, floating over the History page](/features/images/mini-player-desktop-dark.webp "586x330")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/pinned-player-phone-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/pinned-player-phone-light.webp">
-  <img width="308" height="420" style="max-width: min(100%, 308px); height: auto;" loading="lazy" decoding="async" alt="Watch page at phone width with the player pinned below the top bar while the videos below scroll" src="/features/images/pinned-player-phone-dark.webp">
-</picture>
+![Watch page at phone width with the player pinned below the top bar while the videos below scroll](/features/images/pinned-player-phone-dark.webp "308x420")
 
-<img width="240" height="450" style="max-width: min(100%, 240px); height: auto;" loading="lazy" decoding="async" alt="Three layouts of the mobile mini player bar, top to bottom: two rows with the title and playback buttons, one row with the title and play/pause, and one row with playback buttons and no title" src="https://github.com/user-attachments/assets/7cb54938-70f1-482b-97f8-b2132f164080">
+<img width="240" height="450" style="max-width: min(100%, 240px); height: auto;" loading="lazy" decoding="async" alt="Three layouts of the mobile mini player bar, top to bottom: two rows with the title and playback buttons, one row with the title and play/pause, and one row with playback buttons and no title" src="/features/images/mini-player-and-pinned-player.webp">
 
 ### YouTube end-screen annotations
 
@@ -326,11 +250,7 @@ mini player shows, and in which order, in the **Mini player** tab of
 
 Show YouTube end-screen annotations inside the player.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/end-screen-annotations-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/end-screen-annotations-light.webp">
-  <img width="700" height="394" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Video, playlist and channel end-screen elements inside the player near the end of a video" src="/features/images/end-screen-annotations-dark.webp">
-</picture>
+![Video, playlist and channel end-screen elements inside the player near the end of a video](/features/images/end-screen-annotations-dark.webp "700x394")
 
 ### Autoplay preview and end-screen recommendations
 
@@ -345,19 +265,11 @@ In playlists and the watch queue, turn on **Show Up Next before videos end** in
 Player settings to get a card with the next video as soon as the end screen or
 outro begins.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/autoplay-countdown-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/autoplay-countdown-light.webp">
-  <img width="469" height="420" style="max-width: min(100%, 469px); height: auto;" loading="lazy" decoding="async" alt="Up next countdown with the next video, and Cancel and Play now buttons" src="/features/images/autoplay-countdown-dark.webp">
-</picture>
+![Up next countdown with the next video, and Cancel and Play now buttons](/features/images/autoplay-countdown-dark.webp "469x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/end-screen-recommendations-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/end-screen-recommendations-light.webp">
-  <img width="700" height="394" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Six recommended videos over the darkened player after a video ends" src="/features/images/end-screen-recommendations-dark.webp">
-</picture>
+![Six recommended videos over the darkened player after a video ends](/features/images/end-screen-recommendations-dark.webp "700x394")
 
-<img width="533" height="300" style="max-width: min(100%, 533px); height: auto;" loading="lazy" decoding="async" alt="Up Next card in the player during a playlist video's end screen" src="https://github.com/user-attachments/assets/958afefc-6788-42f5-85e8-188ecd467f19">
+<img width="533" height="300" style="max-width: min(100%, 533px); height: auto;" loading="lazy" decoding="async" alt="Up Next card in the player during a playlist video's end screen" src="/features/images/autoplay-preview-and-end-screen-recommendations.webp">
 
 ### Playback speed controls
 
@@ -374,17 +286,9 @@ between 1× and your last used speed.
 
 Seek steps for the arrow keys and <kbd>J</kbd>/<kbd>L</kbd> can grow with the playback rate, and timestamps can show the time adjusted for the current speed.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/playback-speed-bar-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/playback-speed-bar-light.webp">
-  <img width="472" height="82" style="max-width: min(100%, 472px); height: auto;" loading="lazy" decoding="async" alt="Quick playback speed bar in the player controls with 1.5x selected" src="/features/images/playback-speed-bar-dark.webp">
-</picture>
+![Quick playback speed bar in the player controls with 1.5x selected](/features/images/playback-speed-bar-dark.webp "472x82")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/hold-to-speed-up-select-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/hold-to-speed-up-select-light.webp">
-  <img width="629" height="420" style="max-width: min(100%, 629px); height: auto;" loading="lazy" decoding="async" alt="Hold to speed up setting with its multiplier list open and 2x selected" src="/features/images/hold-to-speed-up-select-dark.webp">
-</picture>
+![Hold to speed up setting with its multiplier list open and 2x selected](/features/images/hold-to-speed-up-select-dark.webp "629x420")
 
 ### Skip silence
 
@@ -397,11 +301,7 @@ Jump over detected silent parts of a video. Enable this behavior in Player
 settings, and choose whether new tabs start with it enabled. Not available on
 iOS.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/skip-silence-menu-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/skip-silence-menu-light.webp">
-  <img width="572" height="288" style="max-width: min(100%, 572px); height: auto;" loading="lazy" decoding="async" alt="Player menu with Skip silence turned on" src="/features/images/skip-silence-menu-dark.webp">
-</picture>
+![Player menu with Skip silence turned on](/features/images/skip-silence-menu-dark.webp "572x288")
 
 ### A-B repeat
 
@@ -410,17 +310,9 @@ iOS.
 Repeat a selected part of a video with draggable markers, player-menu controls,
 and configurable keyboard shortcuts.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/ab-repeat-menu-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/ab-repeat-menu-light.webp">
-  <img width="700" height="153" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Player menu with the A-B repeat actions above the A and B markers on the seek bar" src="/features/images/ab-repeat-menu-dark.webp">
-</picture>
+![Player menu with the A-B repeat actions above the A and B markers on the seek bar](/features/images/ab-repeat-menu-dark.webp "700x153")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/ab-repeat-loop-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/ab-repeat-loop-light.webp">
-  <img width="700" height="64" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Seek bar highlighting the looped section between the A and B markers" src="/features/images/ab-repeat-loop-dark.webp">
-</picture>
+![Seek bar highlighting the looped section between the A and B markers](/features/images/ab-repeat-loop-dark.webp "700x64")
 
 ### Volume boost, mono audio and loudness normalization
 
@@ -441,7 +333,7 @@ whose sound only comes out of one side. Turn it on under Player controls in
 Player settings, then switch it from the player menu. Like the boost, it
 applies to the current tab. These options are not available on iOS.
 
-<img width="401" height="210" style="max-width: min(100%, 401px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/a0096e9a-6dcb-4bc2-8f07-b47f0e7986de" alt="Mono Audio turned on in the player menu">
+<img width="401" height="210" style="max-width: min(100%, 401px); height: auto;" loading="lazy" decoding="async" src="/features/images/volume-boost-mono-audio-and-loudness-normalization.webp" alt="Mono Audio turned on in the player menu">
 
 ### Seek history
 
@@ -453,7 +345,7 @@ you jumped away from with their chapter and how long ago you left them, and
 <kbd>Ctrl</kbd> + <kbd>Z</kbd> and <kbd>Ctrl</kbd> + <kbd>Shift</kbd> +
 <kbd>Z</kbd> step back and forward through them.
 
-<img width="400" height="209" style="max-width: min(100%, 400px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/6d24dbc2-9380-48b2-b104-712ce8ccfe08" alt="Seek history menu listing earlier positions with their chapter names and how long ago each was left">
+<img width="400" height="209" style="max-width: min(100%, 400px); height: auto;" loading="lazy" decoding="async" src="/features/images/seek-history.webp" alt="Seek history menu listing earlier positions with their chapter names and how long ago each was left">
 
 ### Timestamp notes
 
@@ -472,11 +364,7 @@ note's moment. Select notes to copy them as Markdown, save them to a file, or on
 desktop add them to an Obsidian vault, where the notes of each video are
 collected in one note.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/12e1fc4a-769c-4159-975b-b4f96d73ccc1">
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/1e3a7d15-d6f0-4dd5-8e05-10073513f5f8">
-  <img width="700" height="491" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="The Notes page with the notes and a marker of a video, and actions to copy, save, add to Obsidian or delete the selected notes" src="https://github.com/user-attachments/assets/12e1fc4a-769c-4159-975b-b4f96d73ccc1">
-</picture>
+![The Notes page with the notes and a marker of a video, and actions to copy, save, add to Obsidian or delete the selected notes](/features/images/timestamp-notes-dark.webp "700x491")
 
 ### Rewind on Resume
 
@@ -486,11 +374,7 @@ Set **Rewind on resume** in Player settings to jump back a few seconds when you
 resume a paused video, so you don't lose track of what was happening. A
 minimum pause length keeps short pauses from rewinding.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/rewind-on-resume-settings-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/rewind-on-resume-settings-light.webp">
-  <img width="700" height="220" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Rewind on resume and Minimum pause before rewinding sliders in Player settings" src="/features/images/rewind-on-resume-settings-dark.webp">
-</picture>
+![Rewind on resume and Minimum pause before rewinding sliders in Player settings](/features/images/rewind-on-resume-settings-dark.webp "700x220")
 
 ### Sleep timer
 
@@ -499,11 +383,7 @@ minimum pause length keeps short pauses from rewinding.
 Stop playback after a chosen duration of up to two hours, when the current
 chapter ends, or when the current video ends.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/sleep-timer-menu-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/sleep-timer-menu-light.webp">
-  <img width="572" height="343" style="max-width: min(100%, 572px); height: auto;" loading="lazy" decoding="async" alt="Sleep timer menu with a duration slider, presets, End of video and End of current chapter" src="/features/images/sleep-timer-menu-dark.webp">
-</picture>
+![Sleep timer menu with a duration slider, presets, End of video and End of current chapter](/features/images/sleep-timer-menu-dark.webp "572x343")
 
 ### YouTube-style Shorts
 
@@ -515,17 +395,9 @@ recent videos buffered at their playback positions, and preload upcoming
 streams for faster navigation. Turn on **Autoplay next Short** in Player
 settings to play the next Short when one ends instead of looping it.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/shorts-grid-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/shorts-grid-light.webp">
-  <img width="700" height="308" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Shorts tab of the subscriptions with Shorts in a portrait grid" src="/features/images/shorts-grid-dark.webp">
-</picture>
+![Shorts tab of the subscriptions with Shorts in a portrait grid](/features/images/shorts-grid-dark.webp "700x308")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/shorts-player-desktop-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/shorts-player-desktop-light.webp">
-  <img width="700" height="364" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="YouTube-style Shorts player with the channel and title, an action rail and up and down buttons" src="/features/images/shorts-player-desktop-dark.webp">
-</picture>
+![YouTube-style Shorts player with the channel and title, an action rail and up and down buttons](/features/images/shorts-player-desktop-dark.webp "700x364")
 
 ### Live streams, premieres, and chat replay
 
@@ -547,11 +419,7 @@ without seeking. To rewind those, use **yt-dlp** when YouTube provides a
 rewindable stream. OpenTubeX Lite and the web demo have no yt-dlp. Streams with
 DVR disabled cannot be rewound.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/live-chat-options-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/live-chat-options-light.webp">
-  <img width="326" height="420" style="max-width: min(100%, 326px); height: auto;" loading="lazy" decoding="async" alt="Live chat with timestamps and its settings menu showing the Top chat and All messages filter" src="/features/images/live-chat-options-dark.webp">
-</picture>
+![Live chat with timestamps and its settings menu showing the Top chat and All messages filter](/features/images/live-chat-options-dark.webp "326x420")
 
 ### Voice-over translation
 
@@ -565,7 +433,7 @@ voice-over audio and separate translated and original volume controls. Turn it
 on in Add-ons settings first; it is off by default. Available on desktop and
 Android.
 
-<video controls preload="metadata" src="https://github.com/user-attachments/assets/0df65773-8f13-4c5e-90d6-2db9106dea98"></video>
+<video controls preload="metadata" src="/features/images/voice-over-translation.mp4"></video>
 
 ### Interactive 360° videos
 
@@ -594,11 +462,7 @@ option to ignore the system rotation lock for this behavior. On Android, lock
 the touch controls from the player menu so stray touches don't pause, seek or
 close the video, then hold the unlock button to use them again.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/mobile-seek-swipe-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/mobile-seek-swipe-light.webp">
-  <img width="700" height="323" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Sideways swipe in fullscreen on a phone showing the target time and storyboard frames above the seek bar" src="/features/images/mobile-seek-swipe-dark.webp">
-</picture>
+![Sideways swipe in fullscreen on a phone showing the target time and storyboard frames above the seek bar](/features/images/mobile-seek-swipe-dark.webp "700x323")
 
 ### Video zoom, rotation and mirroring
 
@@ -614,17 +478,9 @@ upside down, also with <kbd>Shift</kbd> + <kbd>R</kbd> and <kbd>Shift</kbd> +
 <kbd>L</kbd>, or mirror the picture to follow dance, workout and instrument
 tutorials.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/video-zoom-menu-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/video-zoom-menu-light.webp">
-  <img width="700" height="394" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Video zoomed to 150% with the Zoom menu showing its slider and presets" src="/features/images/video-zoom-menu-dark.webp">
-</picture>
+![Video zoomed to 150% with the Zoom menu showing its slider and presets](/features/images/video-zoom-menu-dark.webp "700x394")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/video-rotation-menu-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/video-rotation-menu-light.webp">
-  <img width="700" height="394" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Video turned 90° right with the Rotate Video menu open" src="/features/images/video-rotation-menu-dark.webp">
-</picture>
+![Video turned 90° right with the Rotate Video menu open](/features/images/video-rotation-menu-dark.webp "700x394")
 
 ### Video codec and quality preferences
 
@@ -640,7 +496,7 @@ On Android, set **Quality limit on metered networks** in Player settings so
 videos start at a lower quality on mobile data and other metered networks. You
 can still choose a higher quality in the player.
 
-<img width="401" height="143" style="max-width: min(100%, 401px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/b90b6a45-676a-45fd-b0ce-c2a98415d690" alt="Resolution menu with an AV1, VP9 and H.264 switcher in its header">
+<img width="401" height="143" style="max-width: min(100%, 401px); height: auto;" loading="lazy" decoding="async" src="/features/images/video-codec-and-quality-preferences.webp" alt="Resolution menu with an AV1, VP9 and H.264 switcher in its header">
 
 ### Data saver and buffering presets
 
@@ -656,17 +512,9 @@ playback preset or adjust the sliders, each with a note on its trade-off
 between data use, memory and start-up delay. Changes apply to the video that is
 already playing.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/785b9841-e787-49f0-87bc-57bba0be5ec6">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/b44efe25-581d-4ab5-9334-01d98257ba0b">
-  <img width="700" height="93" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Data saver setting in Player settings" src="https://github.com/user-attachments/assets/785b9841-e787-49f0-87bc-57bba0be5ec6">
-</picture>
+![Data saver setting in Player settings](/features/images/data-saver-and-buffering-presets-dark.webp "700x93")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/b8e1aaa1-644c-41f5-832f-52a2a25a4521">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/be836c99-b6a1-4bf7-a838-a64cdedbb55d">
-  <img width="700" height="244" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Buffering settings with a preset dropdown and sliders for Buffer Ahead, Rewind Buffer and Buffer Before Playing" src="https://github.com/user-attachments/assets/b8e1aaa1-644c-41f5-832f-52a2a25a4521">
-</picture>
+![Buffering settings with a preset dropdown and sliders for Buffer Ahead, Rewind Buffer and Buffer Before Playing](/features/images/data-saver-and-buffering-presets-2-dark.webp "700x244")
 
 ## Subscriptions and library
 
@@ -681,11 +529,7 @@ summary: Follow channels anywhere, and keep your history, playlists and comments
 
 Show dislike count using [Return YouTube Dislike](https://returnyoutubedislike.com/).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/return-youtube-dislike-watch-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/return-youtube-dislike-watch-light.webp">
-  <img width="700" height="148" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Watch page title area with like and dislike counts and the ratio bar from Return YouTube Dislike" src="/features/images/return-youtube-dislike-watch-dark.webp">
-</picture>
+![Watch page title area with like and dislike counts and the ratio bar from Return YouTube Dislike](/features/images/return-youtube-dislike-watch-dark.webp "700x148")
 
 ### Follow channels on other platforms
 
@@ -705,17 +549,9 @@ use** in General settings. The others disappear from search, the Channels page
 and the navigation, and the channels you follow on them come back when you turn
 them on again.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/follow-platforms-feed-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/follow-platforms-feed-light.webp">
-  <img width="604" height="420" style="max-width: min(100%, 604px); height: auto;" loading="lazy" decoding="async" alt="Platforms tab of the Subscriptions page with live streams and new videos from followed Twitch and PeerTube channels" src="/features/images/follow-platforms-feed-dark.webp">
-</picture>
+![Platforms tab of the Subscriptions page with live streams and new videos from followed Twitch and PeerTube channels](/features/images/follow-platforms-feed-dark.webp "604x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/5b882b3e-816a-4b22-92ff-33f65b0f02ff">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/bb0939cb-4d45-4dae-88b1-cbe60799fccc">
-  <img width="563" height="300" style="max-width: min(100%, 563px); height: auto;" loading="lazy" decoding="async" alt="Dailymotion channel page with its videos and a Follow button" src="https://github.com/user-attachments/assets/5b882b3e-816a-4b22-92ff-33f65b0f02ff">
-</picture>
+![Dailymotion channel page with its videos and a Follow button](/features/images/follow-channels-on-other-platforms-dark.webp "563x300")
 
 ### Twitch page, chat and sign-in
 
@@ -747,17 +583,9 @@ followed channel's Following button to play its live streams silently in a
 background tab while OpenTubeX runs, also from the tray, so your account keeps
 its watch streaks.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/27d3b744-253d-4d04-8191-82585835bde6">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/19040dc1-a456-4835-94f3-d83b8fbd3f51">
-  <img width="468" height="300" style="max-width: min(100%, 468px); height: auto;" loading="lazy" decoding="async" alt="The Twitch page with its search box and the most watched categories" src="https://github.com/user-attachments/assets/27d3b744-253d-4d04-8191-82585835bde6">
-</picture>
+![The Twitch page with its search box and the most watched categories](/features/images/twitch-page-chat-and-sign-in-dark.webp "468x300")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/08be85b6-c496-4e06-9b58-c9d7f573b49d">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/ce61c8bb-19b4-4e8e-939d-8969185191d1">
-  <img width="332" height="300" style="max-width: min(100%, 332px); height: auto;" loading="lazy" decoding="async" alt="Twitch chat showing emotes in messages, with the emote picker open above the message box" src="https://github.com/user-attachments/assets/08be85b6-c496-4e06-9b58-c9d7f573b49d">
-</picture>
+![Twitch chat showing emotes in messages, with the emote picker open above the message box](/features/images/twitch-page-chat-and-sign-in-2-dark.webp "332x300")
 
 ### RSS feeds and podcasts
 
@@ -780,29 +608,13 @@ watch queue or a playlist, mark them as watched, download them, or copy their
 link from their context menu. Downloaded episodes play without a connection and
 can be removed once you've listened to them.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/rss-feed-tab-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/rss-feed-tab-light.webp">
-  <img width="700" height="246" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="RSS tab on the Subscriptions page with feed items, watch progress and the creators' avatars" src="/features/images/rss-feed-tab-dark.webp">
-</picture>
+![RSS tab on the Subscriptions page with feed items, watch progress and the creators' avatars](/features/images/rss-feed-tab-dark.webp "700x246")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/rss-podcast-search-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/rss-podcast-search-light.webp">
-  <img width="579" height="420" style="max-width: min(100%, 579px); height: auto;" loading="lazy" decoding="async" alt="Find a podcast dialog listing podcast search results with Follow buttons" src="/features/images/rss-podcast-search-dark.webp">
-</picture>
+![Find a podcast dialog listing podcast search results with Follow buttons](/features/images/rss-podcast-search-dark.webp "579x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/467ccb78-5aaa-4536-8c27-2e7ef1f31265">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/29b0add3-4a77-4d37-b259-b7deae63e3c3">
-  <img width="330" height="300" style="max-width: min(100%, 330px); height: auto;" loading="lazy" decoding="async" alt="Dialog for adding a Twitch feed from RSSHub" src="https://github.com/user-attachments/assets/467ccb78-5aaa-4536-8c27-2e7ef1f31265">
-</picture>
+![Dialog for adding a Twitch feed from RSSHub](/features/images/rss-feeds-and-podcasts-dark.webp "330x300")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/f7aa6c59-3337-4adb-b3fd-e8f242c048bf">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/8901de6a-b289-4ac3-a92e-83103a5539d7">
-  <img width="421" height="300" style="max-width: min(100%, 421px); height: auto;" loading="lazy" decoding="async" alt="RSS feed manager with search, sorting, a selected feed, notification bells and drag handles" src="https://github.com/user-attachments/assets/f7aa6c59-3337-4adb-b3fd-e8f242c048bf">
-</picture>
+![RSS feed manager with search, sorting, a selected feed, notification bells and drag handles](/features/images/rss-feeds-and-podcasts-2-dark.webp "421x300")
 
 ### Per-channel subscription feed controls
 
@@ -815,11 +627,7 @@ them, including on channel pages, in search and in recommendations. Batch-edit
 channel preferences in Subscription settings, add subscribed channels directly
 to Saved channel settings, or hide a channel's content type from the feed menu.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/subscription-channel-settings-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/subscription-channel-settings-light.webp">
-  <img width="593" height="378" style="max-width: min(100%, 593px); height: auto;" loading="lazy" decoding="async" alt="A channel's subscription settings with feed types, notification types, a videos per day limit and the members-only switch" src="/features/images/subscription-channel-settings-dark.webp">
-</picture>
+![A channel's subscription settings with feed types, notification types, a videos per day limit and the members-only switch](/features/images/subscription-channel-settings-dark.webp "593x378")
 
 ### Subscription groups
 
@@ -839,17 +647,9 @@ sorted by name or arranged in a custom order with drag and drop or the arrow
 keys, and the side navigation follows the same order. Groups and the channel
 order sync with your settings.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/subscription-groups-tabs-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/subscription-groups-tabs-light.webp">
-  <img width="700" height="241" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Subscriptions page with group tabs, with the selected Music group showing only its channels' videos" src="/features/images/subscription-groups-tabs-dark.webp">
-</picture>
+![Subscriptions page with group tabs, with the selected Music group showing only its channels' videos](/features/images/subscription-groups-tabs-dark.webp "700x241")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/d4505bfa-68e3-452d-8e15-601bb075afab">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/ab4ba151-6a38-4620-8303-14efc917118a">
-  <img width="643" height="300" style="max-width: min(100%, 643px); height: auto;" loading="lazy" decoding="async" alt="Channels list view with groups, last uploads and two selected channels" src="https://github.com/user-attachments/assets/d4505bfa-68e3-452d-8e15-601bb075afab">
-</picture>
+![Channels list view with groups, last uploads and two selected channels](/features/images/subscription-groups-dark.webp "643x300")
 
 ### Subscription feed refresh
 
@@ -867,11 +667,7 @@ channel you want to keep. The experimental **Faster subscription
 refresh** setting skips reloading channels without new uploads; in exchange,
 their view counts and other details update less often.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/subscription-refresh-errors-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/subscription-refresh-errors-light.webp">
-  <img width="700" height="232" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Box above the feed listing channels that could not be refreshed, with Unsubscribe, Retry and Hide errors actions" src="/features/images/subscription-refresh-errors-dark.webp">
-</picture>
+![Box above the feed listing channels that could not be refreshed, with Unsubscribe, Retry and Hide errors actions](/features/images/subscription-refresh-errors-dark.webp "700x232")
 
 ### New subscription content
 
@@ -885,11 +681,7 @@ seen from the button beside the title. **Show collaborations from other
 channels** in Subscription settings also lists videos your channels made
 together with a channel that uploaded them.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20260827T200027Z-new-feed-tabbed-dark-dark-8c5a594149.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20260827T200027Z-new-feed-tabbed-light-light-e57a70f649.png">
-  <img width="700" height="109" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Tabbed New subscriptions feed" src="https://github.com/OpenTubeX/media/releases/download/attachments/20260827T200027Z-new-feed-tabbed-dark-dark-8c5a594149.png">
-</picture>
+![Tabbed New subscriptions feed](/features/images/new-subscription-content-dark.webp "700x109")
 
 ### Upload, live stream, and premiere notifications
 
@@ -919,17 +711,9 @@ you missed, System only to always use system notifications without that list,
 or Off to turn notifications off. You can also hide routine notifications that
 only confirm an action.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/notifications-list-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/notifications-list-light.webp">
-  <img width="306" height="420" style="max-width: min(100%, 306px); height: auto;" loading="lazy" decoding="async" alt="Notifications list with a new video, a scheduled stream starting, a finished download and a new post" src="/features/images/notifications-list-dark.webp">
-</picture>
+![Notifications list with a new video, a scheduled stream starting, a finished download and a new post](/features/images/notifications-list-dark.webp "306x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/upload-notifications-popover-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/upload-notifications-popover-light.webp">
-  <img width="400" height="420" style="max-width: min(100%, 400px); height: auto;" loading="lazy" decoding="async" alt="Subscribe button popover choosing which upload types send notifications" src="/features/images/upload-notifications-popover-dark.webp">
-</picture>
+![Subscribe button popover choosing which upload types send notifications](/features/images/upload-notifications-popover-dark.webp "400x420")
 
 ### Removed videos
 
@@ -944,11 +728,7 @@ showed, including older ones. OpenTubeX notifies you and lists the video with
 its saved title and thumbnail on the Removed Videos page. You can turn tracking
 off for single channels.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/d79d0d6d-26f8-48b1-a61d-45a975f4ea64">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/44c25b2e-2fd7-4f59-8ba1-3b5f74cc809d">
-  <img width="700" height="241" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Removed Videos page listing a private, a deleted, and an unlisted video" src="https://github.com/user-attachments/assets/d79d0d6d-26f8-48b1-a61d-45a975f4ea64">
-</picture>
+![Removed Videos page listing a private, a deleted, and an unlisted video](/features/images/removed-videos-dark.webp "700x241")
 
 ### Saved channels and inactive channels
 
@@ -965,17 +745,9 @@ The Channels page can sort channels by their last upload and show only the ones
 without uploads for a chosen time, including channels on other platforms and
 RSS feeds. An optional notification tells you when they go quiet.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/fa5ec29f-0a50-401e-bf8e-c57afdca5b01">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/65d1a5ad-17c2-40b2-9163-0bf036c33200">
-  <img width="506" height="300" style="max-width: min(100%, 506px); height: auto;" loading="lazy" decoding="async" alt="Channel page showing its saved copy with a Retry button" src="https://github.com/user-attachments/assets/fa5ec29f-0a50-401e-bf8e-c57afdca5b01">
-</picture>
+![Channel page showing its saved copy with a Retry button](/features/images/saved-channels-and-inactive-channels-dark.webp "506x300")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/8f03880f-f45f-44b2-a1af-319b63c36692">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/f087ea25-f27c-4321-bbb0-b0be5f2c1150">
-  <img width="700" height="279" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Channel list sorted by last upload with an activity filter" src="https://github.com/user-attachments/assets/8f03880f-f45f-44b2-a1af-319b63c36692">
-</picture>
+![Channel list sorted by last upload with an activity filter](/features/images/saved-channels-and-inactive-channels-2-dark.webp "700x279")
 
 ### Watch history
 
@@ -998,11 +770,7 @@ and live streams.
 
 In Privacy settings, remove watch history and saved searches automatically after a set number of days.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/history-filters-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/history-filters-light.webp">
-  <img width="700" height="287" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="History page with date range and channel filters and the matching videos" src="/features/images/history-filters-dark.webp">
-</picture>
+![History page with date range and channel filters and the matching videos](/features/images/history-filters-dark.webp "700x287")
 
 ### Watch time statistics
 
@@ -1019,17 +787,9 @@ you choose how to handle overlapping daily totals.
 
 See [sync setup](/docs/sync/#choose-what-to-sync) to choose what to synchronize.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261130T122120Z-stats-breakdown-note-dark-dark-8eda1c2353.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261130T122120Z-stats-breakdown-note-light-light-81ce1b0343.png">
-  <img width="541" height="300" style="max-width: min(100%, 541px); height: auto;" loading="lazy" decoding="async" alt="Watch time by channel on the Stats page" src="https://github.com/OpenTubeX/media/releases/download/attachments/20261130T122120Z-stats-breakdown-note-dark-dark-8eda1c2353.png">
-</picture>
+![Watch time by channel on the Stats page](/features/images/watch-time-statistics-dark.webp "541x300")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e0d2162c-99e9-4ddb-8073-9f6a283dcd9b">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/11d21c44-1838-4af2-b41a-e5894f1c387f">
-  <img width="800" height="450" style="max-width: min(100%, 800px); height: auto;" alt="Watch time statistics with a device switcher" src="https://github.com/user-attachments/assets/e0d2162c-99e9-4ddb-8073-9f6a283dcd9b">
-</picture>
+![Watch time statistics with a device switcher](/features/images/watch-time-statistics-2-dark.webp "800x450")
 
 ### Additional video metadata
 
@@ -1044,23 +804,11 @@ panels, such as topic context and public broadcaster notices, with their
 sources. Channel avatars can also be shown beside channel names in video and
 playlist results.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/video-metadata-music-info-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/video-metadata-music-info-light.webp">
-  <img width="700" height="384" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Watch page with an information panel citing its source, above the songs credited in the video" src="/features/images/video-metadata-music-info-dark.webp">
-</picture>
+![Watch page with an information panel citing its source, above the songs credited in the video](/features/images/video-metadata-music-info-dark.webp "700x384")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/video-metadata-watch-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/video-metadata-watch-light.webp">
-  <img width="700" height="355" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Watch page with the video category, a verified channel badge and video tags in the description" src="/features/images/video-metadata-watch-dark.webp">
-</picture>
+![Watch page with the video category, a verified channel badge and video tags in the description](/features/images/video-metadata-watch-dark.webp "700x355")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/search-channel-avatars-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/search-channel-avatars-light.webp">
-  <img width="700" height="361" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Search results with channel avatars beside the channel names" src="/features/images/search-channel-avatars-dark.webp">
-</picture>
+![Search results with channel avatars beside the channel names](/features/images/search-channel-avatars-dark.webp "700x361")
 
 ### Playlist browsing and saved YouTube playlists
 
@@ -1075,17 +823,9 @@ complete YouTube playlists into editable local playlists, then append missing
 videos from the source while preserving local order and additions. Copying
 keeps running in the background after you leave the playlist.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/playlist-search-list-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/playlist-search-list-light.webp">
-  <img width="700" height="415" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="YouTube playlist page in List view with the playlist search filtering the videos, sorted by title" src="/features/images/playlist-search-list-dark.webp">
-</picture>
+![YouTube playlist page in List view with the playlist search filtering the videos, sorted by title](/features/images/playlist-search-list-dark.webp "700x415")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/playlist-saved-youtube-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/playlist-saved-youtube-light.webp">
-  <img width="700" height="377" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="A saved YouTube playlist with the Save button pressed and the playlist search filtering its videos" src="/features/images/playlist-saved-youtube-dark.webp">
-</picture>
+![A saved YouTube playlist with the Save button pressed and the playlist search filtering its videos](/features/images/playlist-saved-youtube-dark.webp "700x377")
 
 ### Playlist customization
 
@@ -1118,17 +858,9 @@ videos while playing a playlist, or scan an editable local playlist for
 confirmed unavailable entries and choose whether to remove them. Videos that
 could not be checked are kept.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/playlist-groups-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/playlist-groups-light.webp">
-  <img width="700" height="223" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Playlists page with group tabs and the Courses group showing playlists with custom thumbnails" src="/features/images/playlist-groups-dark.webp">
-</picture>
+![Playlists page with group tabs and the Courses group showing playlists with custom thumbnails](/features/images/playlist-groups-dark.webp "700x223")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/playlist-edit-info-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/playlist-edit-info-light.webp">
-  <img width="700" height="227" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Edit Playlist Info with per-playlist switches, a custom playlist thumbnail and the quick-bookmark icon picker" src="/features/images/playlist-edit-info-dark.webp">
-</picture>
+![Edit Playlist Info with per-playlist switches, a custom playlist thumbnail and the quick-bookmark icon picker](/features/images/playlist-edit-info-dark.webp "700x227")
 
 ### Comment tools
 
@@ -1148,29 +880,13 @@ YouTube account. Comments you post are watched automatically, and you get a
 notification when the creator hearts one of them or when it reaches 1, 10, 100
 or more likes. The watched comments are listed in General settings.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/comment-translation-replies-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/comment-translation-replies-light.webp">
-  <img width="465" height="420" style="max-width: min(100%, 465px); height: auto;" loading="lazy" decoding="async" alt="A translated comment with a Show original button above its reply thread" src="/features/images/comment-translation-replies-dark.webp">
-</picture>
+![A translated comment with a Show original button above its reply thread](/features/images/comment-translation-replies-dark.webp "465x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/comment-search-personal-pin-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/comment-search-personal-pin-light.webp">
-  <img width="548" height="420" style="max-width: min(100%, 548px); height: auto;" loading="lazy" decoding="async" alt="Comment search with highlighted matches, a comment pinned by you and the creator's pinned comment" src="/features/images/comment-search-personal-pin-dark.webp">
-</picture>
+![Comment search with highlighted matches, a comment pinned by you and the creator's pinned comment](/features/images/comment-search-personal-pin-dark.webp "548x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/comment-tools-phone-preview-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/comment-tools-phone-preview-light.webp">
-  <img width="388" height="140" style="max-width: min(100%, 388px); height: auto;" loading="lazy" decoding="async" alt="Comment preview below a video on a phone with a commenter's avatar, name, comment and position dots" src="/features/images/comment-tools-phone-preview-dark.webp">
-</picture>
+![Comment preview below a video on a phone with a commenter's avatar, name, comment and position dots](/features/images/comment-tools-phone-preview-dark.webp "388x140")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/comment-tools-watched-comments-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/comment-tools-watched-comments-light.webp">
-  <img width="700" height="313" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Watched comments list with a comment by another viewer and a reply of your own" src="/features/images/comment-tools-watched-comments-dark.webp">
-</picture>
+![Watched comments list with a comment by another viewer and a reply of your own](/features/images/comment-tools-watched-comments-dark.webp "700x313")
 
 ### Watch queue
 
@@ -1185,11 +901,7 @@ so can downloaded videos and audio for offline playback on desktop and
 Android. Pending videos return in their saved order after
 restarting OpenTubeX, including downloaded entries.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/watch-queue-panel-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/watch-queue-panel-light.webp">
-  <img width="366" height="420" style="max-width: min(100%, 366px); height: auto;" loading="lazy" decoding="async" alt="Queue panel on the watch page with three queued videos and drag handles" src="/features/images/watch-queue-panel-dark.webp">
-</picture>
+![Queue panel on the watch page with three queued videos and drag handles](/features/images/watch-queue-panel-dark.webp "366x420")
 
 ### Inline add-to-playlist
 
@@ -1201,17 +913,9 @@ opens as a bottom sheet. While watching, press <kbd>B</kbd> to add the
 video to the quick-bookmark playlist or remove it, or <kbd>Shift</kbd> +
 <kbd>S</kbd> to save it to a playlist.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/inline-add-to-playlist-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/inline-add-to-playlist-light.webp">
-  <img width="494" height="420" style="max-width: min(100%, 494px); height: auto;" loading="lazy" decoding="async" alt="Save to popover opened from a video card, marking the playlists that already hold the video" src="/features/images/inline-add-to-playlist-dark.webp">
-</picture>
+![Save to popover opened from a video card, marking the playlists that already hold the video](/features/images/inline-add-to-playlist-dark.webp "494x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/quick-bookmark-icon-picker-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/quick-bookmark-icon-picker-light.webp">
-  <img width="566" height="242" style="max-width: min(100%, 566px); height: auto;" loading="lazy" decoding="async" alt="Quick bookmark icon picker with built-in icons, emoji, a custom emoji field and an image chooser" src="/features/images/quick-bookmark-icon-picker-dark.webp">
-</picture>
+![Quick bookmark icon picker with built-in icons, emoji, a custom emoji field and an image chooser](/features/images/quick-bookmark-icon-picker-dark.webp "566x242")
 
 ## Focus and wellbeing
 
@@ -1232,11 +936,7 @@ mode shows the app in shades of gray, always or only during bedtime, and can
 apply to videos and images only so the interface keeps its colors, optionally
 leaving downloaded videos in color.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/digital-wellbeing-settings-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/digital-wellbeing-settings-light.webp">
-  <img width="500" height="420" style="max-width: min(100%, 500px); height: auto;" loading="lazy" decoding="async" alt="Focus settings on the Digital wellbeing tab with grayscale, a daily watch limit, a break reminder and the bedtime reminder" src="/features/images/digital-wellbeing-settings-dark.webp">
-</picture>
+![Focus settings on the Digital wellbeing tab with grayscale, a daily watch limit, a break reminder and the bedtime reminder](/features/images/digital-wellbeing-settings-dark.webp "500x420")
 
 ### Hide distractions
 
@@ -1252,11 +952,7 @@ and hide the video title in full window and full screen. To hide a single video
 from search results and recommendations, choose **Hide Video** in its menu; the
 Distraction free tab lists hidden videos so you can show them again.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/bf1bc75a-88e4-4392-9ea2-a5a104bd225a">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/87c3f263-02dc-48bf-aab5-2b375ea4b955">
-  <img width="700" height="93" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Hide distractions setting in Focus" src="https://github.com/user-attachments/assets/bf1bc75a-88e4-4392-9ea2-a5a104bd225a">
-</picture>
+![Hide distractions setting in Focus](/features/images/hide-distractions-dark.webp "700x93")
 
 ### Channel and phrase block lists
 
@@ -1268,17 +964,9 @@ playlists, channels and posts can be blurred instead of hidden; click one to
 show it. To pause both lists without deleting your entries, set **Blocked
 items** to Show in settings or in an optional Quick settings control.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/block-lists-blurred-result-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/block-lists-blurred-result-light.webp">
-  <img width="700" height="237" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Search results with a blocked video blurred and a Show blocked item button" src="/features/images/block-lists-blurred-result-dark.webp">
-</picture>
+![Search results with a blocked video blurred and a Show blocked item button](/features/images/block-lists-blurred-result-dark.webp "700x237")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/643d3a34-cca3-4391-9fe9-6ed765d57a4e">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/88550d92-e7f5-4601-88cb-80f000c44eb9">
-  <img width="632" height="441" style="max-width: min(100%, 632px); height: auto;" loading="lazy" decoding="async" alt="Blocked Items select above saved channel and phrase lists" src="https://github.com/user-attachments/assets/643d3a34-cca3-4391-9fe9-6ed765d57a4e">
-</picture>
+![Blocked Items select above saved channel and phrase lists](/features/images/channel-and-phrase-block-lists-dark.webp "632x441")
 
 ### Hide AI slop channels
 
@@ -1291,11 +979,7 @@ recommendations and watch-page recommendations. Videos from channels that
 likely post AI-generated content stay visible with a **Possibly AI-generated**
 tag. Subscriptions and channel pages stay unfiltered.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/hide-ai-slop-channels-results-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/hide-ai-slop-channels-results-light.webp">
-  <img width="700" height="275" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Search results with one video tagged Possibly AI-generated" src="/features/images/hide-ai-slop-channels-results-dark.webp">
-</picture>
+![Search results with one video tagged Possibly AI-generated](/features/images/hide-ai-slop-channels-results-dark.webp "700x275")
 
 ### Video descriptions and AI summaries
 
@@ -1308,17 +992,9 @@ default, and the same preference applies to Shorts. **AI summaries on video
 cards** shows a video's summary from its context menu or when you hover over
 its card.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/video-description-ai-summary-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/video-description-ai-summary-light.webp">
-  <img width="700" height="189" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="A collapsed video description with Show more, and a collapsed AI-generated video summary below it" src="/features/images/video-description-ai-summary-dark.webp">
-</picture>
+![A collapsed video description with Show more, and a collapsed AI-generated video summary below it](/features/images/video-description-ai-summary-dark.webp "700x189")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/8e60f47b-cefa-4132-aa4a-229d3355c909">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/102bcd13-2419-4582-a3d6-b116ba59c517">
-  <img width="694" height="300" style="max-width: min(100%, 694px); height: auto;" loading="lazy" decoding="async" alt="AI summary popup beside a hovered video card" src="https://github.com/user-attachments/assets/8e60f47b-cefa-4132-aa4a-229d3355c909">
-</picture>
+![AI summary popup beside a hovered video card](/features/images/video-descriptions-and-ai-summaries-dark.webp "694x300")
 
 ## Navigation and controls
 
@@ -1337,11 +1013,7 @@ watch queue, and with **Save channel data** on, from your subscribed channels.
 Video results show their source and open the matching playlist, download, or
 queue entry. This library search stays on your device.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/command-palette-local-videos-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/command-palette-local-videos-light.webp">
-  <img width="690" height="355" style="max-width: min(100%, 690px); height: auto;" loading="lazy" decoding="async" alt="Command palette listing a video from history, a playlist and downloads, with keyboard hints below" src="/features/images/command-palette-local-videos-dark.webp">
-</picture>
+![Command palette listing a video from history, a playlist and downloads, with keyboard hints below](/features/images/command-palette-local-videos-dark.webp "690x355")
 
 ### Tab support
 
@@ -1378,23 +1050,11 @@ mobile apps keep them only until they restart.
 
 The [client comparison](/compare/) shows how other clients keep videos open.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/highlight-tabs-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/highlight-tabs-light.webp">
-  <img width="672" height="420" style="max-width: min(100%, 672px); height: auto;" loading="lazy" decoding="async" alt="Vertical tabs on the left with a pinned tab, colored tab groups with icons and a playing tab next to the Subscriptions feed" src="/features/images/highlight-tabs-dark.webp">
-</picture>
+![Vertical tabs on the left with a pinned tab, colored tab groups with icons and a playing tab next to the Subscriptions feed](/features/images/highlight-tabs-dark.webp "672x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/tabs-desktop-tab-bar-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/tabs-desktop-tab-bar-light.webp">
-  <img width="674" height="42" style="max-width: min(100%, 674px); height: auto;" loading="lazy" decoding="async" alt="Desktop tab bar with a pinned tab, a playing tab, a green tab group and the new-tab button" src="/features/images/tabs-desktop-tab-bar-dark.webp">
-</picture>
+![Desktop tab bar with a pinned tab, a playing tab, a green tab group and the new-tab button](/features/images/tabs-desktop-tab-bar-dark.webp "674x42")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/tabs-phone-switcher-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/tabs-phone-switcher-light.webp">
-  <img width="222" height="420" style="max-width: min(100%, 222px); height: auto;" loading="lazy" decoding="async" alt="Phone tab organizer with tab search, pinned and playing markers, and buttons for incognito, recently closed tabs and a new tab" src="/features/images/tabs-phone-switcher-dark.webp">
-</picture>
+![Phone tab organizer with tab search, pinned and playing markers, and buttons for incognito, recently closed tabs and a new tab](/features/images/tabs-phone-switcher-dark.webp "222x420")
 
 ### Video card shortcuts
 
@@ -1412,11 +1072,7 @@ With the keyboard, the arrow keys move between items in feeds and result lists
 once one has focus. <kbd>M</kbd> marks a new item as seen, or toggles watched
 on an item already seen.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/video-card-swipe-action-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/video-card-swipe-action-light.webp">
-  <img width="379" height="214" style="max-width: min(100%, 379px); height: auto;" loading="lazy" decoding="async" alt="Video card on a phone swiped sideways to reveal its Add to Queue action" src="/features/images/video-card-swipe-action-dark.webp">
-</picture>
+![Video card on a phone swiped sideways to reveal its Add to Queue action](/features/images/video-card-swipe-action-dark.webp "379x214")
 
 ### Customizable keyboard shortcuts
 
@@ -1427,11 +1083,7 @@ section, or key combination to find the shortcut you want to change. Press
 <kbd>/</kbd> to focus the search bar, and <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> +
 <kbd>F</kbd> to find text on the current page.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/keyboard-shortcuts-search-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/keyboard-shortcuts-search-light.webp">
-  <img width="700" height="347" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Keyboard Shortcuts settings searched for seek, listing playback shortcuts with their keys" src="/features/images/keyboard-shortcuts-search-dark.webp">
-</picture>
+![Keyboard Shortcuts settings searched for seek, listing playback shortcuts with their keys](/features/images/keyboard-shortcuts-search-dark.webp "700x347")
 
 ### Gamepad controls
 
@@ -1442,11 +1094,7 @@ standard gamepad. Focus the video to play and pause it with A and seek with the
 D-pad, and scroll with the right stick. The current control receives
 theme-aware focus feedback.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/gamepad-navigation-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/gamepad-navigation-light.webp">
-  <img width="252" height="222" style="max-width: min(100%, 252px); height: auto;" loading="lazy" decoding="async" alt="Gamepad focus feedback in Settings" src="/features/images/gamepad-navigation-dark.webp">
-</picture>
+![Gamepad focus feedback in Settings](/features/images/gamepad-navigation-dark.webp "252x222")
 
 ### Search history, link previews and filters
 
@@ -1464,17 +1112,9 @@ Use the arrow beside a recent search or online suggestion to fill the search
 box for editing without submitting it. When YouTube corrects a misspelled
 query, the results say so and link to a search for what you typed.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/search-link-preview-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/search-link-preview-light.webp">
-  <img width="440" height="135" style="max-width: min(100%, 440px); height: auto;" loading="lazy" decoding="async" alt="Search bar with a pasted video link and a preview of the video's thumbnail, title, channel and length" src="/features/images/search-link-preview-dark.webp">
-</picture>
+![Search bar with a pasted video link and a preview of the video's thumbnail, title, channel and length](/features/images/search-link-preview-dark.webp "440x135")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20260901T182410Z-search-history-dark-dark-a2e6328d63.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20260901T182410Z-search-history-light-light-c1e3d5c3bc.png">
-  <img width="440" height="119" style="max-width: min(100%, 440px); max-height: 119px;" alt="Search history entries for the same query with distinct saved filters" src="https://github.com/OpenTubeX/media/releases/download/attachments/20260901T182410Z-search-history-dark-dark-a2e6328d63.png">
-</picture>
+![Search history entries for the same query with distinct saved filters](/features/images/search-history-link-previews-and-filters-dark.webp "440x119")
 
 ### Settings window and search
 
@@ -1489,13 +1129,9 @@ settings. Settings that differ from their defaults are highlighted with a
 reset button, and the player menu highlights the Playback speed, Zoom, Volume
 Boost and Theater Mode tiles while they are changed.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/general-settings-tabs-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/general-settings-tabs-light.webp">
-  <img width="451" height="300" style="max-width: min(100%, 451px); height: auto;" loading="lazy" decoding="async" alt="General settings with Behavior, Tabs, Notifications, and Language and region tabs" src="/features/images/general-settings-tabs-dark.webp">
-</picture>
+![General settings with Behavior, Tabs, Notifications, and Language and region tabs](/features/images/general-settings-tabs-dark.webp "451x300")
 
-<img width="401" height="144" style="max-width: min(100%, 401px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/9d73c335-f03d-4ea3-b06f-47a25cbfc602" alt="Player menu with the Playback speed tile highlighted at 1.5x">
+<img width="401" height="144" style="max-width: min(100%, 401px); height: auto;" loading="lazy" decoding="async" src="/features/images/settings-window-and-search.webp" alt="Player menu with the Playback speed tile highlighted at 1.5x">
 
 ### Desktop tray, taskbar and app icon
 
@@ -1516,19 +1152,11 @@ menu shortcuts.
 On Windows, hovering the taskbar button shows previous, rewind, play or pause,
 forward, and next buttons for the playing video.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/46d641f2-f74f-4840-9089-8e1d3f37a2a8">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/04c56964-24e4-4222-9798-d98a048959d7">
-  <img width="700" height="100" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Tray icon picker with the Monochrome option selected" src="https://github.com/user-attachments/assets/46d641f2-f74f-4840-9089-8e1d3f37a2a8">
-</picture>
+![Tray icon picker with the Monochrome option selected](/features/images/desktop-tray-taskbar-and-app-icon-dark.webp "700x100")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/742aab75-cc01-470d-839d-de17d08bfc7c">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/d28c46e1-122a-405d-a0d2-ce5fb1ef7e39">
-  <img width="320" height="265" style="max-width: min(100%, 320px); height: auto;" loading="lazy" decoding="async" alt="Tray menu icons for window and playback actions" src="https://github.com/user-attachments/assets/742aab75-cc01-470d-839d-de17d08bfc7c">
-</picture>
+![Tray menu icons for window and playback actions](/features/images/desktop-tray-taskbar-and-app-icon-2-dark.webp "320x265")
 
-<img width="298" height="300" style="max-width: min(100%, 298px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/9c73979b-4a65-481e-a038-18e4c37bc415" alt="Taskbar thumbnail with Previous, Rewind 10 seconds, Play, Forward 10 seconds, and Next buttons">
+<img width="298" height="300" style="max-width: min(100%, 298px); height: auto;" loading="lazy" decoding="async" src="/features/images/desktop-tray-taskbar-and-app-icon-3.webp" alt="Taskbar thumbnail with Previous, Rewind 10 seconds, Play, Forward 10 seconds, and Next buttons">
 
 ## Appearance
 
@@ -1550,17 +1178,9 @@ then the light and dark themes, with the color and accent settings alongside.
 The interface follows Material 3 Expressive, with rounder shapes, tinted
 buttons and springy motion.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/69e746fc-c660-489f-b9ac-081c72d63fbb">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/85ecc293-72ee-4916-b2b2-9235438f43d1">
-  <img width="458" height="300" style="max-width: min(100%, 458px); height: auto;" loading="lazy" decoding="async" alt="Theme and colors page with System default, Light and Dark tiles, color selects, and theme previews" src="https://github.com/user-attachments/assets/69e746fc-c660-489f-b9ac-081c72d63fbb">
-</picture>
+![Theme and colors page with System default, Light and Dark tiles, color selects, and theme previews](/features/images/themes-and-colors-dark.webp "458x300")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261104T083945Z-loader-dark-dark-a656c03a43.webp">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261104T083945Z-loader-light-light-1dae66ec32.webp">
-  <img width="480" height="224" style="max-width: min(100%, 480px); height: auto;" loading="lazy" decoding="async" alt="Loading indicator morphing between Material 3 Expressive shapes" src="https://github.com/OpenTubeX/media/releases/download/attachments/20261104T083945Z-loader-dark-dark-a656c03a43.webp">
-</picture>
+![Loading indicator morphing between Material 3 Expressive shapes](/features/images/themes-and-colors-2-dark.webp "480x224")
 
 ### Custom themes
 
@@ -1574,17 +1194,9 @@ apply or update themes inside the app. Customize the color and opacity of
 watched-thumbnail overlays and the background of thumbnail badges with a live
 preview in the custom theme editor.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/custom-theme-editor-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/custom-theme-editor-light.webp">
-  <img width="624" height="420" style="max-width: min(100%, 624px); height: auto;" loading="lazy" decoding="async" alt="Custom theme creator with base theme, main and secondary colors, and a grid of editable colors" src="/features/images/custom-theme-editor-dark.webp">
-</picture>
+![Custom theme creator with base theme, main and secondary colors, and a grid of editable colors](/features/images/custom-theme-editor-dark.webp "624x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/custom-themes-discover-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/custom-themes-discover-light.webp">
-  <img width="700" height="356" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Discover themes with community theme cards and Install and apply buttons" src="/features/images/custom-themes-discover-dark.webp">
-</picture>
+![Discover themes with community theme cards and Install and apply buttons](/features/images/custom-themes-discover-dark.webp "700x356")
 
 ### Ambient Mode
 
@@ -1595,13 +1207,9 @@ its strength with a slider in Player settings. **Expanded Ambient Mode** spreads
 the glow across the whole window, where it shows through the navigation and the
 cards around the player.
 
-![Ambient Mode](https://github.com/user-attachments/assets/3d14f6a5-0ded-4247-9a89-ba71e005b2c3)
+<img src="/features/images/ambient-mode.webp" alt="Ambient Mode" width="1625" height="882" loading="lazy" decoding="async">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/expanded-ambient-mode-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/expanded-ambient-mode-light.webp">
-  <img width="398" height="300" style="max-width: min(100%, 398px); height: auto;" loading="lazy" decoding="async" alt="Watch page with the video's glow showing through the navigation and the video details" src="/features/images/expanded-ambient-mode-dark.webp">
-</picture>
+![Watch page with the video's glow showing through the navigation and the video details](/features/images/expanded-ambient-mode-dark.webp "398x300")
 
 ### Customizable Home page
 
@@ -1619,17 +1227,9 @@ you and YouTube recommendations each have their own tab on Home and show a row
 or their whole feed in the overview. A Distraction free setting hides the
 reason and feedback buttons under each recommendation.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/customizable-home-shelves-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/customizable-home-shelves-light.webp">
-  <img width="560" height="710" style="max-width: min(100%, 560px); height: auto;" loading="lazy" decoding="async" alt="Home page with Continue watching, New since last visit, Watch queue, Recent playlists, Recent downloads, Upcoming reminders and Watch statistics shelves" src="/features/images/customizable-home-shelves-dark.webp">
-</picture>
+![Home page with Continue watching, New since last visit, Watch queue, Recent playlists, Recent downloads, Upcoming reminders and Watch statistics shelves](/features/images/customizable-home-shelves-dark.webp "560x710")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/customizable-home-recommendations-discovery-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/customizable-home-recommendations-discovery-light.webp">
-  <img width="657" height="420" style="max-width: min(100%, 657px); height: auto;" loading="lazy" decoding="async" alt="Recommended for you with the Discovery menu open, offering Familiar, Balanced and Explore" src="/features/images/customizable-home-recommendations-discovery-dark.webp">
-</picture>
+![Recommended for you with the Discovery menu open, offering Familiar, Balanced and Explore](/features/images/customizable-home-recommendations-discovery-dark.webp "657x420")
 
 ### Grid layout, title lines and thumbnail sizes
 
@@ -1644,17 +1244,9 @@ three lines, or show them in full. Choose thumbnail sizes independently for
 general video browsing and playlist pages, and use **Data saver thumbnails**
 always or only on metered networks to reduce image data usage.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/grid-layout-columns-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/grid-layout-columns-light.webp">
-  <img width="700" height="182" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Four-column video grid with titles limited to two lines" src="/features/images/grid-layout-columns-dark.webp">
-</picture>
+![Four-column video grid with titles limited to two lines](/features/images/grid-layout-columns-dark.webp "700x182")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/grid-layout-full-width-phone-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/grid-layout-full-width-phone-light.webp">
-  <img width="240" height="420" style="max-width: min(100%, 240px); height: auto;" loading="lazy" decoding="async" alt="Subscriptions feed on a phone with the Full width view type, one video per row" src="/features/images/grid-layout-full-width-phone-dark.webp">
-</picture>
+![Subscriptions feed on a phone with the Full width view type, one video per row](/features/images/grid-layout-full-width-phone-dark.webp "240x420")
 
 ### Animated thumbnail previews
 
@@ -1664,7 +1256,7 @@ Preview videos by hovering over their thumbnails. Set **Thumbnail previews** in
 Appearance settings to **Play videos** to play the video itself, muted and
 without adding it to your watch history, or turn the previews off.
 
-![Animated thumbnail preview](https://github.com/user-attachments/assets/90d4871b-0add-446e-b4a0-d1461b6d9ca9)
+<img src="/features/images/animated-thumbnail-previews.webp" alt="Animated thumbnail preview" width="822" height="300" loading="lazy" decoding="async">
 
 ### Full-screen docks
 
@@ -1679,17 +1271,9 @@ optional shortcut to the download dialog, and choose which player elements stay
 visible while playback is paused in Player settings. In portrait on phones,
 panels open as full-width bottom sheets that you can drag.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/fullscreen-docks-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/fullscreen-docks-light.webp">
-  <img width="672" height="420" style="max-width: min(100%, 672px); height: auto;" loading="lazy" decoding="async" alt="Fullscreen player with the Video information and Chapters docks open beside the video" src="/features/images/fullscreen-docks-dark.webp">
-</picture>
+![Fullscreen player with the Video information and Chapters docks open beside the video](/features/images/fullscreen-docks-dark.webp "672x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/fullscreen-actions-customizer-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/fullscreen-actions-customizer-light.webp">
-  <img width="410" height="300" style="max-width: min(100%, 410px); max-height: 300px;" loading="lazy" decoding="async" alt="Fullscreen action customizer" src="/features/images/fullscreen-actions-customizer-dark.webp">
-</picture>
+![Fullscreen action customizer](/features/images/fullscreen-actions-customizer-dark.webp "410x300")
 
 ### Customize interface
 
@@ -1710,11 +1294,7 @@ Pin playlists and channels to the side navigation to open them from any page,
 including from a channel's context menu, and drag them into a new order. On
 phones, pinned items appear in the More menu.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/87ad1b56-d6b5-479b-8157-057524f2ef2c">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/662c76b3-0572-42b4-bc54-0f2374888a17">
-  <img width="596" height="300" style="max-width: min(100%, 596px); height: auto;" loading="lazy" decoding="async" alt="Control bar tab in Customize player with the Control bar and Player menu sections and the player preview" src="https://github.com/user-attachments/assets/87ad1b56-d6b5-479b-8157-057524f2ef2c">
-</picture>
+![Control bar tab in Customize player with the Control bar and Player menu sections and the player preview](/features/images/customize-interface-dark.webp "596x300")
 
 On mobile, keep the bar visible while scrolling, let it float above the page as
 a compact, rounded bar, and show labels for all destinations, only the current
@@ -1722,17 +1302,9 @@ page, or none. You can also keep the phone search bar visible in the header and
 add back and forward buttons to it. The mobile More menu and context menus
 open as bottom sheets; drag their handles down or tap outside to dismiss them.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/customize-navigation-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/customize-navigation-light.webp">
-  <img width="512" height="420" style="max-width: min(100%, 512px); height: auto;" loading="lazy" decoding="async" alt="Customize navigation with a reorderable list of sidebar items next to a live preview" src="/features/images/customize-navigation-dark.webp">
-</picture>
+![Customize navigation with a reorderable list of sidebar items next to a live preview](/features/images/customize-navigation-dark.webp "512x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/b43212f8-8626-4312-9a1f-95deb3749ea9">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/8635c38c-b280-4cf3-9c2a-ab82359dd22b">
-  <img width="400" height="300" style="max-width: min(100%, 400px); height: auto;" loading="lazy" decoding="async" alt="Floating bottom navigation bar above a list of videos" src="https://github.com/user-attachments/assets/b43212f8-8626-4312-9a1f-95deb3749ea9">
-</picture>
+![Floating bottom navigation bar above a list of videos](/features/images/customize-interface-2-dark.webp "400x300")
 
 ### Interface preferences
 
@@ -1760,29 +1332,13 @@ On desktop, turn on **Use custom title bar** in Layout settings to replace the
 system title bar with the tab bar, or with the top navigation when tabs are
 elsewhere. Window controls follow the style of Windows, macOS, Plasma or GNOME.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/font-size-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/font-size-light.webp">
-  <img width="700" height="252" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Font Size setting at 150% in the Theme settings" src="/features/images/font-size-dark.webp">
-</picture>
+![Font Size setting at 150% in the Theme settings](/features/images/font-size-dark.webp "700x252")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261122T112532Z-ui-density-dark-dark-5fc579bc2e.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261122T112532Z-ui-density-light-light-dcc18dbf7a.png">
-  <img width="700" height="262" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="History page with Compact density on the left and Comfortable density on the right" src="https://github.com/OpenTubeX/media/releases/download/attachments/20261122T112532Z-ui-density-dark-dark-5fc579bc2e.png">
-</picture>
+![History page with Compact density on the left and Comfortable density on the right](/features/images/interface-preferences-dark.webp "700x262")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/interface-date-time-format-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/interface-date-time-format-light.webp">
-  <img width="700" height="156" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Date format and Time format settings" src="/features/images/interface-date-time-format-dark.webp">
-</picture>
+![Date format and Time format settings](/features/images/interface-date-time-format-dark.webp "700x156")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261025T070602Z-title-bar-dark-dark-f4f597e002.png">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/OpenTubeX/media/releases/download/attachments/20261025T070602Z-title-bar-light-light-9ebfeaa6d4.png">
-  <img width="700" height="64" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Tab bar in place of the system title bar with Plasma-style window controls" src="https://github.com/OpenTubeX/media/releases/download/attachments/20261025T070602Z-title-bar-dark-dark-f4f597e002.png">
-</picture>
+![Tab bar in place of the system title bar with Plasma-style window controls](/features/images/interface-preferences-2-dark.webp "700x64")
 
 ### Quick settings and profile icons
 
@@ -1798,17 +1354,9 @@ and light/dark theme selection. The defaults focus on settings you change often
 rather than ones you set once. Controls stay grouped by category; drag to
 reorder categories or controls within each group.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/quick-settings-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/quick-settings-light.webp">
-  <img width="225" height="420" style="max-width: min(100%, 225px); height: auto;" loading="lazy" decoding="async" alt="Quick settings popover with appearance, playback, content and privacy settings" src="/features/images/quick-settings-dark.webp">
-</picture>
+![Quick settings popover with appearance, playback, content and privacy settings](/features/images/quick-settings-dark.webp "225x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/profile-icon-editor-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/profile-icon-editor-light.webp">
-  <img width="700" height="395" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Profile editor with built-in icons, emoji, a custom emoji field, image and initial options, and a live preview" src="/features/images/profile-icon-editor-dark.webp">
-</picture>
+![Profile editor with built-in icons, emoji, a custom emoji field, image and initial options, and a live preview](/features/images/profile-icon-editor-dark.webp "700x395")
 
 ## SponsorBlock
 
@@ -1826,17 +1374,9 @@ option to exclude the current channel from automatic skips. Excluded channels
 keep their segments visible on the seekbar. Add channels from a video or
 manage the list in SponsorBlock settings.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/sponsorblock-panel-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/sponsorblock-panel-light.webp">
-  <img width="427" height="420" style="max-width: min(100%, 427px); height: auto;" loading="lazy" decoding="async" alt="SponsorBlock side panel listing color-coded segments with the automatic skip switch and the Whitelist channel button" src="/features/images/sponsorblock-panel-dark.webp">
-</picture>
+![SponsorBlock side panel listing color-coded segments with the automatic skip switch and the Whitelist channel button](/features/images/sponsorblock-panel-dark.webp "427x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/sponsorblock-excluded-channels-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/sponsorblock-excluded-channels-light.webp">
-  <img width="700" height="317" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Excluded channels in SponsorBlock settings with three excluded channels" src="/features/images/sponsorblock-excluded-channels-dark.webp">
-</picture>
+![Excluded channels in SponsorBlock settings with three excluded channels](/features/images/sponsorblock-excluded-channels-dark.webp "700x317")
 
 ### SponsorBlock enhancements
 
@@ -1849,17 +1389,9 @@ each segment category from palettes such as Catppuccin or Dracula. Tooltips let
 you unskip a segment to replay it, skip it again, or decide before a segment is
 skipped.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/sponsorblock-seek-bar-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/sponsorblock-seek-bar-light.webp">
-  <img width="700" height="131" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Seek bar with colored SponsorBlock segments and a tooltip naming the hovered segment" src="/features/images/sponsorblock-seek-bar-dark.webp">
-</picture>
+![Seek bar with colored SponsorBlock segments and a tooltip naming the hovered segment](/features/images/sponsorblock-seek-bar-dark.webp "700x131")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/sponsorblock-skip-notice-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/sponsorblock-skip-notice-light.webp">
-  <img width="700" height="150" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Sponsor Skipped notice above the player controls with an Unskip button" src="/features/images/sponsorblock-skip-notice-dark.webp">
-</picture>
+![Sponsor Skipped notice above the player controls with an Unskip button](/features/images/sponsorblock-skip-notice-dark.webp "700x150")
 
 ### SponsorBlock submission
 
@@ -1872,11 +1404,7 @@ different category, or copy and downvote the segment to edit its timings
 before submitting a replacement. Press <kbd>;</kbd> to start or end a segment
 and <kbd>'</kbd> to open the submission menu. You can change both shortcuts.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/sponsorblock-submission-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/sponsorblock-submission-light.webp">
-  <img width="373" height="420" style="max-width: min(100%, 373px); height: auto;" loading="lazy" decoding="async" alt="SponsorBlock panel with your contribution stats and a segment being changed to another category with Submit category vote and Copy and downvote" src="/features/images/sponsorblock-submission-dark.webp">
-</picture>
+![SponsorBlock panel with your contribution stats and a segment being changed to another category with Submit category vote and Copy and downvote](/features/images/sponsorblock-submission-dark.webp "373x420")
 
 ## Accounts, privacy and data
 
@@ -1915,29 +1443,13 @@ Either device can show the code, so a connected computer without a camera can
 still add a phone. Follow [Sync between
 devices](/docs/sync/) for setup, pairing, and recovery limitations.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/highlight-sync-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/highlight-sync-light.webp">
-  <img width="672" height="420" style="max-width: min(100%, 672px); height: auto;" loading="lazy" decoding="async" alt="Accounts and sync settings connected to a sync server, with the sync switches, account actions and the list of devices" src="/features/images/highlight-sync-dark.webp">
-</picture>
+![Accounts and sync settings connected to a sync server, with the sync switches, account actions and the list of devices](/features/images/highlight-sync-dark.webp "672x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/3ddee31f-b82d-4755-b2ee-821da774095b">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/5ab5391f-cde8-44db-abe4-901e24afadc2">
-  <img width="568" height="300" style="max-width: min(100%, 568px); height: auto;" loading="lazy" decoding="async" alt="Account activity describing changes made on another device" src="https://github.com/user-attachments/assets/3ddee31f-b82d-4755-b2ee-821da774095b">
-</picture>
+![Account activity describing changes made on another device](/features/images/encrypted-sync-dark.webp "568x300")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/encrypted-sync-pairing-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/encrypted-sync-pairing-light.webp">
-  <img width="516" height="420" style="max-width: min(100%, 516px); height: auto;" loading="lazy" decoding="async" alt="Pair with an existing device dialog with a pairing QR code, a text code option and the code's expiry time" src="/features/images/encrypted-sync-pairing-dark.webp">
-</picture>
+![Pair with an existing device dialog with a pairing QR code, a text code option and the code's expiry time](/features/images/encrypted-sync-pairing-dark.webp "516x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/5e16e924-3f7d-4229-b738-cee4d9bcfe09">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/b9120e8c-49c4-401d-ade3-624e8577a3cf">
-  <img width="594" height="300" style="max-width: min(100%, 594px); height: auto;" loading="lazy" decoding="async" alt="Sync settings with a Log in with Authelia button" src="https://github.com/user-attachments/assets/5e16e924-3f7d-4229-b738-cee4d9bcfe09">
-</picture>
+![Sync settings with a Log in with Authelia button](/features/images/encrypted-sync-2-dark.webp "594x300")
 
 ### Optional YouTube account
 
@@ -1970,11 +1482,7 @@ a third-party YouTube app. If losing your account would be a serious problem
 for you, consider signing in with a separate one. Available on desktop and in
 the mobile apps.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/youtube-account-comments-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/youtube-account-comments-light.webp">
-  <img width="700" height="307" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Comments while signed in, with the account avatar beside the Add a comment box" src="/features/images/youtube-account-comments-dark.webp">
-</picture>
+![Comments while signed in, with the account avatar beside the Add a comment box](/features/images/youtube-account-comments-dark.webp "700x307")
 
 ### Profiles with separate data or settings
 
@@ -1986,11 +1494,7 @@ playlists, watch statistics and queue. With separate settings, changes only
 apply to that profile, so a car profile can hide comments and live chat while
 sharing your subscriptions.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/0e322ee9-6374-4c60-8b1f-2f272f4e2aed">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/7bbfcbe6-d40a-4219-b416-640c9dad49e7">
-  <img width="456" height="300" style="max-width: min(100%, 456px); height: auto;" loading="lazy" decoding="async" alt="Creating a profile with Keep data separate and Keep settings separate" src="https://github.com/user-attachments/assets/0e322ee9-6374-4c60-8b1f-2f272f4e2aed">
-</picture>
+![Creating a profile with Keep data separate and Keep settings separate](/features/images/profiles-with-separate-data-or-settings-dark.webp "456x300")
 
 ### IP block recovery script
 
@@ -2001,11 +1505,7 @@ platforms: Desktop
 
 On desktop, set a script to run when YouTube blocks your IP. OpenTubeX waits for the script to finish, then reloads the video.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/ip-block-recovery-script-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/ip-block-recovery-script-light.webp">
-  <img width="700" height="182" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="IP block recovery script setting in Advanced settings with a script path and buttons to clear or choose it" src="/features/images/ip-block-recovery-script-dark.webp">
-</picture>
+![IP block recovery script setting in Advanced settings with a script path and buttons to clear or choose it](/features/images/ip-block-recovery-script-dark.webp "700x182")
 
 ### Use your own Yattee server
 
@@ -2015,11 +1515,7 @@ Connect your own [Yattee server](/docs/yattee-server/) in Advanced settings to
 load videos, channels, search results and comments from it. You can also
 stream videos through the server.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/yattee-server-test-connection-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/yattee-server-test-connection-light.webp">
-  <img width="700" height="350" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Yattee server settings with the server address, sign-in fields and a successful connection test" src="/features/images/yattee-server-test-connection-dark.webp">
-</picture>
+![Yattee server settings with the server address, sign-in fields and a successful connection test](/features/images/yattee-server-test-connection-dark.webp "700x350")
 
 ### Authenticated playback
 
@@ -2033,11 +1529,7 @@ On desktop and Android, age-restricted or empty Local API searches can
 be retried with your configured yt-dlp cookies when family-friendly search is
 off. Android uses your saved YouTube session.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/c9e6b26c-1986-4f74-b1b3-575763682b4b">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/ddb917d5-071f-4541-85d1-2d374eb3e217">
-  <img width="700" height="136" style="max-width: min(100%, 700px); max-height: 136px;" loading="lazy" decoding="async" alt="Empty search with an age-restriction hint and cookie retry" src="https://github.com/user-attachments/assets/c9e6b26c-1986-4f74-b1b3-575763682b4b">
-</picture>
+![Empty search with an age-restriction hint and cookie retry](/features/images/authenticated-playback-dark.webp "700x136")
 
 <img width="600" height="352" style="max-width: min(100%, 600px); height: auto;" loading="lazy" decoding="async" alt="Age-restriction error in the player with a Try with configured cookies button" src="/features/images/authenticated-playback-age-restricted.webp">
 
@@ -2048,11 +1540,7 @@ off. Android uses your saved YouTube session.
 Optionally keep a local history of video titles, thumbnails, and descriptions,
 then review how they changed over time.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/metadata-history-dialog-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/metadata-history-dialog-light.webp">
-  <img width="700" height="350" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Metadata history dialog with a video's earlier titles, thumbnails and descriptions and when each was recorded" src="/features/images/metadata-history-dialog-dark.webp">
-</picture>
+![Metadata history dialog with a video's earlier titles, thumbnails and descriptions and when each was recorded](/features/images/metadata-history-dialog-dark.webp "700x350")
 
 ### Import from YouTube Takeout and other apps
 
@@ -2079,17 +1567,9 @@ History and Playlists pages then loads missing video details.
 Repair keeps playlist order, existing details and watch progress, shows its
 progress, can be cancelled, and can use your configured yt-dlp cookies.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/a5a5c086-5aa1-4b85-b4f7-b21a502713e1">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/642db563-a423-4d80-b1d8-4445ea0626c0">
-  <img width="319" height="300" style="max-width: min(100%, 319px); height: auto;" loading="lazy" decoding="async" alt="Preview record counts and merge or replacement effects before importing selected backup or Takeout data" src="https://github.com/user-attachments/assets/a5a5c086-5aa1-4b85-b4f7-b21a502713e1">
-</picture>
+![Preview record counts and merge or replacement effects before importing selected backup or Takeout data](/features/images/import-from-youtube-takeout-and-other-apps-dark.webp "319x300")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/b8eb6ba1-f713-497a-a47c-8a977b6f4a1f">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/61facc94-f4ab-48c4-a307-1e6d7f7d4019">
-  <img width="290" height="300" style="max-width: min(100%, 290px); height: auto;" loading="lazy" decoding="async" alt="Repair Playlists dialog with individual selection, Select all, and optional configured cookies" src="https://github.com/user-attachments/assets/b8eb6ba1-f713-497a-a47c-8a977b6f4a1f">
-</picture>
+![Repair Playlists dialog with individual selection, Select all, and optional configured cookies](/features/images/import-from-youtube-takeout-and-other-apps-2-dark.webp "290x300")
 
 ### Complete ZIP backup
 
@@ -2102,17 +1582,9 @@ replacement behavior. On desktop, schedule complete backups to a chosen folder
 and limit how many are kept. Storage settings show how much space OpenTubeX
 uses and clean individual caches or saved data.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/zip-backup-export-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/zip-backup-export-light.webp">
-  <img width="282" height="420" style="max-width: min(100%, 282px); height: auto;" loading="lazy" decoding="async" alt="Backup export with category checkboxes and an Export selected data button" src="/features/images/zip-backup-export-dark.webp">
-</picture>
+![Backup export with category checkboxes and an Export selected data button](/features/images/zip-backup-export-dark.webp "282x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/zip-backup-scheduled-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/zip-backup-scheduled-light.webp">
-  <img width="700" height="312" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Scheduled backups settings with a backup folder, a weekly schedule and the number of backups to keep" src="/features/images/zip-backup-scheduled-dark.webp">
-</picture>
+![Scheduled backups settings with a backup folder, a weekly schedule and the number of backups to keep](/features/images/zip-backup-scheduled-dark.webp "700x312")
 
 ## Downloads
 
@@ -2145,23 +1617,11 @@ clean up video and audio downloads you've watched.
 Save a video's thumbnail from its menu or the watch page, named with a pattern
 you choose in Downloads settings.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/downloads-page-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/downloads-page-light.webp">
-  <img width="644" height="420" style="max-width: min(100%, 644px); height: auto;" loading="lazy" decoding="async" alt="Downloads page with two downloads in progress and two finished downloads" src="/features/images/downloads-page-dark.webp">
-</picture>
+![Downloads page with two downloads in progress and two finished downloads](/features/images/downloads-page-dark.webp "644x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/downloads-add-url-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/downloads-add-url-light.webp">
-  <img width="452" height="225" style="max-width: min(100%, 452px); height: auto;" loading="lazy" decoding="async" alt="Add download dialog with a video address from another site" src="/features/images/downloads-add-url-dark.webp">
-</picture>
+![Add download dialog with a video address from another site](/features/images/downloads-add-url-dark.webp "452x225")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/download-dialog-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/download-dialog-light.webp">
-  <img width="700" height="285" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Download dialog listing a video's resolutions with their estimated sizes next to the audio tracks picker" src="/features/images/download-dialog-dark.webp">
-</picture>
+![Download dialog listing a video's resolutions with their estimated sizes next to the audio tracks picker](/features/images/download-dialog-dark.webp "700x285")
 
 ### Offline playback queue
 
@@ -2180,11 +1640,7 @@ startup is disabled.
 When the connection drops, the watch page switches Up Next to **Available
 offline**, with saved thumbnails to help you choose another download.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/offline-playback-queue-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/offline-playback-queue-light.webp">
-  <img width="700" height="394" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Watch page playing a downloaded video offline, with an Available offline list of other downloads" src="/features/images/offline-playback-queue-dark.webp">
-</picture>
+![Watch page playing a downloaded video offline, with an Available offline list of other downloads](/features/images/offline-playback-queue-dark.webp "700x394")
 
 ### Automatic downloads and download queue
 
@@ -2197,17 +1653,9 @@ Automatic downloads can wait until the device is charging, or on Android until
 it is on an unmetered network, and can save the thumbnails of new uploads with
 or without the videos.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/automatic-downloads-channel-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/automatic-downloads-channel-light.webp">
-  <img width="610" height="420" style="max-width: min(100%, 610px); height: auto;" loading="lazy" decoding="async" alt="Automatic download settings for a channel with its template, video types and filters" src="/features/images/automatic-downloads-channel-dark.webp">
-</picture>
+![Automatic download settings for a channel with its template, video types and filters](/features/images/automatic-downloads-channel-dark.webp "610x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/download-queue-limits-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/download-queue-limits-light.webp">
-  <img width="700" height="159" style="max-width: min(100%, 700px); height: auto;" loading="lazy" decoding="async" alt="Download queue settings with the number of concurrent downloads and a bandwidth limit" src="/features/images/download-queue-limits-dark.webp">
-</picture>
+![Download queue settings with the number of concurrent downloads and a bandwidth limit](/features/images/download-queue-limits-dark.webp "700x159")
 
 ## Platforms
 
@@ -2235,17 +1683,9 @@ installed OpenTubeX from there.
 
 <div class="feature-media-row">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/mobile-app-subscriptions-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/mobile-app-subscriptions-light.webp">
-  <img width="201" height="420" style="max-width: min(100%, 201px); height: auto;" loading="lazy" decoding="async" alt="Phone layout with the Subscriptions feed and the bottom navigation bar" src="/features/images/mobile-app-subscriptions-dark.webp">
-</picture>
+![Phone layout with the Subscriptions feed and the bottom navigation bar](/features/images/mobile-app-subscriptions-dark.webp "201x420")
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="/features/images/mobile-app-mini-player-dark.webp">
-  <source media="(prefers-color-scheme: light)" srcset="/features/images/mobile-app-mini-player-light.webp">
-  <img width="201" height="420" style="max-width: min(100%, 201px); height: auto;" loading="lazy" decoding="async" alt="Phone layout with the mini player above the bottom navigation bar" src="/features/images/mobile-app-mini-player-dark.webp">
-</picture>
+![Phone layout with the mini player above the bottom navigation bar](/features/images/mobile-app-mini-player-dark.webp "201x420")
 
 </div>
 
@@ -2261,11 +1701,7 @@ experimental Apple TV app pairs with a device that already syncs to bring over
 your subscriptions, history and playlists, then browses, searches and plays
 videos with captions.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/3810984b-9107-4463-8a36-23f1b95cacb8">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/a333f24c-83c9-4138-810f-eb031b869bfd">
-  <img width="533" height="300" style="max-width: min(100%, 533px); height: auto;" loading="lazy" decoding="async" alt="The TV layout's navigation rail beside the subscription feed" src="https://github.com/user-attachments/assets/3810984b-9107-4463-8a36-23f1b95cacb8">
-</picture>
+![The TV layout's navigation rail beside the subscription feed](/features/images/tv-apps-dark.webp "533x300")
 
 ### Home screen widgets
 
@@ -2280,11 +1716,7 @@ unfinished videos where you left off, Watch time shows your last 7 days of
 watching, Recent downloads plays downloads offline, and Quick access opens up
 to four pages you choose. The widgets make no network requests of their own.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/d5311e11-fba0-4cb4-9d20-a98f7efea0a6">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/57414b4b-5b1d-444e-a2a8-6d549b2df8db">
-  <img width="300" height="300" style="max-width: min(100%, 300px); height: auto;" loading="lazy" decoding="async" alt="Watch time, Recent downloads and Quick access home screen widgets" src="https://github.com/user-attachments/assets/d5311e11-fba0-4cb4-9d20-a98f7efea0a6">
-</picture>
+![Watch time, Recent downloads and Quick access home screen widgets](/features/images/home-screen-widgets-dark.webp "300x300")
 
 ### Experimental iPhone and iPad app
 
@@ -2313,13 +1745,9 @@ what to do with it. Shared links from other sites open with yt-dlp, and full
 builds can open video links from sites such as Instagram, TikTok and Reddit
 directly in the app.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/4866c6d2-e78d-4963-b90a-806459e47df5">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/5d48c447-b0c4-44a1-8f1b-49953c88cee2">
-  <img width="244" height="300" style="max-width: min(100%, 244px); max-height: 300px;" loading="lazy" decoding="async" alt="Quick actions for a YouTube link shared to OpenTubeX on Android" src="https://github.com/user-attachments/assets/4866c6d2-e78d-4963-b90a-806459e47df5">
-</picture>
+![Quick actions for a YouTube link shared to OpenTubeX on Android](/features/images/share-menu-actions-dark.webp "244x300")
 
-<img width="360" height="300" style="max-width: min(100%, 360px); height: auto;" loading="lazy" decoding="async" src="https://github.com/user-attachments/assets/4b6ae74c-509f-499f-a52a-ff91ebd3f4e7" alt="OpenTubeX entries in the Android share menu">
+<img width="360" height="300" style="max-width: min(100%, 360px); height: auto;" loading="lazy" decoding="async" src="/features/images/share-menu-actions-2.webp" alt="OpenTubeX entries in the Android share menu">
 
 ### Web app you can host yourself
 

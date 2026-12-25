@@ -14,11 +14,7 @@ SponsorBlock uses community-contributed segment timings to identify sponsors and
 3. Select **Segment categories** and review each category's skip option rather than assuming they all behave the same.
 4. Open a video with known segments and check the seek bar.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/sponsorblock-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/sponsorblock-light.webp" type="image/webp" />
-  <img src="/docs-images/sponsorblock-light.webp" alt="SponsorBlock Segment categories page with separate Skip option menus for Sponsor, Unpaid/Self Promotion, and other categories." width="1232" height="820" loading="lazy" decoding="async" />
-</picture>
+![SponsorBlock Segment categories page with separate Skip option menus for Sponsor, Unpaid/Self Promotion, and other categories.](/docs-images/sponsorblock-dark.webp "1232x820")
 
 *Enable SponsorBlock, then choose each category’s Skip option. Categories can use different behaviors.*
 

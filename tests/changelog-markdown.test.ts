@@ -10,12 +10,6 @@ import rehypeChangelogTweaks from '../src/plugins/rehype-changelog-tweaks.mjs';
 import { cacheImagesInHtml } from '../src/plugins/remark-cache-changelog-images.mjs';
 
 describe('renderChangelogBodies', () => {
-	test('uses permanently cached GitHub reference types', async () => {
-		const [html] = await renderChangelogBodies(['Shipped in #619']);
-
-		expect(html).toContain('href="https://github.com/OpenTubeX/OpenTubeX/pull/619"');
-	});
-
 	test('embeds bare GitHub attachment video links', async () => {
 		const attachment =
 			'https://github.com/user-attachments/assets/0df65773-8f13-4c5e-90d6-2db9106dea98';

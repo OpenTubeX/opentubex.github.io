@@ -8,6 +8,8 @@ interface Tab {
 }
 
 interface Props {
+	/** Prefix for the ids of the tabs and panels. */
+	id: string;
 	tabs: Tab[];
 	syncKey?: string;
 	label?: string;
@@ -16,8 +18,7 @@ interface Props {
 	fade?: boolean;
 }
 
-const { tabs, syncKey, label = 'Options', class: className, fade } = Astro.props;
-const groupId = `tabs-${Math.random().toString(36).slice(2, 9)}`;
+const { id: groupId, tabs, syncKey, label = 'Options', class: className, fade } = Astro.props;
 
 // Runs right after the markup to select the remembered (or page-suggested) tab. The group stays
 // invisible until then, as browsers such as Firefox may paint streamed HTML before this script arrives.

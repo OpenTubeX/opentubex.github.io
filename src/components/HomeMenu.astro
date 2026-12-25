@@ -42,7 +42,7 @@ const choices = [
 				data-tile={tile.id}
 				data-opens={'opens' in tile ? tile.id : undefined}
 				aria-haspopup={'opens' in tile ? 'true' : undefined}
-				aria-pressed={'pressed' in tile ? String(tile.pressed) : undefined}
+				aria-pressed={'pressed' in tile ? tile.pressed : undefined}
 				hidden={'hidden' in tile}
 			>
 				<PlayerIcon name={tile.id} size={20} /><b>{tile.label}</b>{'value' in tile && <small>{tile.value}</small>}
@@ -60,7 +60,7 @@ const choices = [
 					<button type="button" data-step="1" aria-label="Increase">+</button>
 				</div>
 				<div class:list={['menu__presets', { 'menu__presets--row': id === 'speed' }]}>
-					{presets.map(([preset, name]) => <button type="button" data-preset={preset} aria-pressed={String(preset === value && id !== 'sleep')}>{name}</button>)}
+					{presets.map(([preset, name]) => <button type="button" data-preset={preset} aria-pressed={preset === value && id !== 'sleep'}>{name}</button>)}
 				</div>
 				{id === 'sleep' && (
 					<div class="menu__options">
@@ -75,7 +75,7 @@ const choices = [
 		<div class="menu__view" data-view={id} role="group" aria-label={label}>
 			<button type="button" class="menu__back" data-menu-back aria-label="Back"><PlayerIcon name="back" size={18} /><span>{label}</span></button>
 			<div class="menu__body menu__options">
-				{options.map((option) => <button type="button" class="menu__option" data-option={option} aria-pressed={String(option === chosen)}>{option}</button>)}
+				{options.map((option) => <button type="button" class="menu__option" data-option={option} aria-pressed={option === chosen}>{option}</button>)}
 			</div>
 		</div>
 	))}

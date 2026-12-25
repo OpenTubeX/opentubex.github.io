@@ -8,7 +8,6 @@ dist/
 
 # downloaded changelog images (rebuilt at build time)
 public/changelog-images/
-public/feature-images/
 
 # web app for the demo page (bun run build:web-app)
 public/app/
