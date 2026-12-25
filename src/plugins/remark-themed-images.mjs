@@ -1,7 +1,7 @@
 import { visit } from 'unist-util-visit';
 
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
-const githubMedia = /https:\/\/github\.com\/(?:user-attachments\/assets|OpenTubeX\/media\/releases\/download)\/[^\s"')>]+/;
+const githubMedia = /https:\/\/github\.com\/(?:user-attachments\/assets|OpenTubeX\/media\/releases\/download)\/[^\s"')>]+/i;
 
 /**
  * Turns `![Alt text](/docs-images/name-dark.webp "700x293")` in its own paragraph into a picture

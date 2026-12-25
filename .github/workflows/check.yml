@@ -43,7 +43,7 @@ jobs:
           path: |
             .cache/animated-video
             node_modules/.astro/assets
-          key: media-${{ hashFiles('src/assets/**', 'src/data/release.ts', 'src/content/extra-features.md') }}
+          key: media-${{ hashFiles('src/assets/**', 'public/features/images/**', 'src/data/release.ts', 'src/content/extra-features.md', 'src/plugins/animated-video.mjs') }}
           restore-keys: media-
 
       - name: Test

@@ -115,7 +115,7 @@ export async function getChangelogReleases(): Promise<ChangelogRelease[]> {
 		return releases;
 	} catch (error) {
 		// A failed deploy keeps the site as it was, which beats publishing old release notes.
-		if (process.env.CI) throw error;
+		if (process.env.CI === 'true') throw error;
 		console.warn(
 			`[changelog] GitHub releases unavailable (${error instanceof Error ? error.message : error}); using ${cached ? 'an old cache' : 'the committed fallback'}.`,
 		);
