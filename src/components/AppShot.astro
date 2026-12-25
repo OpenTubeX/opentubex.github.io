@@ -23,7 +23,7 @@ const all = [...(phone ? files(phone, '(max-width: 860px)') : []), ...files(name
 const main = all.at(-1)!.image;
 const sources = await Promise.all((['avif', 'webp'] as const).flatMap((format) => all.map(async ({ image, theme, viewport }) => {
 	const widths = format === 'webp' ? [Math.min(image.width, 1600)]
-		: (image.width < 1200 ? [1] : image.width < 1800 ? [1, 1 / 2] : [1, 2 / 3, 1 / 2]).map((part) => Math.round(image.width * part));
+		: (image.width < 1800 ? [1, 1 / 2] : [1, 2 / 3, 1 / 2]).map((part) => Math.round(image.width * part));
 	const { src, srcSet } = await getImage({ src: image, format, width: widths[0], widths, quality: format === 'avif' ? 55 : 80 });
 	const media = [viewport, theme && `(prefers-color-scheme: ${theme})`].filter(Boolean).join(' and ') || undefined;
 	return { src, theme, viewport, media, type: `image/${format}`, srcset: srcSet.attribute, width: image.width, height: image.height };
