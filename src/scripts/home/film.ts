@@ -48,6 +48,25 @@ interface State {
 	loose?: Rect;
 }
 
+/** In milliseconds. */
+const FADE = 250;
+/** Something that is either there or not. It fades on its own, so it never stays halfway in where the page stops. */
+function createFade() {
+	let on = false; let from = 0; let start = -1e9;
+	/** The amount in the last frame. */
+	let at = 0;
+	return {
+		/** Returns how far it has come in, 0 to 1. */
+		to(next: boolean) {
+			const now = performance.now();
+			if (next !== on) { from = at; on = next; start = now; }
+			return at = now - start < FADE ? mix(from, Number(on), smooth(0, FADE, now - start)) : Number(on);
+		},
+		/** Not by the clock, because a slow frame can outlast the fade. */
+		moves: () => at !== Number(on),
+	};
+}
+
 /** Starts the moving version of the homepage. `platform` is the link to the downloads for the visitor's system. */
 export function startStage(root: HTMLElement, platform: HTMLElement) {
 	const $ = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
@@ -69,6 +88,7 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 
 	/** How far each feature has come in, 0 to 1. */
 	const fx = { menu: 0, ambient: 0, palette: 0, downloads: 0, off: 0 };
+	const fades = { menu: createFade(), palette: createFade(), downloads: createFade(), off: createFade() };
 	// On phones, the menu covers the player, so it makes way for finding the other point.
 	const player = createPlayer(root, () => schedule(), (keyboard) => { if (narrow) openMenu(false, keyboard); });
 	const { video } = player;
@@ -152,6 +172,8 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 	/** The feed behind the window in the hero: how wide it is and how much of it is visible above, relative to the window. Its first row of videos stays uncovered. */
 	const [, firstRow, , rowHeight] = positions.feed.video;
 	const BACK = { width: 0.94, shown: (0.94 * (firstRow + rowHeight + 16)) / 1440 };
+	/** The phone in front of the window in the hero, in the pixels of the page. It covers a part of the playlist, but nothing of the player. */
+	const POCKET = { w: 432, h: 942 };
 	/** The player and the details below it, without the playlist next to them. */
 	const column = { top: HOLES.desktop.y - HOLES.desktop.x, width: HOLES.desktop.video + 2 * HOLES.desktop.x };
 	/** How far a section can scroll before the next one shows, even without the address bar. Where the page snaps to the sections, it can't rest any further down. */
@@ -257,7 +279,7 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 	const refs = {
 		chassis: $('[data-chassis]'), bezel: $('[data-bezel]'), stand: root.querySelector<SVGElement>('[data-stand]')!, screen: $('[data-screen]'), black: $('[data-black]'),
 		room: $('[data-room]'), dim: $('[data-dim]'), off: $('[data-off]'), filmOff: $('[data-film-off]'), listening: $('[data-listening]'),
-		glow: $('[data-glow]'), halo: $('[data-halo]'), power: $('[data-power-key]'), powerLabel: $('[data-power] span'), back: $('[data-back]'), bar: $('[data-bar]'), lift: $('[data-lift]'), cardToggle: $('[data-card-toggle]'), aside: $('[data-aside]'), stops: $('[data-stops]'),
+		glow: $('[data-glow]'), halo: $('[data-halo]'), power: $('[data-power-key]'), powerLabel: $('[data-power] span'), back: $('[data-back]'), pocket: $('[data-pocket]'), bar: $('[data-bar]'), lift: $('[data-lift]'), cardToggle: $('[data-card-toggle]'), aside: $('[data-aside]'), stops: $('[data-stops]'),
 	};
 	const shots = Object.fromEntries((Object.keys(HOLES) as Name[]).map((name) => [name, $(`[data-shot-layer="${name}"]`)])) as Record<Name, HTMLElement>;
 
@@ -433,10 +455,10 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		}
 	}
 
-	/** The visitor turned the screen of the phone on or off. Lasts until the phone leaves the stage. */
-	let power: { off: boolean; from: number; start: number } | undefined; let onPhone = 0;
+	/** Whether the visitor turned the screen of the phone off or on again. Lasts until the phone leaves the stage. */
+	let turnedOff: boolean | undefined; let onPhone = 0;
 	const powers = all('[data-power]');
-	for (const button of powers) button.addEventListener('click', () => { power = { off: fx.off < 0.5, from: fx.off, start: performance.now() }; schedule(); });
+	for (const button of powers) button.addEventListener('click', () => { turnedOff = fx.off < 0.5; schedule(); });
 	/** Closed with Escape or its button, until the scene is left. */
 	let paletteClosed = false; let paletteOpen = false; let paletteAwaited = false;
 
@@ -472,12 +494,11 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		const held = (id: string) => clamp((y - scenes[id].top) / Math.max(1, scenes[id].height - H));
 		let state = S.hero;
 		order.slice(1).forEach((id, index) => { if (entered(id) > 0) state = between(S[order[index]], S[id], early(order[index], id)); });
-		/** Comes in with its scene and is gone before the next one has settled. */
-		const amount = (id: string) => smooth(0.66, 0.94, entered(id)) * (1 - smooth(0.02, 0.26, entered(order[order.indexOf(id) + 1] ?? 'wall')));
+		/** Whether the feature of a scene is there: as soon as the player and the text are, and until they make way. The page can stop anywhere, so it is never halfway in. */
+		const shows = (id: string, until = 0.26) => entered(id) > (narrow ? 0.65 : 0.5) && entered(order[order.indexOf(id) + 1]) < (narrow ? 0.2 : until);
 
-		// As soon as the player and the text are there, and until they make way. The page can stop anywhere, so nothing here is halfway in.
-		player.guard(entered('sponsorblock') > (narrow ? 0.65 : 0.5) && entered('menu') < (narrow ? 0.2 : 0.5));
-		fx.menu = amount('menu');
+		player.guard(shows('sponsorblock', 0.5));
+		fx.menu = fades.menu.to(shows('menu'));
 		// Its Ambient Mode shows this screen at once.
 		if (fx.menu) need('night');
 		// It opens with its tiles.
@@ -491,11 +512,13 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		if (entered('tabs') > 0.9 && entered('downloads') < 0.1) paletteAwaited = false;
 		else if (!paletteAwaited && (entered('tabs') < 0.5 || entered('downloads') > 0.5)) paletteClosed = paletteOpen = false;
 		// The phone shows its own way to find tabs instead.
-		fx.palette = paletteClosed ? 0 : amount('tabs') * (paletteOpen ? 1 : narrow ? 0 : smooth(0.35, 0.6, held('tabs')));
-		fx.downloads = narrow ? 0 : amount('downloads');
-		onPhone = amount('sync');
-		if (power && !onPhone) power = undefined;
-		fx.off = power ? mix(power.from, Number(power.off), clamp((performance.now() - power.start) / 260)) : smooth(0.32, 0.46, held('sync')) * (1 - smooth(0, 0.2, entered('wall')));
+		fx.palette = fades.palette.to(!paletteClosed && shows('tabs') && (paletteOpen || !narrow && held('tabs') > 0.4));
+		// The window starts to turn into the phone soon after.
+		fx.downloads = fades.downloads.to(!narrow && shows('downloads', 0.15));
+		onPhone = smooth(0.66, 0.94, entered('sync')) * (1 - smooth(0.02, 0.26, entered('wall')));
+		if (!onPhone) turnedOff = undefined;
+		// The film gets its light back for the way to the corner, unless the visitor turned it off.
+		fx.off = fades.off.to(turnedOff ?? (held('sync') > 0.39 && entered('wall') < 0.05));
 		root.classList.toggle('is-screen-off', fx.off > 0.5);
 		const label = `Turn the screen ${fx.off > 0.5 ? 'on' : 'off'}`;
 		if (refs.powerLabel.textContent !== label) refs.powerLabel.textContent = label;
@@ -555,6 +578,11 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		refs.back.style.opacity = String(1 - gone);
 		refs.back.style.visibility = gone < 1 ? 'inherit' : 'hidden';
 		refs.back.style.transform = `translate(${frame.x + (frame.w * (1 - BACK.width)) / 2}px, ${frame.y - frame.w * BACK.shown - gone * 60}px) scale(${(frame.w * BACK.width) / 1440})`;
+		// The phone in front of it leaves through the lower edge. If it faded, the window would show through.
+		const down = smooth(0, 0.3, entered('feed')); const size = (frame.w * 0.52) / POCKET.h;
+		const rest = frame.y + frame.h + Math.min(frame.w * 0.05, (H - frame.y - frame.h) / 2) - POCKET.h * size;
+		refs.pocket.style.visibility = down < 1 ? 'inherit' : 'hidden';
+		refs.pocket.style.transform = `translate(${frame.x + frame.w + (W - frame.x - frame.w) * 0.5 - POCKET.w * size}px, ${mix(rest, full + 40, down)}px) scale(${size})`;
 
 		refs.aside.style.opacity = player.state.closed || mini.moved ? '0' : String(smooth(0.76, 0.92, entered('wall')) * (1 - smooth(0.1, 0.24, entered('end'))));
 		refs.aside.style.visibility = refs.aside.style.opacity === '0' ? 'hidden' : 'inherit';
@@ -576,7 +604,7 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 			scenes[id].el.classList.toggle('is-off', !show);
 			mark(stops[index], entered(id) > 0.5 && entered(sections[index + 1]) <= 0.5);
 		});
-		return !!picked || now - sheet.start < 170 || now - lamp.start < 320 || now - tween.start < 700 || now - mini.glide.start < 420 || !!power && now - power.start < 300;
+		return !!picked || now - sheet.start < 170 || now - lamp.start < 320 || now - tween.start < 700 || now - mini.glide.start < 420 || Object.values(fades).some(({ moves }) => moves());
 	}
 
 	let layerTop = 0; let queued = false;
@@ -798,6 +826,11 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 	// The text may wrap differently with its real font, without making the page longer.
 	document.fonts.addEventListener('loadingdone', refresh);
 	if (document.readyState === 'complete') prepare(); else addEventListener('load', prepare);
+	// The devices around the window in the hero wait for their own pictures.
+	for (const device of [refs.back, refs.pocket]) {
+		const image = device.querySelector('img')!; const show = () => device.classList.add('is-loaded');
+		if (image.complete && image.naturalWidth) show(); else image.addEventListener('load', show, { once: true });
+	}
 	// The app comes in with its picture, not as an empty window.
 	const first = shots[narrow ? 'phone' : 'desktop'].querySelector('img')!;
 	Promise.race([first.decode().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 2500))]).then(() => root.classList.add('is-ready'));

@@ -107,6 +107,7 @@ const sizes = {
 	tv: '(max-width: 860px) 90vw, min(59vw, 1240px)',
 	phone: '(max-width: 860px) min(78vw, 340px), 420px',
 	card: '(max-width: 860px) 85vw, 52vw',
+	pocket: 'min(13vw, 300px)',
 };
 const organizationId = new URL('/#organization', Astro.site).href;
 const structuredData = {
@@ -179,7 +180,7 @@ const structuredData = {
 				</div>
 				<a class="hero__stars" href="https://github.com/OpenTubeX/OpenTubeX" rel="noopener noreferrer"><Icon name="lucide:star" aria-hidden="true" />{stars ? <span><strong>{stars.toLocaleString('en-US')}</strong> stars on GitHub</span> : 'Open source on GitHub'}</a>
 			</div>
-			<figure class="still still--app"><AppShot name="watch" phone="phone-watch" sizes={sizes.still} fetchpriority="high" alt="The watch page with the player, the video details and a playlist" /></figure>
+			<figure class="still still--app"><AppShot name="watch" phone="phone-watch" sizes={sizes.still} fetchpriority="high" alt="The watch page with the player, the video details and a playlist" /><AppShot name="phone-feed" sizes={sizes.pocket} alt="The subscription feed in the phone app" /></figure>
 		</section>
 
 		<section class="scene scene--left" id="feed" data-scene="feed" aria-labelledby="feed-title" style="--len:1.25">
@@ -416,6 +417,7 @@ const structuredData = {
 				<i class="film__off" data-film-off aria-hidden="true"></i>
 			</div>
 			<HomePlayer segments={parts} />
+			<div class="pocket" data-pocket aria-hidden="true" style={statusBars['phone-feed']}><AppShot name="phone-feed" alt="" sizes={sizes.pocket} /></div>
 			<div class="pops">
 				<div class="dim" data-dim></div>
 				<HomeMenu />
@@ -430,10 +432,10 @@ const structuredData = {
 			</nav>
 		</div></div>
 	</main>
-	<p class="credit"><a href="https://studio.blender.org/projects/spring/" rel="noopener noreferrer">Spring</a> is an open movie by Blender Studio, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a>. This page plays a shortened cut of it. The other videos in the pictures are from the channels Blender and Blender Studio.</p>
+	<aside class="credit" aria-label="Film credits"><p><a href="https://studio.blender.org/projects/spring/" rel="noopener noreferrer">Spring</a> is an open movie by Blender Studio, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer">CC BY 4.0</a>. This page plays a shortened cut of it. The other videos in the pictures are from the channels Blender and Blender Studio.</p></aside>
 	<script slot="end" is:inline>
 		// Starts the pictures of the hero before the first layout. With a preload instead, Safari would load these lazy pictures twice.
-		document.querySelectorAll('.home:not(.is-live) .hero .still img, .is-live ' + (matchMedia('(max-width: 860px)').matches ? '[data-shot-layer="phone"]' : ':is(.back, [data-shot-layer="desktop"])') + ' img').forEach(function (image) { image.loading = 'eager'; });
+		document.querySelectorAll('.home:not(.is-live) .hero .still img, .is-live ' + (matchMedia('(max-width: 860px)').matches ? '[data-shot-layer="phone"]' : ':is(.back, .pocket, [data-shot-layer="desktop"])') + ' img').forEach(function (image) { image.loading = 'eager'; });
 	</script>
 </SignalLayout>
 
@@ -517,6 +519,9 @@ const structuredData = {
 	h1, h2 { outline: none; }
 	.still { margin: 0; }
 	.still :global(img) { width: 100%; max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 24px 60px #0004; }
+	.hero .still { position: relative; }
+	.hero .still :global(picture + picture) { position: absolute; right: -2%; bottom: -8%; width: 23%; }
+	.hero .still :global(picture + picture img) { border: 4px solid var(--case); border-radius: 20px; }
 	.is-dark .scene--dark { --ink: #fff; --ink-soft: #ffffffd6; --slate: #ffffffb8; --accent-deep: #ff6e5b; }
 	.is-dark .strength { --slider: #ff6e5b; } .is-dark .scene--dark .is-on i { box-shadow: 0 0 0 2px #0b0909, 0 0 0 4px #ff6e5b; }
 	.still--pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -617,6 +622,12 @@ const structuredData = {
 	@keyframes arrive { from { opacity: 0; transform: translateY(2.5rem); } }
 	.back { position: absolute; left: 0; top: 0; width: 1440px; border-radius: 16px; overflow: clip; transform-origin: 0 0; background: var(--app-bg); box-shadow: 0 0 0 1.5px var(--window-edge), 0 40px 80px rgb(0 0 0 / 0.3); }
 	.home .back :global(img) { width: 100%; max-width: none; height: auto; }
+	/* In the app's pixels, with the status bar above the picture. */
+	.pocket { position: absolute; left: 0; top: 0; width: 432px; height: 942px; padding-top: 30px; border: 10px solid var(--case); border-radius: 50px; overflow: clip; transform-origin: 0 0; background: var(--top-light); box-shadow: 0 30px 70px rgb(0 0 0 / 0.45); }
+	:global([data-theme='dark']) .pocket { background: var(--top-dark); }
+	/* Not with `opacity`, because the script sets that. */
+	:is(.back, .pocket) { transition: filter 0.3s; }
+	:is(.back, .pocket):not(.is-loaded) { filter: opacity(0); }
 	.is-live .still { display: none; }
 	.room, .pops { display: none; }
 	.is-live .room { display: block; position: absolute; inset: 0; background: #0b0909; opacity: 0; overflow: hidden; }
@@ -665,9 +676,10 @@ const structuredData = {
 	/* The status bar has the color that is below it in the picture. */
 	:is(.shot--phone, .theme, .shot--app)::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 60px; background: var(--top, var(--top-light)); }
 	:global([data-theme='dark']) :is(.shot--phone, .theme, .shot--app)::before { background: var(--top, var(--top-dark)); }
-	:is(.shot--phone, .shot--app)::after { content: ''; position: absolute; left: 50%; top: -20px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #000; box-shadow: 0 0 0 1px #8883; }
+	:is(.shot--phone, .shot--app, .pocket)::after { content: ''; position: absolute; left: 50%; top: -20px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #000; box-shadow: 0 0 0 1px #8883; }
 	@media (min-width: 861px) { :is(.theme, .shot--app)::before, .shot--app::after { display: none; } }
-	.home .shot :global(img) { width: 100%; max-width: none; height: auto; }
+	.pocket::after { top: 10px; }
+	.home :is(.shot, .pocket) :global(img) { width: 100%; max-width: none; height: auto; }
 	/* The key on the side of the phone. */
 	.power { position: absolute; left: 0; top: 0; width: 4px; height: 62px; padding: 0; border: 0; border-radius: 0 3px 3px 0; background: var(--case); box-shadow: inset 0 0 0 0.5px #ffffff26; pointer-events: auto; cursor: pointer; transform-origin: 0 0; }
 	.power::after { content: ''; position: absolute; inset: -12px -26px -12px -12px; }
@@ -740,7 +752,7 @@ const structuredData = {
 		.hero__logo { width: min(15rem, 62vw); margin: -0.4rem 0 1.1rem; }
 		.hero h1 { font-size: clamp(2.4rem, 11vw, 4rem); }
 		.hero p { margin: 0.9rem 0 1.3rem; }
-		.is-live .hero__follow, .back { display: none; }
+		.is-live .hero__follow, .back, .pocket, .hero .still :global(picture + picture) { display: none; }
 		.is-live .hero__copy { max-width: none; }
 		.reasons li { grid-template-columns: 2.2rem minmax(0, 1fr); }
 		.reasons li p { grid-column: 2; }
