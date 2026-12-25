@@ -83,20 +83,10 @@ describe('feature sections', () => {
 		expect(toHtml(tree)).toBe('<div class="feature-category"><h2 id="playback" hidden>Playback</h2><section class="feature-entry"><h3 id="captions">Captions</h3><p>Translate captions.</p><img src="captions.webp" alt="Captions"></section><section class="feature-entry"><h3 id="speed">Speed</h3><p>Adjust speed.</p></section></div><div class="feature-category"><h2 id="appearance" hidden>Appearance</h2><section class="feature-entry"><h3 id="themes">Themes</h3><video src="theme.webm" controls></video></section></div>');
 	});
 
-	test('lists platform limits and lets screenshots follow the site theme', () => {
-		const tree = fromHtml('<h2>Platforms</h2><h3>Widgets</h3><!--\nsummary: Add widgets.\nplatforms: Android, iOS\n--><picture><source media="(prefers-color-scheme: dark)" srcset="dark.webp"><source media="(prefers-color-scheme: light)" srcset="light.webp"><img src="dark.webp" alt="Widgets"></picture>', { fragment: true });
+	test('lists platform limits', () => {
+		const tree = fromHtml('<h2>Platforms</h2><h3>Widgets</h3><!--\nsummary: Add widgets.\nplatforms: Android, iOS\n--><p>On the home screen.</p>', { fragment: true });
 		rehypeFeatureSections()(tree, { path: '/src/content/extra-features.md' });
-		expect(toHtml(tree)).toBe('<div class="feature-category"><h2 hidden>Platforms</h2><section class="feature-entry"><h3>Widgets</h3><ul class="feature-platforms" aria-label="Available on"><li>Android</li><li>iOS</li></ul><picture><source media="(prefers-color-scheme: dark)" srcset="dark.webp" data-shot-theme="dark"><source media="(prefers-color-scheme: light)" srcset="light.webp" data-shot-theme="light"><img src="dark.webp" alt="Widgets"></picture></section></div>');
-	});
-
-	test('marks themed sources in raw HTML, as Astro passes it through', () => {
-		const tree = { type: 'root', children: [
-			{ type: 'element', tagName: 'h2', properties: {}, children: [] },
-			{ type: 'element', tagName: 'h3', properties: {}, children: [] },
-			{ type: 'raw', value: '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="dark.webp">\n  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="light.webp">\n</picture>' },
-		] };
-		rehypeFeatureSections()(tree, { path: '/src/content/extra-features.md' });
-		expect(toHtml(tree, { allowDangerousHtml: true })).toContain('<source media="(prefers-color-scheme: dark)" data-shot-theme="dark" srcset="dark.webp">\n  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="light.webp">');
+		expect(toHtml(tree)).toBe('<div class="feature-category"><h2 hidden>Platforms</h2><section class="feature-entry"><h3>Widgets</h3><ul class="feature-platforms" aria-label="Available on"><li>Android</li><li>iOS</li></ul><p>On the home screen.</p></section></div>');
 	});
 
 	test('does not restructure other Markdown pages', () => {

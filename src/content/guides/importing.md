@@ -11,11 +11,7 @@ icon: lucide:database-backup
 2. Select **Data & storage**.
 3. Open the **Data** tab. Choose **Export backup** or **Import backup** for one OpenTubeX ZIP (**Import backup** also takes a NewPipe backup ZIP), or **Import YouTube Takeout ZIP** for a downloaded YouTube archive. For an individual file, use the **Import** and **Export** buttons in the matching row under **Individual data**.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/data-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/data-light.webp" type="image/webp" />
-  <img src="/docs-images/data-light.webp" alt="Data settings with Complete backup and YouTube/Google Takeout tiles above a list of data types, each with Import and Export buttons." width="1280" height="820" loading="lazy" decoding="async" />
-</picture>
+![Data settings with Complete backup and YouTube/Google Takeout tiles above a list of data types, each with Import and Export buttons.](/docs-images/data-dark.webp "1280x820")
 
 *Desktop Data settings. Back up everything or import a YouTube Takeout ZIP at the top, or import and export one kind of data in the list below.*
 

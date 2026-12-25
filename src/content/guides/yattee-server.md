@@ -78,11 +78,7 @@ If the reverse proxy runs on the same computer, change the port mapping to `"127
 4. Choose **Test connection**. OpenTubeX reports **Connected to Yattee Server** and the server's version.
 5. Search for a video and play it.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/yattee-server-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/yattee-server-light.webp" type="image/webp" />
-  <img src="/docs-images/yattee-server-light.webp" alt="Yattee server settings with the server URL, username and password fields, and a successful connection test." width="752" height="318" loading="lazy" decoding="async" />
-</picture>
+![Yattee server settings with the server URL, username and password fields, and a successful connection test.](/docs-images/yattee-server-dark.webp "752x318")
 
 *The server address shown is an example.*
 

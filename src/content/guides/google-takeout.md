@@ -55,17 +55,9 @@ You do not need to upload the archive to another website. Creating an export doe
 4. Choose **Import selected data**.
 5. Check the corresponding library pages. Refresh the subscription feed to fetch channel uploads.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/takeout-selection-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/takeout-selection-light.webp" type="image/webp" />
-  <img src="/docs-images/takeout-selection-light.webp" alt="Takeout ZIP import screen with checkboxes for detected subscriptions, history, search history, and playlists, a preview of new and existing items for each, and the Import selected data button." width="1280" height="820" loading="lazy" decoding="async" />
-</picture>
+![Takeout ZIP import screen with checkboxes for detected subscriptions, history, search history, and playlists, a preview of new and existing items for each, and the Import selected data button.](/docs-images/takeout-selection-dark.webp "1280x820")
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/data-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/data-light.webp" type="image/webp" />
-  <img src="/docs-images/data-light.webp" alt="OpenTubeX Data settings showing the YouTube/Google Takeout tile with Import YouTube Takeout ZIP, and a list of data types with their own Import buttons." width="1280" height="820" loading="lazy" decoding="async" />
-</picture>
+![OpenTubeX Data settings showing the YouTube/Google Takeout tile with Import YouTube Takeout ZIP, and a list of data types with their own Import buttons.](/docs-images/data-dark.webp "1280x820")
 
 *Choose Import YouTube Takeout ZIP to select the archive directly.*
 
