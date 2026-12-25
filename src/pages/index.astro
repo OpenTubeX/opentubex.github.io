@@ -316,7 +316,7 @@ const structuredData = {
 							<article class={`wall__card wall__card--${image}`} style={`--ratio:${(width / height).toFixed(4)}`}>
 								<h3>{title}</h3>
 								<p>{text}</p>
-								<AppShot name={`wall-${image}`} phone={phone && `wall-${image}-phone`} alt="" sizes={sizes.card} />
+								<AppShot name={`wall-${image}`} phone={phone ? `wall-${image}-phone` : undefined} alt="" sizes={sizes.card} />
 							</article>
 						);
 					})}

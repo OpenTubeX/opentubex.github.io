@@ -89,7 +89,7 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 		showProgress(at);
 		if (target !== undefined) { queued = at; return; }
 		target = at;
-		const go = () => { video.currentTime = at; overdue = setTimeout(arrive, 700); };
+		const go = () => { video.currentTime = at; overdue = window.setTimeout(arrive, 700); };
 		// Right away if possible, so nothing reads the old position in between.
 		if (video.src) go(); else load().then(go);
 	}
@@ -143,7 +143,7 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 		notice.classList.add('is-shown');
 		clearInterval(ticking);
 		// Like in the app, it waits while the pointer or the focus is on it.
-		ticking = setInterval(() => {
+		ticking = window.setInterval(() => {
 			if (notice.matches(':has(:focus-visible)') || (matchMedia('(hover: hover)').matches && notice.matches(':hover'))) return;
 			timer.textContent = `${--left}s`;
 			if (left <= 0) hideNotice();
@@ -285,7 +285,7 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 			if (rest > 0) setTile('sleep', `${clock(Math.ceil(rest / 1000))} remaining`, true); else { setSleep(); setPlaying(false); }
 		};
 		count();
-		sleeping = setInterval(count, 1000);
+		sleeping = window.setInterval(count, 1000);
 	}
 	untilEnd.addEventListener('click', (event) => { setSleep('end'); back(event); });
 	cancel.addEventListener('click', (event) => { setSleep(); back(event); });

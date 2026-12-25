@@ -20,6 +20,7 @@ import { AVATAR_HOSTS } from './src/lib/contributors.ts';
 /** Copy reused images into dist after Astro's early public/ copy. */
 const featureImageOptions = { command: 'build' };
 
+/** @returns {import('astro').AstroIntegration} */
 function cachedImages() {
 	return {
 		name: 'opentubex-cached-images',
