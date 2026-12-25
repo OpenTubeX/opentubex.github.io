@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import fallbackData from '../data/changelog-releases.fallback.json';
 
@@ -35,11 +35,8 @@ type GithubRelease = {
 
 function readCache(): CacheFile | null {
 	try {
-		if (!existsSync(CACHE_PATH)) return null;
 		const parsed = JSON.parse(readFileSync(CACHE_PATH, 'utf8')) as CacheFile;
-		if (!parsed?.fetchedAt || !Array.isArray(parsed.releases)) return null;
-		if (Date.now() - parsed.fetchedAt > CACHE_TTL_MS) return null;
-		return parsed;
+		return parsed?.fetchedAt && Array.isArray(parsed.releases) ? parsed : null;
 	} catch {
 		return null;
 	}
@@ -49,23 +46,6 @@ function writeCache(releases: ChangelogRelease[]) {
 	mkdirSync(dirname(CACHE_PATH), { recursive: true });
 	const payload: CacheFile = { fetchedAt: Date.now(), releases };
 	writeFileSync(CACHE_PATH, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-}
-
-function readFallback(): ChangelogRelease[] | null {
-	return Array.isArray(fallbackData.releases) && fallbackData.releases.length
-		? fallbackData.releases
-		: null;
-}
-
-function readStaleCache(): ChangelogRelease[] | null {
-	try {
-		if (!existsSync(CACHE_PATH)) return null;
-		const stale = JSON.parse(readFileSync(CACHE_PATH, 'utf8')) as CacheFile;
-		if (Array.isArray(stale.releases) && stale.releases.length) return stale.releases;
-		return null;
-	} catch {
-		return null;
-	}
 }
 
 function authHeaders(): HeadersInit {
@@ -80,10 +60,7 @@ function authHeaders(): HeadersInit {
 }
 
 function isStableRelease(release: GithubRelease): boolean {
-	if (release.draft || release.prerelease) return false;
-	const tag = release.tag_name.toLowerCase();
-	if (tag.includes('nightly')) return false;
-	return true;
+	return !release.draft && !release.prerelease;
 }
 
 function mapRelease(release: GithubRelease): ChangelogRelease {
@@ -127,42 +104,22 @@ async function fetchFromGithub(): Promise<ChangelogRelease[]> {
 
 /** Stable (non-prerelease) releases, refreshed at most once per day at build time. */
 export async function getChangelogReleases(): Promise<ChangelogRelease[]> {
-	if (OFFLINE_BUILD) return readFallback() ?? [];
+	if (OFFLINE_BUILD) return fallbackData.releases;
 
 	const cached = readCache();
-	if (cached) return cached.releases;
+	if (cached && Date.now() - cached.fetchedAt <= CACHE_TTL_MS) return cached.releases;
 
 	try {
 		const releases = await fetchFromGithub();
-		try {
-			writeCache(releases);
-		} catch (error) {
-			console.warn(
-				`[changelog] Could not update the releases cache (${error instanceof Error ? error.message : error}).`,
-			);
-		}
+		writeCache(releases);
 		return releases;
 	} catch (error) {
-		const stale = readStaleCache();
-		if (stale) {
-			console.warn(
-				`[changelog] GitHub releases unavailable (${error instanceof Error ? error.message : error}); using stale cache.`,
-			);
-			return stale;
-		}
-
-		const fallback = readFallback();
-		if (fallback) {
-			console.warn(
-				`[changelog] GitHub releases unavailable (${error instanceof Error ? error.message : error}); using committed fallback.`,
-			);
-			return fallback;
-		}
-
+		// A failed deploy keeps the site as it was, which beats publishing old release notes.
+		if (process.env.CI) throw error;
 		console.warn(
-			`[changelog] GitHub releases unavailable (${error instanceof Error ? error.message : error}); building with an empty list.`,
+			`[changelog] GitHub releases unavailable (${error instanceof Error ? error.message : error}); using ${cached ? 'an old cache' : 'the committed fallback'}.`,
 		);
-		return [];
+		return cached?.releases ?? fallbackData.releases;
 	}
 }
 
