@@ -1,7 +1,8 @@
 ---
 import SignalLayout from '../layouts/SignalLayout.astro';
 import PageHeroTitle from '../components/PageHeroTitle.astro';
-import DownloadPlatform from '../components/DownloadPlatform.astro';
+import HeroSignal from '../components/HeroSignal.astro';
+import StripSignal from '../components/StripSignal.astro';
 import CmdCode from '../components/CmdCode.astro';
 import SignalTabs from '../components/SignalTabs.astro';
 import DownloadLinks from '../components/DownloadLinks.astro';
@@ -15,6 +16,8 @@ import obtainiumBadge from '../assets/obtainium-badge.png';
 import snapBadgeDark from '../assets/snap-badge-dark.svg';
 import snapBadgeLight from '../assets/snap-badge-light.svg';
 import { detectLinuxDistro, detectOS } from '../lib/detect-os';
+import '../styles/code-blocks.css';
+import '../styles/downloads.css';
 import {
 	aptRepositoryUrl,
 	archRepositoryUrl,
@@ -142,19 +145,19 @@ const snapNightlyCode = 'sudo snap install opentubex --edge';
 const snapNightlyRefreshCode = 'sudo snap refresh opentubex --edge';
 const snapNightlyMigrationCode = 'sudo snap refresh --amend opentubex --edge';
 
-const flatpakCode = `flatpak remote-add --if-not-exists flathub \\
+const flatpakCode = (ref: string) => `flatpak remote-add --if-not-exists flathub \\
   https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak remote-add --if-not-exists opentubex \\
   https://flatpak.opentubex.org/opentubex.flatpakrepo
-flatpak install opentubex org.opentubex.OpenTubeX`;
+flatpak install opentubex ${ref}`;
 
-const aptCode = `sudo install -d -m 0755 /etc/apt/keyrings
+const aptCode = (suite: string) => `sudo install -d -m 0755 /etc/apt/keyrings
 wget -qO- https://apt.opentubex.org/opentubex-archive-keyring.gpg \\
   | sudo tee /etc/apt/keyrings/opentubex-archive-keyring.gpg >/dev/null
 sudo tee /etc/apt/sources.list.d/opentubex.sources >/dev/null <<'EOF'
 Types: deb
 URIs: https://apt.opentubex.org
-Suites: stable
+Suites: ${suite}
 Components: main
 Signed-By: /etc/apt/keyrings/opentubex-archive-keyring.gpg
 EOF
@@ -164,33 +167,12 @@ sudo apt install opentubex`;
 const coprCode = `sudo dnf copr enable d3sox/opentubex
 sudo dnf install opentubex`;
 
-const rpmCode = `sudo curl --fail --location \\
-  --output /etc/yum.repos.d/opentubex.repo \\
-  https://rpm.opentubex.org/opentubex.repo
+const rpmCode = (repository: string) => `sudo curl --fail --location \\
+  --output /etc/yum.repos.d/${repository}.repo \\
+  https://rpm.opentubex.org/${repository}.repo
 sudo dnf install opentubex`;
 
-const opensuseCode = `sudo zypper addrepo https://rpm.opentubex.org/opentubex.repo
-sudo zypper install opentubex`;
-
-const aptNightlyCode = `sudo install -d -m 0755 /etc/apt/keyrings
-wget -qO- https://apt.opentubex.org/opentubex-archive-keyring.gpg \\
-  | sudo tee /etc/apt/keyrings/opentubex-archive-keyring.gpg >/dev/null
-sudo tee /etc/apt/sources.list.d/opentubex.sources >/dev/null <<'EOF'
-Types: deb
-URIs: https://apt.opentubex.org
-Suites: nightly
-Components: main
-Signed-By: /etc/apt/keyrings/opentubex-archive-keyring.gpg
-EOF
-sudo apt update
-sudo apt install opentubex`;
-
-const fedoraNightlyCode = `sudo curl --fail --location \\
-  --output /etc/yum.repos.d/opentubex-nightly.repo \\
-  https://rpm.opentubex.org/opentubex-nightly.repo
-sudo dnf install opentubex`;
-
-const opensuseNightlyCode = `sudo zypper addrepo https://rpm.opentubex.org/opentubex-nightly.repo
+const opensuseCode = (repository: string) => `sudo zypper addrepo https://rpm.opentubex.org/${repository}.repo
 sudo zypper install opentubex`;
 
 const archKeyCode = `curl -fsSL -o opentubex.asc https://arch.opentubex.org/opentubex.asc
@@ -207,11 +189,6 @@ const archRepositoryCode = (repository: string) => `sudo pacman-conf --repo-list
   sudo tee -a /etc/pacman.conf >/dev/null
 sudo pacman -Syu opentubex`;
 
-const flatpakNightlyCode = `flatpak remote-add --if-not-exists flathub \\
-  https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --if-not-exists opentubex \\
-  https://flatpak.opentubex.org/opentubex.flatpakrepo
-flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 ---
 
 <SignalLayout
@@ -225,22 +202,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 				{stars.map((style) => <span class="page-hero__star" style={style}></span>)}
 				<span class="page-hero__moon"></span>
 			</div>
-			<div class="page-hero__signal" aria-hidden="true">
-				<svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-					<g transform="translate(980 160)">
-						<path class="wave-path wave-path--b" d="M-460 20 Q-300 -50 -140 20 T180 20 T460 20"></path>
-						<path class="wave-path wave-path--a" d="M-500 50 Q-320 -20 -140 50 T220 50 T500 50"></path>
-						<path class="wave-path wave-path--b" d="M-380 -30 Q-250 -90 -120 -30 T140 -30 T380 -30"></path>
-						<path class="wave-path wave-path--a" d="M-300 -70 Q-190 -120 -80 -70 T140 -70 T300 -70"></path>
-						<g fill="var(--accent)">
-							<circle cx="-140" cy="20" r="3" opacity="0.65"></circle>
-							<circle cx="0" cy="-30" r="2.5" opacity="0.45"></circle>
-							<circle cx="140" cy="20" r="3" opacity="0.65"></circle>
-						</g>
-					</g>
-				</svg>
-			</div>
-			<div class="page-hero__mesh" aria-hidden="true"></div>
+			<HeroSignal />
 			<div class="page-hero__content">
 				<p class="page-hero__eyebrow">Downloads</p>
 				<PageHeroTitle icon="lucide:download">Get OpenTubeX</PageHeroTitle>
@@ -333,7 +295,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 										<p class="pkg__body pkg__body--follow">
 											Or add the remotes from a terminal, or install through <a href={flatparkSiteUrl} rel="noopener noreferrer">Flatpark</a>:
 										</p>
-										<CmdCode code={flatpakCode} lang="shell" />
+										<CmdCode code={flatpakCode('org.opentubex.OpenTubeX')} lang="shell" />
 										<a class="pkg__badge" href={flatparkSiteUrl} rel="noopener noreferrer">
 											<img alt="Get it on FlatPark" width="154" height="56" src={flatparkBadge.src} />
 										</a>
@@ -347,7 +309,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 										</p>
 										<DownloadLinks links={files('Ubuntu / Debian')} label="Debian packages" />
 										<p class="pkg__body pkg__body--follow">Or add the repository from a terminal, then install:</p>
-										<CmdCode code={aptCode} lang="shell" />
+										<CmdCode code={aptCode('stable')} lang="shell" />
 									</div>
 									<div slot="fedora" id="install-rpm">
 										<p class="pkg__body">
@@ -361,7 +323,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 										</p>
 										<CmdCode code={coprCode} lang="shell" />
 										<p class="pkg__body pkg__body--follow">Or add the RPM repository from a terminal:</p>
-										<CmdCode code={rpmCode} lang="shell" />
+										<CmdCode code={rpmCode('opentubex')} lang="shell" />
 									</div>
 									<div slot="opensuse" id="install-opensuse">
 										<p class="pkg__body">
@@ -370,7 +332,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 										</p>
 										<DownloadLinks links={opensuseStoreLinks} label="openSUSE 1-Click Install" />
 										<p class="pkg__body pkg__body--follow">Or add the repository from a terminal, then install:</p>
-										<CmdCode code={opensuseCode} lang="shell" />
+										<CmdCode code={opensuseCode('opentubex')} lang="shell" />
 										<MoreDownloads links={files('openSUSE')} label="openSUSE packages" summary="RPM packages">
 											<p class="pkg__body">Installing one of these packages also adds the RPM repository.</p>
 										</MoreDownloads>
@@ -569,7 +531,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 					</aside>
 
 					<div class="pkg-list pkg-list--dev">
-						<article class="pkg">
+						<article class="pkg reveal">
 							<span class="pkg__index" aria-hidden="true">01</span>
 							<div>
 								<h3 class="pkg__title">Nightly package channels</h3>
@@ -594,21 +556,21 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 												<p class="pkg__body">Open the nightly install file with a software store:</p>
 												<DownloadLinks links={flatpakNightlyStoreLinks} label="Flatpak nightly install file" />
 												<p class="pkg__body pkg__body--follow">Or add the Flathub and OpenTubeX remotes from a terminal and install the nightly branch:</p>
-												<CmdCode code={flatpakNightlyCode} lang="shell" />
+												<CmdCode code={flatpakCode('org.opentubex.OpenTubeX//nightly')} lang="shell" />
 											</div>
 											<div slot="debian">
 												<p class="pkg__body">Add the signing key and select the <code>nightly</code> APT suite:</p>
-												<CmdCode code={aptNightlyCode} lang="shell" />
+												<CmdCode code={aptCode('nightly')} lang="shell" />
 											</div>
 											<div slot="fedora">
 												<p class="pkg__body">Install the OpenTubeX nightly repository configuration:</p>
-												<CmdCode code={fedoraNightlyCode} lang="shell" />
+												<CmdCode code={rpmCode('opentubex-nightly')} lang="shell" />
 											</div>
 											<div slot="opensuse">
 												<p class="pkg__body">Add the nightly RPM repository with 1-Click Install:</p>
 												<DownloadLinks links={opensuseNightlyStoreLinks} label="openSUSE nightly 1-Click Install" />
 												<p class="pkg__body pkg__body--follow">Or add it from a terminal:</p>
-												<CmdCode code={opensuseNightlyCode} lang="shell" />
+												<CmdCode code={opensuseCode('opentubex-nightly')} lang="shell" />
 											</div>
 											<div slot="arch">
 												<p class="pkg__body">
@@ -703,7 +665,7 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 							</div>
 						</article>
 
-						<article class="pkg">
+						<article class="pkg reveal">
 							<span class="pkg__index" aria-hidden="true">02</span>
 							<div>
 								<h3 class="pkg__title">Automated builds</h3>
@@ -786,39 +748,15 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 						</a>
 					</div>
 				</div>
-				<div class="strip__signal reveal" aria-hidden="true">
-					<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
-						<g fill="none" stroke="var(--on-panel)" stroke-opacity="0.35" stroke-width="1.25" stroke-linecap="round">
-							<path d="M16 75 Q60 35 104 75 T192 75 T280 75">
-								<animate
-									attributeName="d"
-									dur="6s"
-									repeatCount="indefinite"
-									values="M16 75 Q60 35 104 75 T192 75 T280 75;M16 75 Q60 50 104 75 T192 75 T280 75;M16 75 Q60 35 104 75 T192 75 T280 75"
-								></animate>
-							</path>
-							<path d="M24 58 Q70 28 116 58 T208 58" stroke-opacity="0.5" stroke="var(--accent)">
-								<animate
-									attributeName="d"
-									dur="5s"
-									repeatCount="indefinite"
-									values="M24 58 Q70 28 116 58 T208 58;M24 58 Q70 42 116 58 T208 58;M24 58 Q70 28 116 58 T208 58"
-								></animate>
-							</path>
-						</g>
-						<circle cx="104" cy="75" r="4" fill="var(--accent)"></circle>
-						<circle cx="104" cy="75" r="10" fill="none" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="1">
-							<animate attributeName="r" values="8;15;8" dur="3.5s" repeatCount="indefinite"></animate>
-							<animate attributeName="stroke-opacity" values="0.5;0;0.5" dur="3.5s" repeatCount="indefinite"></animate>
-						</circle>
-					</svg>
-				</div>
+				<StripSignal />
 			</div>
 		</section>
 	</main>
 </SignalLayout>
 
 <script>
+	import '../scripts/download-platform';
+
 	const localTime = document.getElementById('nightly-local-time');
 	if (localTime) {
 		const nightly = new Date();
@@ -831,8 +769,6 @@ flatpak install opentubex org.opentubex.OpenTubeX//nightly`;
 		localTime.textContent = ` (${time})`;
 	}
 </script>
-
-<DownloadPlatform />
 
 <style>
 	#install-nix > .pkg__body:first-child {

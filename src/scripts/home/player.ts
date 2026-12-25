@@ -11,7 +11,7 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 
 	/* Play and pause */
 	const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
-	const state = { playing: !saveData, visible: true, closed: false, zoom: 1, ambient: false, noticed: false };
+	const state = { playing: !saveData, visible: true, closed: false, zoom: 1, ambient: false };
 	/** Picked in the menu. */
 	let quality = 'Auto';
 	/** AV1 is much smaller. This film is small enough to decode it without special hardware. */
@@ -136,9 +136,9 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 	let guarding = false; let last: Part | undefined; let left = 0; let ticking = 0;
 	/** A part that was brought back, until the film leaves it. */
 	let allowed: Part | undefined; let undone = false;
-	function hideNotice() { clearInterval(ticking); state.noticed = false; notice.classList.remove('is-shown'); changed(); }
+	function hideNotice() { clearInterval(ticking); notice.classList.remove('is-shown'); changed(); }
 	function showNotice(part: Part) {
-		last = part; left = 5; state.noticed = true; undone = false;
+		last = part; left = 5; undone = false;
 		title.textContent = `${part.name} Skipped`; undo.textContent = 'Unskip'; timer.textContent = `${left}s`;
 		notice.classList.add('is-shown');
 		clearInterval(ticking);

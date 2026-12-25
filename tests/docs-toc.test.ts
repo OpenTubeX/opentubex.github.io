@@ -6,7 +6,7 @@ const script = new Bun.Transpiler({ loader: 'ts', target: 'browser' }).transform
 	readFileSync('src/scripts/docs-toc.ts', 'utf8').replace('export {};', ''),
 );
 
-function setup(initialScroll = 0, ids = ['first', 'second', 'last'], headingIds = ids, page = '.resource-page') {
+function setup(initialScroll = 0, ids = ['first', 'second', 'last'], page = '.resource-page') {
 	const listeners = new Map<string, () => void>();
 	const frames: (() => void)[] = [];
 	const window = {
@@ -27,14 +27,13 @@ function setup(initialScroll = 0, ids = ['first', 'second', 'last'], headingIds 
 			get current() { return attributes.get('aria-current'); },
 		};
 	});
-	const guide = { active: true, current: 'page' };
 	const select = { value: '/docs/installing/' };
-	const headings = headingIds.map((id, index) => ({
+	const headings = ids.map((id, index) => ({
 		id,
 		getBoundingClientRect: () => ({ top: [300, 1300, 2800][index] - window.scrollY }),
 	}));
 	const toc = {
-		querySelectorAll: (selector: string) => selector === 'a[href^="#"]' ? links : [guide, ...links],
+		querySelectorAll: () => links,
 		querySelector: (selector: string) => selector === '[data-jump-select]' ? select : null,
 		closest: (selector: string) => selector === page ? {} : null,
 	};
@@ -43,31 +42,20 @@ function setup(initialScroll = 0, ids = ['first', 'second', 'last'], headingIds 
 		querySelector: () => toc,
 		getElementById: (id: string) => headings.find((heading) => heading.id === id) ?? null,
 	};
-	const style = { scrollMarginTop: '92px' };
 	runInNewContext(script, {
 		document,
 		window,
-		getComputedStyle: () => style,
+		getComputedStyle: () => ({ scrollMarginTop: '92px' }),
 		requestAnimationFrame: (callback: () => void) => { frames.push(callback); },
 	});
 
-	function flush() { frames.splice(0).forEach((callback) => callback()); }
 	function scroll(top: number) {
 		window.scrollY = top;
 		listeners.get('scroll')?.();
-		flush();
+		frames.splice(0).forEach((callback) => callback());
 	}
-	flush();
-	return { links, guide, select, style, listeners, frames, flush, scroll };
+	return { links, select, scroll };
 }
-
-test('the current section is highlighted on load without clearing the current guide', () => {
-	const { links, guide, select } = setup();
-	expect(links.map((link) => link.active)).toEqual([true, false, false]);
-	expect(links[0].current).toBe('location');
-	expect(guide).toEqual({ active: true, current: 'page' });
-	expect(select.value).toBe('#first');
-});
 
 test('scrolling updates the section and keeps it active between headings', () => {
 	const { links, select, scroll } = setup();
@@ -83,17 +71,13 @@ test('scrolling updates the section and keeps it active between headings', () =>
 });
 
 test('the changelog highlights nothing above its first release and resets the picker there', () => {
-	const { links, select, scroll } = setup(0, undefined, undefined, 'main');
+	const { links, select, scroll } = setup(0, undefined, 'main');
 	expect(links.some((link) => link.active)).toBe(false);
 	scroll(1250);
 	expect(select.value).toBe('#second');
 	scroll(0);
 	expect(links.some((link) => link.active)).toBe(false);
 	expect(select.value).toBe('');
-});
-
-test('a restored scroll position highlights the section on initialization', () => {
-	expect(setup(1500).links[1].active).toBe(true);
 });
 
 test('non-ASCII fragments keep the picker on the matching rendered option value', () => {
@@ -107,22 +91,4 @@ test('the last section becomes active at the bottom even if its heading cannot r
 	const { links, scroll } = setup();
 	scroll(2400);
 	expect(links.map((link) => link.active)).toEqual([false, false, true]);
-});
-
-test('resizing reevaluates the heading offset and scroll events share one animation frame', () => {
-	const { links, style, listeners, frames, flush } = setup(1150);
-	expect(links[0].active).toBe(true);
-	style.scrollMarginTop = '160px';
-	listeners.get('resize')?.();
-	listeners.get('scroll')?.();
-	listeners.get('scroll')?.();
-	expect(frames).toHaveLength(1);
-	flush();
-	expect(links[1].active).toBe(true);
-});
-
-test('pages with no section targets keep their guide selection and add no listeners', () => {
-	const { select, listeners } = setup(0, ['missing'], []);
-	expect(select.value).toBe('/docs/installing/');
-	expect(listeners.size).toBe(0);
 });

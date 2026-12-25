@@ -1,0 +1,31 @@
+---
+import '../styles/strip.css';
+---
+
+<div class="strip__signal reveal" aria-hidden="true">
+	<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+		<g fill="none" stroke="var(--on-panel)" stroke-opacity="0.35" stroke-width="1.25" stroke-linecap="round">
+			<path d="M16 75 Q60 35 104 75 T192 75 T280 75">
+				<animate
+					attributeName="d"
+					dur="6s"
+					repeatCount="indefinite"
+					values="M16 75 Q60 35 104 75 T192 75 T280 75;M16 75 Q60 50 104 75 T192 75 T280 75;M16 75 Q60 35 104 75 T192 75 T280 75"
+				></animate>
+			</path>
+			<path d="M24 58 Q70 28 116 58 T208 58" stroke-opacity="0.5" stroke="var(--accent)">
+				<animate
+					attributeName="d"
+					dur="5s"
+					repeatCount="indefinite"
+					values="M24 58 Q70 28 116 58 T208 58;M24 58 Q70 42 116 58 T208 58;M24 58 Q70 28 116 58 T208 58"
+				></animate>
+			</path>
+		</g>
+		<circle cx="104" cy="75" r="4" fill="var(--accent)"></circle>
+		<circle cx="104" cy="75" r="10" fill="none" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="1">
+			<animate attributeName="r" values="8;15;8" dur="3.5s" repeatCount="indefinite"></animate>
+			<animate attributeName="stroke-opacity" values="0.5;0;0.5" dur="3.5s" repeatCount="indefinite"></animate>
+		</circle>
+	</svg>
+</div>

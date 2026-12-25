@@ -1,7 +1,8 @@
+import { isOfflineBuild } from './github';
+
 // The badge worker in OpenTubeX/.github collects contributors from GitHub and Crowdin
 // and serves the same data it draws into the README's contributors image.
 const SOURCE = process.env.OPENTUBEX_CONTRIBUTORS_URL || 'https://opentubex-badges.withered-flower-f0f2.workers.dev/contributors.json';
-const OFFLINE_BUILD = process.env.OPENTUBEX_OFFLINE_BUILD === '1';
 export const AVATAR_HOSTS = ['avatars.githubusercontent.com', 'crowdin-static.cf-downloads.crowdin.com'];
 
 export type Contributor = {
@@ -59,18 +60,13 @@ export function parseContributors(data: unknown): ContributorGroup[] {
 	});
 }
 
-let pending: Promise<ContributorGroup[]> | null = null;
-
 // The page needs live data, so a failed request fails the build instead of
 // publishing an empty or outdated list; the deployed page stays as it was.
-export function loadContributors(): Promise<ContributorGroup[]> {
-	if (OFFLINE_BUILD) return Promise.resolve([]);
-	pending ??= (async () => {
-		const response = await fetch(SOURCE, { signal: AbortSignal.timeout(30_000) });
-		if (!response.ok) throw new Error(`Contributors request failed with status ${response.status}`);
-		return parseContributors(await response.json());
-	})();
-	return pending;
+export async function loadContributors(): Promise<ContributorGroup[]> {
+	if (isOfflineBuild()) return [];
+	const response = await fetch(SOURCE, { signal: AbortSignal.timeout(30_000) });
+	if (!response.ok) throw new Error(`Contributors request failed with status ${response.status}`);
+	return parseContributors(await response.json());
 }
 
 const plural = (count: number, one: string, other: string) => `${count.toLocaleString('en-US')} ${count === 1 ? one : other}`;

@@ -38,11 +38,13 @@ describe('getChangelogReleases', () => {
 
 	test('does not contact GitHub during offline builds', async () => {
 		process.env.OPENTUBEX_OFFLINE_BUILD = '1';
+		// Any request would fail instead of falling back.
+		process.env.CI = 'true';
 		globalThis.fetch = async () => {
 			throw new Error('unexpected network request');
 		};
 
-		const { getChangelogReleases } = await import('../src/lib/github-releases?offline');
+		const { getChangelogReleases } = await import('../src/lib/github-releases');
 		const releases = await getChangelogReleases();
 
 		expect(releases.length).toBeGreaterThan(0);

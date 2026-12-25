@@ -1,0 +1,54 @@
+/* Ways to donate. */
+/* Privacy / feature pillars */
+.pillars {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.pillar {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr auto;
+  gap: 1.25rem 1.5rem;
+  padding: 1.65rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+
+.pillar__mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pillar__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.pillar__title a {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--accent-link-underline);
+  text-underline-offset: 0.25em;
+  transition: color 0.25s var(--ease);
+}
+
+.pillar__title a:hover { color: var(--accent-deep); }
+
+.pillar__body {
+  color: var(--slate);
+  max-width: 52ch;
+  font-size: 0.97rem;
+}
+
+@media (max-width: 820px) {
+
+  .pillar {
+    grid-template-columns: 2.6rem 1fr;
+    gap: 0.4rem 1rem;
+  }
+}

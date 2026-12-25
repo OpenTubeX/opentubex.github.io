@@ -4,11 +4,7 @@ import { sanitize, defaultSchema } from 'hast-util-sanitize';
 import { toHtml } from 'hast-util-to-html';
 import remarkGithubAlerts from '../plugins/remark-github-alerts.mjs';
 import remarkGithubReferences from '../plugins/remark-github-references.mjs';
-import {
-	cacheImagesInHtml,
-	rehypeCacheChangelogImages,
-	remarkCacheChangelogImages,
-} from '../plugins/remark-cache-changelog-images.mjs';
+import { cacheImagesInHtml } from '../plugins/remark-cache-changelog-images.mjs';
 import rehypeChangelogTweaks from '../plugins/rehype-changelog-tweaks.mjs';
 
 const changelogSanitizeSchema = {
@@ -46,12 +42,8 @@ async function createProcessor() {
 			},
 			defaultColor: false,
 		},
-		remarkPlugins: [
-			remarkGithubAlerts,
-			remarkGithubReferences,
-			remarkCacheChangelogImages,
-		],
-		rehypePlugins: [rehypeCacheChangelogImages, rehypeChangelogTweaks],
+		remarkPlugins: [remarkGithubAlerts, remarkGithubReferences],
+		rehypePlugins: [rehypeChangelogTweaks],
 	});
 }
 

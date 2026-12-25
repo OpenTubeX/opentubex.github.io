@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
-import { createHash, randomUUID } from 'node:crypto';
-import { copyFile, mkdir, open, readdir, rename, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { copyFile, mkdir, readdir, rename, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { promisify } from 'node:util';
@@ -8,6 +8,7 @@ import { fromHtml } from 'hast-util-from-html';
 import { toHtml } from 'hast-util-to-html';
 import sharp from 'sharp';
 import { visit } from 'unist-util-visit';
+import { githubHeaders } from '../lib/github.ts';
 
 // Images from other hosts stay remote.
 const ALLOWED_HOSTS = new Set([
@@ -86,24 +87,13 @@ function formatDownloadError(url, error) {
 	return `Failed to download ${url}: ${message}${cause}`;
 }
 
-function requestHeaders(accept) {
-	const headers = {
-		Accept: accept,
-		'User-Agent': 'opentubex.github.io-changelog',
-	};
-	const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
-	if (token) headers.Authorization = `Bearer ${token}`;
-	return headers;
-}
-
 async function fetchAsset(url, accept) {
 	return withDownloadSlot(async () => {
 		let lastError;
 		for (let attempt = 1; attempt <= MAX_DOWNLOAD_ATTEMPTS; attempt += 1) {
-			const temporaryPath = resolve(cacheDirectory, `.download-${randomUUID()}.tmp`);
 			try {
 				const response = await fetch(url, {
-					headers: requestHeaders(accept),
+					headers: githubHeaders(accept),
 					redirect: 'follow',
 					signal: AbortSignal.timeout(30_000),
 				});
@@ -111,47 +101,57 @@ async function fetchAsset(url, accept) {
 				if (!isAllowedUrl(response.url, ALLOWED_DOWNLOAD_HOSTS)) {
 					throw new Error(`Blocked asset host after redirect: ${response.url}`);
 				}
-				const contentLength = Number(response.headers.get('content-length'));
-				if (Number.isFinite(contentLength) && contentLength > MAX_ASSET_BYTES) {
+				if (Number(response.headers.get('content-length')) > MAX_ASSET_BYTES) {
 					throw new Error(`Asset exceeds ${MAX_ASSET_BYTES} byte limit`);
 				}
-				if (!response.body) throw new Error('Asset response has no body');
-
-				const file = await open(temporaryPath, 'wx');
-				let receivedBytes = 0;
-				try {
-					for await (const chunk of response.body) {
-						receivedBytes += chunk.byteLength;
-						if (receivedBytes > MAX_ASSET_BYTES) {
-							throw new Error(`Asset exceeds ${MAX_ASSET_BYTES} byte limit`);
-						}
-						let offset = 0;
-						while (offset < chunk.byteLength) {
-							const { bytesWritten } = await file.write(
-								chunk,
-								offset,
-								chunk.byteLength - offset,
-							);
-							if (bytesWritten === 0) throw new Error('Could not write asset download');
-							offset += bytesWritten;
-						}
-					}
-				} finally {
-					await file.close();
-				}
 				return {
-					temporaryPath,
+					bytes: Buffer.from(await response.arrayBuffer()),
 					contentType: response.headers.get('content-type')?.split(';')[0]?.trim(),
 					downloadHost: new URL(response.url).hostname,
 				};
 			} catch (error) {
-				await rm(temporaryPath, { force: true });
 				lastError = error;
 				if (attempt < MAX_DOWNLOAD_ATTEMPTS) await delay(250 * 2 ** (attempt - 1));
 			}
 		}
 		throw lastError;
 	});
+}
+
+/** Share one download between all uses of a file, but let a failed one be tried again. */
+function memoized(key, job) {
+	if (!downloads.has(key)) {
+		downloads.set(key, job().catch((error) => {
+			downloads.delete(key);
+			throw error;
+		}));
+	}
+	return downloads.get(key);
+}
+
+/** Publish a file from the cache or the previous deployment under one of these names. */
+async function restore(filenames) {
+	await mkdir(cacheDirectory, { recursive: true });
+	await mkdir(publicDirectory, { recursive: true });
+	for (const directory of [cacheDirectory, previousImagesDirectory]) {
+		const files = directory ? await readdir(directory).catch((error) => {
+			if (error?.code === 'ENOENT') return [];
+			throw error;
+		}) : [];
+		const file = filenames.find((name) => files.includes(name));
+		if (!file) continue;
+		if (directory !== cacheDirectory) await copyFile(resolve(directory, file), resolve(cacheDirectory, file));
+		await copyFile(resolve(cacheDirectory, file), resolve(publicDirectory, file));
+		return file;
+	}
+}
+
+/** Write through a temporary file, so an interrupted build leaves no partial file in the cache. */
+async function store(filename, write) {
+	const path = resolve(cacheDirectory, filename);
+	await write(`${path}.tmp`);
+	await rename(`${path}.tmp`, path);
+	await copyFile(path, resolve(publicDirectory, filename));
 }
 
 /** Display size of a cached image; SVG renders are twice their display size. */
@@ -169,81 +169,28 @@ async function cachedImage(filename) {
 }
 
 async function downloadImage(url) {
-	if (!isAllowedUrl(url)) return url;
-
 	const id = cacheKey(url);
-	const existing = downloads.get(id);
-	if (existing) return existing;
+	return memoized(id, async () => {
+		const restored = await restore([`${id}${OPTIMIZED_SUFFIX}`, `${id}${SVG_SUFFIX}`]);
+		if (restored) return cachedImage(restored);
 
-	const job = (async () => {
-		await mkdir(cacheDirectory, { recursive: true });
-		await mkdir(publicDirectory, { recursive: true });
-
-		const filenames = [`${id}${OPTIMIZED_SUFFIX}`, `${id}${SVG_SUFFIX}`];
-		const cachedFiles = await readdir(cacheDirectory);
-		const cached = filenames.find((file) => cachedFiles.includes(file));
-		if (cached) {
-			const publicFiles = await readdir(publicDirectory).catch(() => []);
-			if (!publicFiles.includes(cached)) {
-				await copyFile(resolve(cacheDirectory, cached), resolve(publicDirectory, cached));
-			}
-			return cachedImage(cached);
+		const { bytes, contentType, downloadHost } = await fetchAsset(url, 'image/*');
+		const isGithubReleaseAsset =
+			downloadHost === 'release-assets.githubusercontent.com' && contentType === 'application/octet-stream';
+		if (!SUPPORTED_TYPES.has(contentType) && !isGithubReleaseAsset) {
+			throw new Error(`Unsupported image type: ${contentType ?? 'unknown'}`);
 		}
+		const { format } = await sharp(bytes, { animated: true, limitInputPixels: false }).metadata();
+		if (!SUPPORTED_FORMATS.has(format)) throw new Error(`Unsupported image format: ${format ?? 'unknown'}`);
 
-		if (previousImagesDirectory) {
-			const previousFiles = await readdir(previousImagesDirectory).catch((error) => {
-				if (error?.code === 'ENOENT') return [];
-				throw error;
-			});
-			const previous = filenames.find((file) => previousFiles.includes(file));
-			if (previous) {
-				await copyFile(resolve(previousImagesDirectory, previous), resolve(cacheDirectory, previous));
-				await copyFile(resolve(previousImagesDirectory, previous), resolve(publicDirectory, previous));
-				return cachedImage(previous);
-			}
-		}
-
-		const asset = await fetchAsset(url, 'image/*');
-		try {
-			const isGithubReleaseAsset =
-				asset.downloadHost === 'release-assets.githubusercontent.com' &&
-				asset.contentType === 'application/octet-stream';
-			if (!asset.contentType || (!SUPPORTED_TYPES.has(asset.contentType) && !isGithubReleaseAsset)) {
-				throw new Error(`Unsupported image type: ${asset.contentType ?? 'unknown'}`);
-			}
-
-			const metadata = await sharp(asset.temporaryPath, {
-				animated: true,
-				limitInputPixels: false,
-			}).metadata();
-			if (!metadata.format || !SUPPORTED_FORMATS.has(metadata.format)) {
-				throw new Error(`Unsupported image format: ${metadata.format ?? 'unknown'}`);
-			}
-			const filename = `${id}${metadata.format === 'svg' ? SVG_SUFFIX : OPTIMIZED_SUFFIX}`;
-			const cachePath = resolve(cacheDirectory, filename);
-			const temporaryPath = `${cachePath}.tmp`;
-			if (metadata.format === 'webp') {
-				await copyFile(asset.temporaryPath, temporaryPath);
-			} else if (metadata.format === 'svg') {
-				await sharp(asset.temporaryPath, { density: 144 }).webp({ lossless: true }).toFile(temporaryPath);
-			} else {
-				await sharp(asset.temporaryPath, { animated: true, autoOrient: true }).webp().toFile(temporaryPath);
-			}
-			await rename(temporaryPath, cachePath);
-			await copyFile(cachePath, resolve(publicDirectory, filename));
-			return cachedImage(filename);
-		} finally {
-			await rm(asset.temporaryPath, { force: true });
-		}
-	})();
-
-	downloads.set(id, job);
-	try {
-		return await job;
-	} catch (error) {
-		if (downloads.get(id) === job) downloads.delete(id);
-		throw error;
-	}
+		const filename = `${id}${format === 'svg' ? SVG_SUFFIX : OPTIMIZED_SUFFIX}`;
+		await store(filename, (path) => {
+			if (format === 'webp') return writeFile(path, bytes);
+			if (format === 'svg') return sharp(bytes, { density: 144 }).webp({ lossless: true }).toFile(path);
+			return sharp(bytes, { animated: true, autoOrient: true }).webp().toFile(path);
+		});
+		return cachedImage(filename);
+	});
 }
 
 /** Display size so the player reserves its space before metadata loads. */
@@ -264,64 +211,16 @@ async function cachedVideo(filename) {
 async function downloadVideo(url) {
 	if (!isAllowedUrl(url)) return null;
 	const id = cacheKey(url);
-	const key = `video:${id}`;
-	const existing = downloads.get(key);
-	if (existing) return existing;
+	return memoized(`video:${id}`, async () => {
+		const restored = await restore([...VIDEO_TYPES.values()].map((extension) => `${id}${extension}`));
+		if (restored) return cachedVideo(restored);
 
-	const job = (async () => {
-		await mkdir(cacheDirectory, { recursive: true });
-		await mkdir(publicDirectory, { recursive: true });
-		const cachedFiles = await readdir(cacheDirectory);
-		const cached = cachedFiles.find((file) =>
-			[...VIDEO_TYPES.values()].some((extension) => file === `${id}${extension}`),
-		);
-		if (cached) {
-			await copyFile(resolve(cacheDirectory, cached), resolve(publicDirectory, cached));
-			return cachedVideo(cached);
-		}
-
-		if (previousImagesDirectory) {
-			const previousFiles = await readdir(previousImagesDirectory).catch(() => []);
-			const previous = previousFiles.find((file) =>
-				[...VIDEO_TYPES.values()].some((extension) => file === `${id}${extension}`),
-			);
-			if (previous) {
-				await copyFile(resolve(previousImagesDirectory, previous), resolve(cacheDirectory, previous));
-				await copyFile(resolve(previousImagesDirectory, previous), resolve(publicDirectory, previous));
-				return cachedVideo(previous);
-			}
-		}
-
-		const asset = await fetchAsset(url, 'video/*');
-		try {
-			const extension = asset.contentType ? VIDEO_TYPES.get(asset.contentType) : undefined;
-			if (!extension) return null;
-			const filename = `${id}${extension}`;
-			await rename(asset.temporaryPath, resolve(cacheDirectory, filename));
-			await copyFile(resolve(cacheDirectory, filename), resolve(publicDirectory, filename));
-			return cachedVideo(filename);
-		} finally {
-			await rm(asset.temporaryPath, { force: true });
-		}
-	})();
-
-	downloads.set(key, job);
-	try {
-		return await job;
-	} catch (error) {
-		if (downloads.get(key) === job) downloads.delete(key);
-		throw error;
-	}
-}
-
-function collectMarkdownImages(node, images) {
-	if (node.type === 'image' && typeof node.url === 'string' && isAllowedUrl(node.url)) {
-		images.push(node);
-	}
-
-	if (Array.isArray(node.children)) {
-		for (const child of node.children) collectMarkdownImages(child, images);
-	}
+		const { bytes, contentType } = await fetchAsset(url, 'video/*');
+		const extension = VIDEO_TYPES.get(contentType);
+		if (!extension) return null;
+		await store(`${id}${extension}`, (path) => writeFile(path, bytes));
+		return cachedVideo(`${id}${extension}`);
+	});
 }
 
 async function rewriteBatch(items, getUrl, setUrl, download = downloadImage) {
@@ -339,30 +238,6 @@ async function rewriteBatch(items, getUrl, setUrl, download = downloadImage) {
 	}
 }
 
-/** Remark: cache markdown image URLs. */
-export function remarkCacheChangelogImages() {
-	return async (tree) => {
-		const images = [];
-		collectMarkdownImages(tree, images);
-		if (!images.length) return;
-		await rewriteBatch(
-			images,
-			(image) => image.url,
-			(image, asset) => {
-				image.url = asset.src;
-				image.data ??= {};
-				image.data.hProperties = {
-					...image.data.hProperties,
-					width: asset.width,
-					height: asset.height,
-					loading: 'lazy',
-					decoding: 'async',
-				};
-			},
-		);
-	};
-}
-
 function addImageProperties(properties, asset) {
 	if (properties.width == null && properties.height == null) {
 		properties.width = asset.width;
@@ -377,25 +252,21 @@ function addImageProperties(properties, asset) {
 	properties.decoding = 'async';
 }
 
-/** Rehype: cache raw HTML <img src> from release notes. */
-export function rehypeCacheChangelogImages() {
-	return async (tree) => {
-		const images = [];
-		visit(tree, 'element', (node) => {
-			const property = node.tagName === 'img' ? 'src' : node.tagName === 'source' ? 'srcSet' : null;
-			const src = property ? node.properties?.[property] : undefined;
-			if (typeof src === 'string' && isAllowedUrl(src)) images.push({ node, property });
-		});
-		if (!images.length) return;
-		await rewriteBatch(
-			images,
-			({ node, property }) => node.properties[property],
-			({ node, property }, asset) => {
-				node.properties[property] = asset.src;
-				if (node.tagName === 'img') addImageProperties(node.properties, asset);
-			},
-		);
-	};
+async function cacheImages(tree) {
+	const images = [];
+	visit(tree, 'element', (node) => {
+		const property = node.tagName === 'img' ? 'src' : node.tagName === 'source' ? 'srcSet' : null;
+		const src = property ? node.properties?.[property] : undefined;
+		if (typeof src === 'string' && isAllowedUrl(src)) images.push({ node, property });
+	});
+	await rewriteBatch(
+		images,
+		({ node, property }) => node.properties[property],
+		({ node, property }, asset) => {
+			node.properties[property] = asset.src;
+			if (node.tagName === 'img') addImageProperties(node.properties, asset);
+		},
+	);
 }
 
 function markThemePictures(tree) {
@@ -412,8 +283,6 @@ function markThemePictures(tree) {
 		}
 	});
 }
-
-export default remarkCacheChangelogImages;
 
 /**
  * Astro copies `public/` before pages render, so images downloaded during changelog
@@ -438,10 +307,10 @@ export async function copyCachedChangelogImages(distDirectory) {
 	return images.length;
 }
 
-/** Final HTML pass for raw <img> tags that never entered the hast tree. */
+/** Serve the images and videos of rendered release notes from the site. */
 export async function cacheImagesInHtml(html) {
 	const tree = fromHtml(html, { fragment: true });
-	await rehypeCacheChangelogImages()(tree);
+	await cacheImages(tree);
 	markThemePictures(tree);
 	const videos = [];
 	visit(tree, 'element', (node, index, parent) => {
