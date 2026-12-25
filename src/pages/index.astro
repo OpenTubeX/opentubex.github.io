@@ -161,7 +161,7 @@ const structuredData = {
 				main.classList.add('is-live');
 				main.classList.toggle('is-short', matchMedia(main.dataset.short).matches);
 				// Without the rest, only the version with still pictures works.
-				addEventListener('load', function () { if (!('stage' in main.dataset)) main.classList.remove('is-live'); });
+				addEventListener('load', function () { if (!('stage' in main.dataset)) main.classList.remove('is-live', 'is-short'); });
 			})();
 		</script>
 		<section class="hero" data-scene="hero" aria-labelledby="hero-title">
