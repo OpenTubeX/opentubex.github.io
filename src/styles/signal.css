@@ -2575,6 +2575,9 @@ a.version-chip:hover .version-chip__dot {
 }
 
 @media (min-width: 901px) {
+  /* Links in the index jump right to a release instead of scrolling past all the others. */
+  html:has(.section--changelog) { scroll-behavior: auto; }
+
   .section--changelog {
     --changelog-reading-width: 80ch;
 
@@ -2712,7 +2715,7 @@ a.version-chip:hover .version-chip__dot {
     transition: none;
   }
 
-  .btn--ghost::after,
+  .signal-body .btn.btn--ghost::after,
   .sig-tabs__tab,
   .nav__links a::after {
     transition: none;
