@@ -625,6 +625,9 @@ const structuredData = {
 	/* In the app's pixels, with the status bar above the picture. */
 	.pocket { position: absolute; left: 0; top: 0; width: 432px; height: 942px; padding-top: 30px; border: 10px solid var(--case); border-radius: 50px; overflow: clip; transform-origin: 0 0; background: var(--top-light); box-shadow: 0 30px 70px rgb(0 0 0 / 0.45); }
 	:global([data-theme='dark']) .pocket { background: var(--top-dark); }
+	/* Not with `opacity`, because the script sets that. */
+	:is(.back, .pocket) { transition: filter 0.3s; }
+	:is(.back, .pocket):not(.is-loaded) { filter: opacity(0); }
 	.is-live .still { display: none; }
 	.room, .pops { display: none; }
 	.is-live .room { display: block; position: absolute; inset: 0; background: #0b0909; opacity: 0; overflow: hidden; }

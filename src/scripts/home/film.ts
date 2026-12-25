@@ -517,8 +517,8 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 		fx.downloads = fades.downloads.to(!narrow && shows('downloads', 0.15));
 		onPhone = smooth(0.66, 0.94, entered('sync')) * (1 - smooth(0.02, 0.26, entered('wall')));
 		if (!onPhone) turnedOff = undefined;
-		// The film needs its light back for the way to the corner.
-		fx.off = fades.off.to((turnedOff ?? held('sync') > 0.39) && entered('wall') < 0.05);
+		// The film gets its light back for the way to the corner, unless the visitor turned it off.
+		fx.off = fades.off.to(turnedOff ?? (held('sync') > 0.39 && entered('wall') < 0.05));
 		root.classList.toggle('is-screen-off', fx.off > 0.5);
 		const label = `Turn the screen ${fx.off > 0.5 ? 'on' : 'off'}`;
 		if (refs.powerLabel.textContent !== label) refs.powerLabel.textContent = label;
@@ -826,6 +826,11 @@ export function startStage(root: HTMLElement, platform: HTMLElement) {
 	// The text may wrap differently with its real font, without making the page longer.
 	document.fonts.addEventListener('loadingdone', refresh);
 	if (document.readyState === 'complete') prepare(); else addEventListener('load', prepare);
+	// The devices around the window in the hero wait for their own pictures.
+	for (const device of [refs.back, refs.pocket]) {
+		const image = device.querySelector('img')!; const show = () => device.classList.add('is-loaded');
+		if (image.complete && image.naturalWidth) show(); else image.addEventListener('load', show, { once: true });
+	}
 	// The app comes in with its picture, not as an empty window.
 	const first = shots[narrow ? 'phone' : 'desktop'].querySelector('img')!;
 	Promise.race([first.decode().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 2500))]).then(() => root.classList.add('is-ready'));
