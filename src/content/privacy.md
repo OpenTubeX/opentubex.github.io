@@ -1,4 +1,4 @@
-Last updated: December 7, 2026
+Last updated: December 23, 2026
 
 This policy explains how the OpenTubeX website, desktop app, and mobile app handle data. It does not cover independently operated services or websites that OpenTubeX links to.
 
@@ -7,7 +7,7 @@ This policy explains how the OpenTubeX website, desktop app, and mobile app hand
 - The website has no accounts, advertising, analytics, or visitor tracking.
 - The apps keep your subscriptions, playlists, history, and settings on your device. They leave it only if you turn on sync or sign in to YouTube or Twitch. Sync is end-to-end encrypted.
 - To load videos, the app contacts YouTube, an Invidious instance, or another platform. Those services see your IP address and what you request. OpenTubeX does not make you anonymous.
-- A few requests happen by default: update checks, internet connectivity checks, Twitch live notifications, and downloads of `yt-dlp` and FFmpeg. You can [turn them off](#reduce-what-the-app-sends).
+- A few requests happen by default: update checks, internet connectivity checks, live notifications for the Twitch and Kick channels you follow, and downloads of `yt-dlp` and FFmpeg. You can [turn them off](#reduce-what-the-app-sends).
 
 ## Operator and contact
 
@@ -89,7 +89,7 @@ You choose where videos come from. Each source sees what you watch and search fo
 - **Local extractor.** YouTube/Google sees your IP address, the API requests, media and image requests, video and channel IDs, searches, and timing.
 - **Invidious.** The Invidious operator sees your IP address, what you request and search for, and timing. YouTube usually sees only the instance's IP address. If the instance has video proxying turned off, YouTube sees your IP address for video streams. Translating a comment, description, post, caption, or chat message sends its text directly to YouTube, unless **Settings → General → Language and region → Translation service** is set to **On this device**.
 - **`yt-dlp` playback and downloads.** YouTube or the site you open, its media servers, and your proxy, if you set one, see your IP address, the pages and media you request, media IDs, formats, and timing. Media servers also receive the headers and cookies needed for the stream. If you configure login cookies, they may identify your account to that site. `yt-dlp` uses the proxy you set in OpenTubeX.
-- **Other platforms.** Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion, Bilibili, media.ccc.de, and their media servers see your IP address, searches, the channels and media you request, and timing. PeerTube searches go to SepiaSearch.
+- **Other platforms.** Twitch, SoundCloud, PeerTube, Rumble, Odysee, Dailymotion, Bilibili, Kick, media.ccc.de, and their media servers see your IP address, searches, the channels and media you request, and timing. PeerTube searches go to SepiaSearch.
 - **External media links.** Opening a link from another site contacts that site and its media servers directly, even if you use Invidious for YouTube. See [external media playback](/docs/playback/#play-a-link-from-another-site).
 
 ### On by default
@@ -98,7 +98,7 @@ These requests happen unless you turn them off:
 
 - **Update checks.** GitHub sees your IP address, timing, and standard request headers. Turn them off under **Settings → General → Behavior → Check for updates**.
 - **Internet connectivity checks.** A server hosted by GrapheneOS sees your IP address, timing, and standard request headers such as the User-Agent. The app sends a `HEAD` request to `connectivitycheck.grapheneos.network/generate_204` with no cookies, referrer, or body. It checks at startup, when you return to the app, after connection changes, and while recovering from network errors, and retries failed checks while the system reports a connection. Turn them off under **Settings → Privacy → Internet connectivity checks**.
-- **Twitch live notifications.** The app checks the Twitch channels you follow every few minutes.
+- **Twitch and Kick live notifications.** The app checks the Twitch and Kick channels you follow every few minutes. Each platform sees your IP address, which of its channels you follow, and timing. Turn them off under **Settings → General → Notifications → Notify when followed Twitch and Kick channels go live**.
 - **`yt-dlp` and FFmpeg downloads** on desktop and Android. The app downloads missing tools from GitHub when needed. On Linux and macOS, FFmpeg comes from ffmpeg.martin-riedl.de. These servers see your IP address, timing, and your operating system and processor type. **Settings → Advanced → External software → Managed tool updates** controls updates. Desktop updates automatically by default, Android asks first, and you can also choose manual updates only.
 
 ### Optional features
@@ -136,7 +136,7 @@ HTTPS encrypts what you request and what you receive. Your DNS provider and netw
 
 - To keep your library on your device, leave sync off.
 - If you use sync, choose a strong privacy passphrase that you use nowhere else.
-- To avoid optional services, turn off internet connectivity checks, update checks, Twitch live notifications, SponsorBlock, DeArrow, Return YouTube Dislike, voice-over translation, and sync. Avoid the [features you use on demand](#features-you-use-on-demand).
+- To avoid optional services, turn off internet connectivity checks, update checks, Twitch and Kick live notifications, SponsorBlock, DeArrow, Return YouTube Dislike, voice-over translation, and sync. Avoid the [features you use on demand](#features-you-use-on-demand).
 - To hide your IP address from YouTube or other services, route the app through a VPN or Tor you trust, and check that the app uses it.
 
 ## Your rights and policy changes
