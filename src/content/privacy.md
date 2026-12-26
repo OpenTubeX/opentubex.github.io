@@ -1,11 +1,11 @@
-Last updated: December 7, 2026
+Last updated: December 23, 2026
 
 This policy explains how the OpenTubeX website, desktop app, and mobile app handle data. It does not cover independently operated services or websites that OpenTubeX links to.
 
 ## Summary
 
 - The website has no accounts, advertising, analytics, or visitor tracking.
-- The apps keep your subscriptions, playlists, history, and settings on your device. They leave it only if you turn on sync or sign in to YouTube or Twitch. Sync is end-to-end encrypted.
+- The apps keep your subscriptions, playlists, history, and settings on your device. They leave it only if you turn on sync or sign in to YouTube, Twitch, or Odysee. Sync is end-to-end encrypted.
 - To load videos, the app contacts YouTube, an Invidious instance, or another platform. Those services see your IP address and what you request. OpenTubeX does not make you anonymous.
 - A few requests happen by default: update checks, internet connectivity checks, Twitch live notifications, and downloads of `yt-dlp` and FFmpeg. You can [turn them off](#reduce-what-the-app-sends).
 
@@ -108,6 +108,7 @@ These features contact a service only after you turn them on:
 - **YouTube account sign-in.** Requests made with your account identify you to YouTube/Google. Depending on your options, they include subscription and playlist sync, ratings, comments, recommendations, and watch history reports. Reply notifications are on by default after you sign in.
 - **Twitch sign-in.** Requests made with your account identify you to Twitch. Depending on your options, they include chat messages, channel point redemptions, following and unfollowing channels, and, while you watch a livestream, a report every minute that you are watching, which earns channel points. Incognito tabs don't report what you watch.
 - **Twitch chat emotes.** BetterTTV, FrankerFaceZ, and 7TV each see your IP address, timing, and the ID of the Twitch channel whose chat you open. Each source stays off until you turn it on in the chat settings.
+- **Odysee sign-in.** Requests made with your account identify you to Odysee. The app uses your email address and the channels you follow there, and does not change your Odysee account. Odysee sends the follows together with your Odysee settings and playlists, which the app ignores. It checks for new and removed follows when you sign in, when it starts, when your subscriptions refresh, and when you select **Sync now**. Odysee has no limited sign-in for other apps, so the sign-in saved on your device could give access to your whole Odysee account, including its wallet.
 - **SponsorBlock.** The SponsorBlock server sees your IP address, timing, the categories you request, and a short prefix of a hash of the video ID. Looking up your contribution stats reveals a stable hash of your SponsorBlock user ID. Submitting segments or voting reveals the video ID, the segment data, and your SponsorBlock user ID. Submissions also include the video length and OpenTubeX version. Removing SponsorBlock segments from a download makes `yt-dlp` look them up on its default server, sponsor.ajay.app, with a hash prefix of the video ID.
 - **DeArrow.** The DeArrow and thumbnail servers see your IP address and timing. Title and thumbnail lookups send a hash prefix of the video ID. Generated thumbnails send the full video ID and a timestamp.
 - **Return YouTube Dislike.** The server sees your IP address, video IDs, and timing.

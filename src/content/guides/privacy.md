@@ -41,7 +41,7 @@ For storage and cache cleanup, see [Data and storage](/docs/storage/). Avoid cle
 - With Invidious or a Yattee server, relevant requests go to the chosen instance; video proxying and fallback affect which other connections occur.
 - SponsorBlock, DeArrow, and other add-ons contact their respective services when used.
 - Sync is end-to-end encrypted. The app encrypts the selected data on your device before uploading it. See [Sync between devices](/docs/sync/) for setup and category selection.
-- Signing in to a YouTube or Twitch account under **Settings → Accounts & sync** links your activity to that account. Options such as adding watched videos to YouTube history, showing the likes and dislikes you made in other YouTube apps, and earning Twitch channel points report what you watch; they are off by default.
+- Signing in to a YouTube, Twitch, or Odysee account under **Settings → Accounts & sync** links your activity to that account. Options such as adding watched videos to YouTube history, showing the likes and dislikes you made in other YouTube apps, and earning Twitch channel points report what you watch; they are off by default.
 - **Internet connectivity checks** sends small requests to a GrapheneOS-hosted service to check internet access. Review its toggle in Privacy settings.
 
 A receiving service can observe your IP address and request details unless the relevant connection is routed through an intermediary. Profiles are not separate security identities: a separate profile keeps its own history and library, but anyone using the app can switch to it. See [Choose a content provider](/docs/providers/) for the provider settings, and the [list of services the app contacts](/privacy/#services-the-app-contacts) for service-specific details.
