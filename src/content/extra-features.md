@@ -12,10 +12,10 @@ summary: Control how videos, audio and captions play.
 
 ### Per-channel playback settings
 
-<!-- summary: Remember speed, quality, captions and volume for each channel. -->
+<!-- summary: Remember speed, quality, captions, volume and volume boost for each channel. -->
 
-Manage and automatically apply playback speed, video quality, subtitles, and
-volume for individual channels, including channels on Twitch, SoundCloud,
+Manage and automatically apply playback speed, video quality, subtitles,
+volume, and volume boost for individual channels, including channels on Twitch, SoundCloud,
 PeerTube, Rumble and Odysee. Playback speeds can be saved automatically when
 you change them through the player options, or you can leave automatic saving
 off and use the dedicated button below the player to save the current speed for
@@ -324,7 +324,7 @@ platforms: Desktop, Android, Web
 Make quiet videos louder with up to 200% volume. Turn on **Volume Boost** under
 Player controls in Player settings, then pick a level from the player menu
 with its slider or presets. The boost applies to the current tab and resets in
-new tabs.
+new tabs, unless you save it per channel.
 
 On desktop and Android, **Normalize loudness** turns down videos loaded with
 the Local API that are louder than most, so the volume doesn't jump between
