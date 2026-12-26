@@ -1,4 +1,4 @@
-Last updated: December 7, 2026
+Last updated: December 23, 2026
 
 This policy explains how the OpenTubeX website, desktop app, and mobile app handle data. It does not cover independently operated services or websites that OpenTubeX links to.
 
@@ -107,7 +107,7 @@ These features contact a service only after you turn them on:
 
 - **YouTube account sign-in.** Requests made with your account identify you to YouTube/Google. Depending on your options, they include subscription and playlist sync, ratings, comments, recommendations, and watch history reports. Reply notifications are on by default after you sign in.
 - **Twitch sign-in.** Requests made with your account identify you to Twitch. Depending on your options, they include chat messages, channel point redemptions, following and unfollowing channels, and, while you watch a livestream, a report every minute that you are watching, which earns channel points. Incognito tabs don't report what you watch.
-- **Twitch chat emotes.** BetterTTV, FrankerFaceZ, and 7TV each see your IP address, timing, and the ID of the Twitch channel whose chat you open. Each source stays off until you turn it on in the chat settings.
+- **Twitch chat emotes.** BetterTTV, FrankerFaceZ, and 7TV each see your IP address, timing, and the ID of the Twitch channel whose chat you open, or whose VOD you download with its chat. Each source stays off until you turn it on in the chat settings.
 - **SponsorBlock.** The SponsorBlock server sees your IP address, timing, the categories you request, and a short prefix of a hash of the video ID. Looking up your contribution stats reveals a stable hash of your SponsorBlock user ID. Submitting segments or voting reveals the video ID, the segment data, and your SponsorBlock user ID. Submissions also include the video length and OpenTubeX version. Removing SponsorBlock segments from a download makes `yt-dlp` look them up on its default server, sponsor.ajay.app, with a hash prefix of the video ID.
 - **DeArrow.** The DeArrow and thumbnail servers see your IP address and timing. Title and thumbnail lookups send a hash prefix of the video ID. Generated thumbnails send the full video ID and a timestamp.
 - **Return YouTube Dislike.** The server sees your IP address, video IDs, and timing.
