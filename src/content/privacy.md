@@ -1,4 +1,4 @@
-Last updated: December 7, 2026
+Last updated: December 26, 2026
 
 This policy explains how the OpenTubeX website, desktop app, and mobile app handle data. It does not cover independently operated services or websites that OpenTubeX links to.
 
@@ -33,7 +33,7 @@ The website saves your theme choice (light, dark, or automatic) and the tabs you
 
 ### Web app
 
-The [web demo](/demo/) and `opentubex.org/app/` run OpenTubeX in your browser. The web app stores your subscriptions, playlists, history, and settings in your browser's storage for opentubex.org. It sends them elsewhere only if you turn on sync. Clearing this site's data in your browser deletes them from this device.
+The [web demo](/demo/), `opentubex.org/app/`, and the nightly version at `nightly.opentubex.org/app/` run OpenTubeX in your browser. The web app stores your subscriptions, playlists, history, and settings in your browser's storage for the site you open it on, so the nightly version has its own library. It sends them elsewhere only if you turn on sync. Clearing this site's data in your browser deletes them from this device.
 
 The web app contacts these services:
 
