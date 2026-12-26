@@ -226,22 +226,8 @@ sudo pacman -Syu opentubex`;
 					<div class="chooser">
 						<SignalTabs id="stable-platform" syncKey="download-platform" tabs={platformTabs}>
 							<div slot="windows" class="choice" id="download-windows">
-								<aside class="caution reveal" role="note">
-									<p class="caution__title">
-										<Icon name="lucide:shield-alert" aria-hidden="true" />
-										Official downloads only
-									</p>
-									<p>
-										Only download OpenTubeX from the official sources listed here. Third-party download sites repackage our builds
-										and often host outdated versions. One of them, YasDL, is on{' '}
-										<a href="https://fmhy.net/unsafe" rel="noopener noreferrer">FMHY's unsafe sites list</a> for uploading software
-										with malware. To check a file from GitHub Releases, compare its SHA-256 checksum with the digest GitHub shows next
-										to it on the release page.
-									</p>
-								</aside>
-
 								<p class="choice__requires">Windows 10 or later</p>
-								<p class="choice__lead">Not sure? Most PCs need the first download. Choose ARM only for Snapdragon and other Windows on ARM devices.</p>
+								<p class="choice__lead">Choose ARM only for Snapdragon and other Windows on ARM devices.</p>
 								<DownloadLinks links={recommended('Windows')} label="Windows downloads" />
 								<h3 class="choice__title" id="install-winget">Or install with winget</h3>
 								<p class="pkg__body">
@@ -453,7 +439,7 @@ sudo pacman -Syu opentubex`;
 									</div>
 									<div slot="portable" id="download-portable">
 										<p class="pkg__body">
-											These builds run without installation but do not update automatically. Most PCs use x64.
+											These builds run without installation but do not update automatically.
 										</p>
 										<DownloadLinks links={links('AppImage')} label="AppImage downloads" />
 										<MoreDownloads links={links('Other Linux Distributions')} label="Portable Linux archives" summary="Portable archives" />

@@ -973,14 +973,12 @@ a.version-chip:hover .version-chip__dot {
 }
 
 .section__intro a,
-.pillar__body a,
-.caution a {
+.pillar__body a {
   font-weight: 500;
 }
 
 .section__intro a:hover,
-.pillar__body a:hover,
-.caution a:hover {
+.pillar__body a:hover {
   text-decoration-color: var(--accent);
 }
 
