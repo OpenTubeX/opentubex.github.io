@@ -1045,8 +1045,8 @@ available after a restart and offline; clear them in Storage settings.
 
 In the desktop and mobile apps, turn off **Enable tabs** in the Tabs tab of
 General settings to keep a single page: the tab bar hides, and links open in
-the current page. The other tabs come back when you turn tabs on again. The
-mobile apps keep them only until they restart.
+the current page. The other tabs come back when you turn tabs on again. They
+also survive a restart, unless you set the app to start with an empty session.
 
 The [client comparison](/compare/) shows how other clients keep videos open.
 
