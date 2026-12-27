@@ -470,8 +470,8 @@ close the video, then hold the unlock button to use them again.
 <!-- summary: Zoom into, rotate or mirror the picture. -->
 
 Zoom into videos from the player menu with a slider or presets. Press
-<kbd>Z</kbd> to zoom in, <kbd>Shift</kbd> + <kbd>Z</kbd> to zoom out, or hold
-<kbd>Shift</kbd> and drag to pan the visible area.
+<kbd>Z</kbd> to zoom in, <kbd>Shift</kbd> + <kbd>Z</kbd> to zoom out, or pinch
+on a touchscreen. Drag with the mouse or two fingers to pan the visible area.
 
 Turn on **Rotate Video** and **Mirror video** under Player controls in Player
 settings to add them to the player menu. Rotate videos recorded sideways or
