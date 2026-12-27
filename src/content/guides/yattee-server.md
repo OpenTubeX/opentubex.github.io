@@ -44,7 +44,7 @@ Start it with `docker compose up -d`.
 
 `ADMIN_USERNAME` and `ADMIN_PASSWORD` create an admin account when the server starts. Once an account exists, the server asks for a username and password on every request. You can add accounts for other people in the admin panel.
 
-`CORS_ORIGINS` lets the Android and iOS apps load video streams from the server. The desktop app does not need it. To use the server from the [web demo](/demo/), add `https://opentubex.org` to the list.
+`CORS_ORIGINS` lets the Android and iOS apps load video streams from the server. The desktop app does not need it. To use the server from the [web demo](/demo/), add `https://opentubex.org` to the list, or `https://nightly.opentubex.org` for the nightly version.
 
 To check that the server runs, open `http://localhost:8085/admin` in a browser on the server computer and sign in. From other devices, use the HTTPS address from the next section, so that the password is not sent unencrypted. The [yattee-server configuration reference](https://github.com/yattee/yattee-server/blob/main/docs/configuration.md) lists the other options.
 
@@ -84,7 +84,7 @@ If the reverse proxy runs on the same computer, change the port mapping to `"127
 
 The **Preferred API backend** choice, server URL, username, password, and proxy setting stay on the device. OpenTubeX does not export or sync them, so set them up again on each device.
 
-If the connection test fails, it names the problem, such as a wrong password or, on Android and iOS, a missing `CORS_ORIGINS` entry. Correct it and test again.
+If the connection test fails, it names the problem, such as a wrong password or, in the mobile and web apps, a missing `CORS_ORIGINS` entry. Correct it and test again.
 
 ## Proxy videos through the server
 
