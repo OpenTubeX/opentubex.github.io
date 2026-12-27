@@ -340,12 +340,13 @@ applies to the current tab. These options are not available on iOS.
 <!-- summary: Jump back to where you were after a mistaken seek. -->
 
 Turn on **Remember where you skipped from** in Player settings to get back
-to where you were after a mistaken seek. The player menu lists the positions
-you jumped away from with their chapter and how long ago you left them, and
+to where you were after a mistaken seek. The player menu lists the places you
+left with a frame, their chapter and how long ago you left them. It skips
+places you left within 5 seconds, except for the latest one.
 <kbd>Ctrl</kbd> + <kbd>Z</kbd> and <kbd>Ctrl</kbd> + <kbd>Shift</kbd> +
-<kbd>Z</kbd> step back and forward through them.
+<kbd>Z</kbd> step back and forward through all of them.
 
-<img width="400" height="209" style="max-width: min(100%, 400px); height: auto;" loading="lazy" decoding="async" src="/features/images/seek-history.webp" alt="Seek history menu listing earlier positions with their chapter names and how long ago each was left">
+<img width="400" height="317" style="max-width: min(100%, 400px); height: auto;" loading="lazy" decoding="async" src="/features/images/seek-history.webp" alt="Seek history menu listing earlier positions with a frame, their chapter names and how long ago each was left">
 
 ### Timestamp notes
 
