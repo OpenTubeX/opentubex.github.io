@@ -116,7 +116,7 @@ export const groups: { name: string; rows: Row[] }[] = [
 				{ status: 'yes', note: 'Official apps for Android TV, Google TV, Apple TV, many smart TVs, and game consoles.', source: 'https://support.google.com/youtube/answer/7582560?hl=en' },
 			] },
 			{ name: 'Native mobile interface', icon: 'lucide:smartphone', cells: [
-				{ status: 'no', label: 'Web-based', note: 'The Android and iOS apps use Capacitor to show a web interface, with native integrations.', source: 'https://github.com/OpenTubeX/OpenTubeX/blob/v0.38.6-beta/package.json' },
+				{ status: 'partial', label: 'Android alpha', note: 'A native Android interface is available to test as a separate alpha app. The regular Android app and the iOS app use Capacitor to show a web interface, with native integrations.', source: 'https://github.com/OpenTubeX/OpenTubeX/discussions/4954' },
 				{ status: 'no', label: 'Web-based fork', note: 'The unofficial FreeTubeAndroid port shows FreeTube\'s web interface in an Android WebView.', source: 'https://github.com/MarmadileManteater/FreeTubeAndroid/tree/0.26.0.1/android/app/src/main/java/io/freetubeapp/freetube' },
 				{ status: 'yes', note: 'Native Android interface.', source: 'https://github.com/futo-org/grayjay-android/tree/421' },
 				{ status: 'yes', note: 'Built with Android UI components.', source: 'https://github.com/TeamNewPipe/NewPipe/tree/v0.29.3' },
