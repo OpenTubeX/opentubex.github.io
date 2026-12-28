@@ -58,7 +58,7 @@ Removing a channel from **All Channels** removes it from the other profiles too,
 
 ## Use subscription groups
 
-Groups, such as Music or Gaming, filter the channels of the current profile. Every profile shows the same groups, each with only that profile's channels. A channel can be in several groups.
+Groups, such as Music or Gaming, filter the channels you follow. They can mix YouTube channels with channels on other platforms and RSS feeds, and a channel can be in several groups. Every profile shows the same groups, each with only that profile's YouTube channels. What you follow on other platforms and your RSS feeds are the same in every profile, so they show in all of them.
 
 1. Open **Channels** and select **New Group**.
 2. Enter a **Group Name**, choose its channels, and select **Create**.
