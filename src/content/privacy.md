@@ -1,4 +1,4 @@
-Last updated: December 27, 2026
+Last updated: December 29, 2026
 
 This policy explains how the OpenTubeX website, desktop app, and mobile app handle data. It does not cover independently operated services or websites that OpenTubeX links to.
 
