@@ -1,0 +1,1 @@
+"use strict";(self.rspackChunkopentubex=self.rspackChunkopentubex||[]).push([[4233],{28192(e,t,r){var n=r(11625),l=r(87445),u=r(97455);r.d(t,{},{getExternalUrlRoute:function(e,t){let r=n.findPlatformChannel(e);if(r&&!t.includes(r.platform))return l.S(r.platform,r.id);let a=u.G(e);return{path:"/external-media",query:a?{url:a.url,timestamp:String(a.seconds)}:{url:e}}}})}}]);
