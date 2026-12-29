@@ -1,4 +1,4 @@
-Last updated: December 26, 2026
+Last updated: December 29, 2026
 
 This policy explains how the OpenTubeX website, desktop app, and mobile app handle data. It does not cover independently operated services or websites that OpenTubeX links to.
 
@@ -74,7 +74,7 @@ Sync is end-to-end encrypted. The app encrypts your data on your device before u
 Sync also uploads two kinds of encrypted records:
 
 - **An activity log.** It lists changed setting keys and simple setting values, and short details about changes to subscriptions, playlists, profiles, saved playlists, channel preferences, caption appearance, and custom themes. It leaves out watch history, frequent playback changes, full object values, and item names or text settings longer than 128 bytes.
-- **Requests to other devices.** Opening a video on another device sends its video ID, title, and playback position.
+- **Requests to other devices.** Opening a video on another device sends its video ID, title, and playback position. Videos from platforms other than YouTube send their web address instead of a video ID.
 
 The OpenTubeX sync server keeps up to 100 batches of activity per account for 30 days and up to 100 pending device requests per account for 24 hours. It deletes a device request once the receiving device confirms it, and usually removes expired records within an hour.
 
