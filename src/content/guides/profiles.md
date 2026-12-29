@@ -34,7 +34,7 @@ An empty profile has no channels to show. Unless a profile keeps its data or set
 
 When you create a profile, you can choose what it keeps to itself:
 
-- **Keep data separate** gives the profile its own subscriptions, watch history, playlists, search history, watch statistics, and queue. Your other profiles don't see them, and this profile doesn't see theirs. You can't change this after creating the profile.
+- **Keep data separate** gives the profile its own YouTube subscriptions, watch history, playlists, search history, watch statistics, and queue. Your other profiles don't see them, and this profile doesn't see theirs. You can't change this after creating the profile. Channels you follow on other platforms and RSS feeds stay the same in every profile.
 - **Keep settings separate** gives the profile its own settings, which start out the same as your shared settings. While the profile is active, changes in Settings only apply to it. For example, a car profile can hide comments and live chat while still using your subscriptions and history. Settings of this device, such as sync, proxy, backups, and download folders, stay shared.
 
 You can turn **Keep settings separate** on or off later by editing the profile. Turning it off deletes the settings you changed for that profile. In Settings, a profile icon marks each setting that the active profile changed; select it to use the shared value again. **All Channels** always uses the shared data and settings.
@@ -54,11 +54,13 @@ To organize channels you already follow:
 
 Switch to a profile and use **Unsubscribe** on a channel to remove it from that profile. The profile manager also offers bulk selection for managing channels.
 
-Removing a channel from **All Channels** removes it from the other profiles too, except profiles that keep their data separate. If you only want it out of one profile, edit that profile instead. Export your subscriptions before reorganizing a large library.
+Removing a channel from **All Channels** removes it from the other profiles too, except profiles that keep their data separate. If you only want it out of one profile, edit that profile instead. This applies to YouTube channels. Unfollowing a channel on another platform or an RSS feed removes it from every profile.
+
+Export your subscriptions before reorganizing a large library.
 
 ## Use subscription groups
 
-Groups, such as Music or Gaming, filter the channels of the current profile. Every profile shows the same groups, each with only that profile's channels. A channel can be in several groups.
+Groups, such as Music or Gaming, filter the channels you follow. They can mix YouTube channels with channels on other platforms and RSS feeds, and a channel can be in several groups. Every profile shows the same groups, each with only that profile's YouTube channels. What you follow on other platforms and your RSS feeds are the same in every profile, so they show in all of them.
 
 1. Open **Channels** and select **New Group**.
 2. Enter a **Group Name**, choose its channels, and select **Create**.

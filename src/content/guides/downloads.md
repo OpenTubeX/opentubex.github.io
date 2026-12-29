@@ -10,14 +10,14 @@ The [client comparison](/compare/) shows how OpenTubeX's downloads compare with 
 ## Set up downloads
 
 1. Open **Settings → Downloads** and turn on **Enable downloads** if needed.
-2. Choose a **Download folder** you can write to and that has enough free space. On desktop, including the Flatpak, leaving it blank saves to your system's Downloads folder. The mobile apps need a folder before they can download.
+2. Choose a **Download folder** you can write to and that has enough free space. On desktop, including the Flatpak, leaving it blank saves to your system's Downloads folder. On iPhone and iPad, leaving it blank saves to the **OpenTubeX** folder in the Files app. Deleting OpenTubeX also deletes that folder. The Android app needs a folder before it can download.
 3. On desktop, allow time for any required managed tools to download. OpenTubeX uses yt-dlp and FFmpeg for download tasks; tool options depend on your platform.
 
 ![Downloads settings showing Enable downloads, Download folder, concurrent downloads, and bandwidth limit.](/docs-images/download-settings-dark.webp "1232x820")
 
 *Select the folder icon in Download folder to choose where files are saved.*
 
-The mobile apps use their own storage pickers and download implementations. Grant access to your chosen folder when prompted; desktop executable paths and the choice of system-installed tools do not apply there.
+The mobile apps use their own storage pickers and download implementations. If you choose a folder, grant access to it when prompted; desktop executable paths and the choice of system-installed tools do not apply there.
 
 ## Download a video or audio
 
