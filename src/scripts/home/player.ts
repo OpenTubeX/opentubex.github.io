@@ -11,7 +11,7 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 
 	/* Play and pause */
 	const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
-	const state = { playing: !saveData, visible: true, closed: false, zoom: 1, noticed: false };
+	const state = { playing: !saveData, visible: true, closed: false, zoom: 1, ambient: false };
 	/** Picked in the menu. */
 	let quality = 'Auto';
 	/** AV1 is much smaller. This film is small enough to decode it without special hardware. */
@@ -89,7 +89,7 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 		showProgress(at);
 		if (target !== undefined) { queued = at; return; }
 		target = at;
-		const go = () => { video.currentTime = at; overdue = setTimeout(arrive, 700); };
+		const go = () => { video.currentTime = at; overdue = window.setTimeout(arrive, 700); };
 		// Right away if possible, so nothing reads the old position in between.
 		if (video.src) go(); else load().then(go);
 	}
@@ -136,14 +136,14 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 	let guarding = false; let last: Part | undefined; let left = 0; let ticking = 0;
 	/** A part that was brought back, until the film leaves it. */
 	let allowed: Part | undefined; let undone = false;
-	function hideNotice() { clearInterval(ticking); state.noticed = false; notice.classList.remove('is-shown'); changed(); }
+	function hideNotice() { clearInterval(ticking); notice.classList.remove('is-shown'); changed(); }
 	function showNotice(part: Part) {
-		last = part; left = 5; state.noticed = true; undone = false;
+		last = part; left = 5; undone = false;
 		title.textContent = `${part.name} Skipped`; undo.textContent = 'Unskip'; timer.textContent = `${left}s`;
 		notice.classList.add('is-shown');
 		clearInterval(ticking);
 		// Like in the app, it waits while the pointer or the focus is on it.
-		ticking = setInterval(() => {
+		ticking = window.setInterval(() => {
 			if (notice.matches(':has(:focus-visible)') || (matchMedia('(hover: hover)').matches && notice.matches(':hover'))) return;
 			timer.textContent = `${--left}s`;
 			if (left <= 0) hideNotice();
@@ -216,6 +216,11 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 		tiles[name].classList.toggle('is-active', active);
 		if (label) tiles[name].querySelector('b')!.textContent = label;
 	}
+	/** A tile that turns something on and off. */
+	function setToggle(name: string, on: boolean) {
+		setTile(name, on ? 'On' : 'Off', on);
+		tiles[name].ariaPressed = String(on);
+	}
 	/** A view with a slider, buttons for its steps, and presets, which lead back to the menu. `late` waits for the end of a drag. */
 	function createLevel(name: string, show: (value: number) => string, pick: (value: number) => void, late = false) {
 		const slider = views[name].querySelector('input')!; const text = views[name].querySelector('[data-level-text]')!;
@@ -280,7 +285,7 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 			if (rest > 0) setTile('sleep', `${clock(Math.ceil(rest / 1000))} remaining`, true); else { setSleep(); setPlaying(false); }
 		};
 		count();
-		sleeping = setInterval(count, 1000);
+		sleeping = window.setInterval(count, 1000);
 	}
 	untilEnd.addEventListener('click', (event) => { setSleep('end'); back(event); });
 	cancel.addEventListener('click', (event) => { setSleep(); back(event); });
@@ -289,8 +294,12 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 	video.addEventListener('ended', finish);
 	tiles.loop.addEventListener('click', () => {
 		loop = !loop; video.loop = loop && sleep !== 'end';
-		setTile('loop', loop ? 'On' : 'Off', loop);
-		tiles.loop.ariaPressed = String(loop);
+		setToggle('loop', loop);
+	});
+	tiles.ambient.addEventListener('click', () => {
+		state.ambient = !state.ambient;
+		setToggle('ambient', state.ambient);
+		changed();
 	});
 
 	for (const name of ['audio', 'captions', 'resolution']) {
@@ -380,15 +389,16 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 
 	return {
 		video, state, sync, toggle, setPlaying, setSpeed, seek, showView,
-		close(closed: boolean) { state.closed = closed; sync(); changed(); },
-		/** Turns SponsorBlock on for its scene, and starts the film shortly before the first part. */
+		close(closed: boolean) { state.closed = closed; root.classList.toggle('is-closed', closed); sync(); changed(); },
+		/** Turns SponsorBlock on for its scene, together with the colors on the seek bar, and starts the film shortly before the first part. */
 		guard(on: boolean) {
 			if (on === guarding) return;
 			guarding = on;
+			root.classList.toggle('is-guarding', on);
 			if (!on) { hideNotice(); allowed = undefined; return; }
 			const first = parts.find((part) => part.on);
-			// Not worth a download for visitors who save data.
-			if (first && video.src && !(position() > first.from - 3 && position() < first.from)) seek(Math.max(0, first.from - 2.5));
+			// Not worth a download for visitors who save data. Otherwise, the film may only be about to load.
+			if (first && (video.src || state.playing) && !(position() > first.from - 3 && position() < first.from)) seek(Math.max(0, first.from - 2.5));
 		},
 	};
 }

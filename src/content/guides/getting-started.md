@@ -42,11 +42,7 @@ To filter a feed without switching profiles, create a **subscription group** wit
 4. On a video, use **Add to Playlist** and choose the playlist. On desktop, video cards also expose actions on hover; use the video's menu when an action is not visible.
 5. Return to **Playlists** and open your playlist to watch its videos.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/create-playlist-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/create-playlist-light.webp" type="image/webp" />
-  <img src="/docs-images/create-playlist-light.webp" alt="New Playlist Name dialog with an example name and Create and Cancel buttons." width="632" height="229" loading="lazy" decoding="async" />
-</picture>
+![New Playlist Name dialog with an example name and Create and Cancel buttons.](/docs-images/create-playlist-dark.webp "632x229")
 
 *Give the playlist a name, then select Create. This example uses “Watch this weekend”.*
 
@@ -57,11 +53,7 @@ Local playlists are stored by OpenTubeX. They are separate from public YouTube p
 1. Select the gear beside your profile icon at the top right. In the web version, select your profile icon to open quick settings, then choose **All settings**.
 2. Select a category or use settings search to find an option by name.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/settings-button-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/settings-button-light.webp" type="image/webp" />
-  <img src="/docs-images/settings-button-light.webp" alt="OpenTubeX header with the notification bell, the Settings gear, and the profile icon." width="150" height="60" loading="lazy" decoding="async" />
-</picture>
+![OpenTubeX header with the notification bell, the Settings gear, and the profile icon.](/docs-images/settings-button-dark.webp "150x60")
 
 *Select the gear between the notification bell and your profile icon to open Settings.*
 

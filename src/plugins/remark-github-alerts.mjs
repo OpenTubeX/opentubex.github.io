@@ -4,50 +4,16 @@
  */
 export default function remarkGithubAlerts() {
 	return (tree) => {
-		const children = tree.children;
-		if (!Array.isArray(children)) return;
-
-		for (let index = 0; index < children.length; index++) {
-			const node = children[index];
-			if (node.type !== 'blockquote' || !Array.isArray(node.children) || node.children.length === 0) {
-				continue;
-			}
-
-			const first = node.children[0];
-			if (first?.type !== 'paragraph' || !Array.isArray(first.children) || first.children.length === 0) {
-				continue;
-			}
-
-			const firstChild = first.children[0];
-			if (firstChild?.type !== 'text' || typeof firstChild.value !== 'string') continue;
-
-			const match = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*([^\n]*)(?:\n|$)/i.exec(firstChild.value);
+		for (const node of tree.children) {
+			const paragraph = node.type === 'blockquote' ? node.children[0] : undefined;
+			const text = paragraph?.type === 'paragraph' ? paragraph.children[0] : undefined;
+			const match = text?.type === 'text' && /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*([^\n]*)(?:\n|$)/i.exec(text.value);
 			if (!match) continue;
 
-			const alertType = match[1].toLowerCase();
-			const remainder = match[2] ?? '';
-			firstChild.value = firstChild.value.slice(match[0].length);
-
-			if (!firstChild.value && remainder) {
-				firstChild.value = remainder;
-			} else if (remainder && firstChild.value) {
-				firstChild.value = `${remainder}\n${firstChild.value}`;
-			}
-
-			if (!firstChild.value.trim()) {
-				first.children.shift();
-			}
-
-			if (first.children.length === 0) {
-				node.children.shift();
-			}
-
-			node.data ??= {};
-			node.data.hName = 'blockquote';
-			node.data.hProperties = {
-				...(node.data.hProperties ?? {}),
-				'data-alert': alertType,
-			};
+			text.value = [match[2], text.value.slice(match[0].length)].filter(Boolean).join('\n');
+			if (!text.value.trim()) paragraph.children.shift();
+			if (!paragraph.children.length) node.children.shift();
+			node.data = { hProperties: { 'data-alert': match[1].toLowerCase() } };
 		}
 	};
 }

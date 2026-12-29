@@ -79,10 +79,5 @@ export default {
 		codeFontSize: '0.85rem',
 		codeLineHeight: '1.55',
 		uiFontFamily: 'var(--font-body)',
-		textMarkers: {
-			lineDiffIndicatorMarginLeft: '0.25rem',
-			defaultChroma: '45',
-			backgroundOpacity: '60%',
-		},
 	},
 };

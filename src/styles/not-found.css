@@ -161,7 +161,6 @@
   display: grid;
   gap: 0.35rem;
   margin-inline: -0.4rem;
-  list-style: none;
 }
 
 .signal-body .not-found__next a {
