@@ -3,18 +3,7 @@ import { findAndReplace } from 'mdast-util-find-and-replace';
 const REPO = 'OpenTubeX/OpenTubeX';
 const ISSUE_OR_PR = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/(?:issues|pull)\/(\d+)\/?(?:[?#].*)?$/i;
 
-/**
- * @param {{ refTypes?: Map<number, 'issue' | 'pull'> }} [options]
- */
-export default function remarkGithubReferences(options = {}) {
-	const refTypes = options.refTypes ?? new Map();
-
-	const hrefFor = (number) => {
-		const kind = refTypes.get(Number(number)) ?? 'issue';
-		const path = kind === 'pull' ? 'pull' : 'issues';
-		return `https://github.com/${REPO}/${path}/${number}`;
-	};
-
+export default function remarkGithubReferences() {
 	return (tree) => {
 		findAndReplace(
 			tree,
@@ -23,7 +12,8 @@ export default function remarkGithubReferences(options = {}) {
 					/(?<=^|[^\w/])#(\d+)\b/g,
 					(value, issueNumber) => ({
 						type: 'link',
-						url: hrefFor(issueNumber),
+						// GitHub redirects to the pull request if the number belongs to one.
+						url: `https://github.com/${REPO}/issues/${issueNumber}`,
 						children: [{ type: 'text', value }],
 					}),
 				],
@@ -44,11 +34,11 @@ export default function remarkGithubReferences(options = {}) {
 			{ ignore: ['link', 'linkReference'] },
 		);
 
-		normalizeGithubLinks(tree, hrefFor);
+		normalizeGithubLinks(tree);
 	};
 }
 
-function normalizeGithubLinks(node, hrefFor) {
+function normalizeGithubLinks(node) {
 	if (node.type === 'link' && typeof node.url === 'string') {
 		const match = ISSUE_OR_PR.exec(node.url);
 		if (match) {
@@ -57,7 +47,6 @@ function normalizeGithubLinks(node, hrefFor) {
 			let label = `${owner}/${repository}#${number}`;
 			if (full === REPO.toLowerCase()) {
 				label = `#${number}`;
-				node.url = hrefFor(number);
 			} else if (full === 'freetubeapp/freetube') {
 				label = `${owner}#${number}`;
 			}
@@ -72,6 +61,6 @@ function normalizeGithubLinks(node, hrefFor) {
 	}
 
 	if (Array.isArray(node.children)) {
-		for (const child of node.children) normalizeGithubLinks(child, hrefFor);
+		for (const child of node.children) normalizeGithubLinks(child);
 	}
 }

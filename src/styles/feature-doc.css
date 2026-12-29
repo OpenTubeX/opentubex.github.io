@@ -1,0 +1,113 @@
+/* Text and media of features and release notes. */
+.features-layout {
+  display: grid;
+  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.features-main {
+  min-width: 0;
+}
+
+.features-main .section__intro {
+  margin-bottom: 2rem;
+}
+
+.feature-doc {
+  max-width: 46rem;
+  min-width: 0;
+}
+
+.feature-doc h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin: 2.75rem 0 0.75rem;
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+
+.feature-doc h2:first-of-type {
+  margin-top: 0;
+}
+
+.feature-doc p {
+  color: var(--slate);
+  margin: 0 0 1rem;
+  max-width: 52ch;
+}
+
+.feature-doc ul,
+.feature-doc ol {
+  list-style: disc;
+  margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+  color: var(--slate);
+  max-width: 52ch;
+}
+
+.feature-doc ol {
+  list-style: decimal;
+}
+
+.feature-doc li {
+  margin-bottom: 0.35rem;
+}
+
+.feature-doc a {
+  color: var(--accent-deep);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-link-underline);
+  text-underline-offset: 0.15em;
+}
+
+.feature-doc a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.feature-doc img,
+.feature-doc video.animation {
+  margin: 0.75rem 0 1.35rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.feature-doc video:not(.animation) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: min(70vh, 720px);
+  margin: 0.75rem 0 1.35rem;
+  border-radius: 0.35rem;
+  background: #000;
+}
+
+.feature-doc p:has(img, video.animation) {
+  max-width: none;
+}
+
+.feature-doc p:has(> :is(img, video.animation):only-child) {
+  margin-bottom: 0.35rem;
+}
+
+@media (max-width: 900px) {
+
+  .features-layout {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+.resource-page .feature-doc :is(img, video) { border-radius: 0.75rem; }
+/* Keep the width attribute so space is reserved before lazy images load. */
+:where(.feature-doc) img { max-width: 100%; height: auto; }
+/* Phone-shaped screenshots side by side. */
+.feature-media-row { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: flex-start; }
+
+@media (max-width: 900px) {
+  .resource-page .features-layout { gap: 2rem; }
+}

@@ -30,11 +30,7 @@ jobs:
           ref: gh-pages
           path: previous-site
           persist-credentials: false
-          sparse-checkout: |
-            _astro
-            changelog-images
-            feature-images
-          sparse-checkout-cone-mode: false
+          sparse-checkout: changelog-images
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -47,13 +43,23 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      # Encoding the homepage pictures and the changelog's videos takes several minutes.
+      - name: Cache encoded media
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .cache/animated-video
+            node_modules/.astro/assets
+          key: media-${{ hashFiles('src/assets/**', 'public/features/images/**', 'src/data/release.ts', 'src/content/extra-features.md', 'src/plugins/animated-video.mjs') }}
+          restore-keys: media-
+
       - name: Test
         run: bun test
 
       - name: Build site
         run: bun run build
         env:
-          # Authenticated lookups avoid unauthenticated 403/429 while resolving #issue/#PR types.
+          # Authenticated requests avoid the low rate limit for release notes, stars, and media.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENTUBEX_PREVIOUS_SITE: ${{ github.workspace }}/previous-site
 

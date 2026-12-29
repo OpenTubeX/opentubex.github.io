@@ -8,45 +8,25 @@ import icon from 'astro-icon';
 import { convertAnimatedImages } from './src/plugins/animated-video.mjs';
 import rehypeFeatureSections from './src/plugins/rehype-feature-sections.mjs';
 import rehypeObfuscateEmail from './src/plugins/rehype-obfuscate-email.mjs';
-import remarkBundleGitHubImages, {
-	clearExposedGitHubImages,
-	copyExposedGitHubImages,
-	copyReusedGitHubImages,
-} from './src/plugins/remark-bundle-github-images.mjs';
+import remarkThemedImages from './src/plugins/remark-themed-images.mjs';
 import { copyCachedChangelogImages } from './src/plugins/remark-cache-changelog-images.mjs';
 import { lastModified } from './src/lib/sitemap-lastmod.ts';
 import { AVATAR_HOSTS } from './src/lib/contributors.ts';
 
-/** Copy reused images into dist after Astro's early public/ copy. */
-const featureImageOptions = { command: 'build' };
-
+/** @returns {import('astro').AstroIntegration} */
 function cachedImages() {
 	return {
 		name: 'opentubex-cached-images',
 		hooks: {
-			'astro:config:setup': async ({ command }) => {
-				featureImageOptions.command = command;
-				await clearExposedGitHubImages();
-			},
 			'astro:build:done': async ({ dir }) => {
 				const distDirectory = fileURLToPath(dir);
-				const [changelogCount, featureCount, exposedFeatureCount] = await Promise.all([
-					copyCachedChangelogImages(distDirectory),
-					copyReusedGitHubImages(distDirectory),
-					copyExposedGitHubImages(distDirectory),
-				]);
+				const changelogCount = await copyCachedChangelogImages(distDirectory);
 				const videos = await convertAnimatedImages(distDirectory);
 				console.log(`[images] Replaced ${videos.count} animated image(s) with video (${videos.savedBytes} bytes saved)`);
 				if (changelogCount > 0) {
 					console.log(
 						`[changelog] Copied ${changelogCount} cached image(s) into dist/changelog-images`,
 					);
-				}
-				if (featureCount > 0) {
-					console.log(`[features] Reused ${featureCount} image(s) from the previous deployment`);
-				}
-				if (exposedFeatureCount > 0) {
-					console.log(`[features] Copied ${exposedFeatureCount} raw HTML or animated image(s) into dist/feature-images`);
 				}
 			},
 		},
@@ -86,7 +66,7 @@ export default defineConfig({
 	image: { domains: AVATAR_HOSTS },
 	markdown: {
 		processor: unified({
-			remarkPlugins: [[remarkBundleGitHubImages, featureImageOptions]],
+			remarkPlugins: [remarkThemedImages],
 			rehypePlugins: [rehypeFeatureSections, rehypeObfuscateEmail],
 		}),
 	},

@@ -13,7 +13,7 @@ const tiles = [
 	{ id: 'speed', label: 'Playback speed', value: '1x', opens: true },
 	{ id: 'resolution', label: 'Resolution', value: 'Auto', opens: true },
 	{ id: 'sleep', label: 'Sleep timer', value: 'Off', opens: true },
-	{ id: 'ambient', label: 'Ambient Mode', value: 'Off', href: '#ambient' },
+	{ id: 'ambient', label: 'Ambient Mode', value: 'Off', pressed: false },
 	{ id: 'zoom', label: 'Zoom', value: 'Off', opens: true },
 	{ id: 'loop', label: 'Loop', value: 'On', pressed: true },
 	{ id: 'repeat', label: 'Set repeat start', value: 'Off' },
@@ -35,23 +35,19 @@ const choices = [
 <div class="menu" data-pop="menu" role="group" aria-label="Player menu">
 	<button type="button" class="menu__close" data-menu-close aria-label="Close"><PlayerIcon name="mini-close" size={24} /></button>
 	<div class="menu__view menu__view--main is-shown" data-view="main">
-		{tiles.map((tile) => {
-			const Tag = 'href' in tile ? 'a' : 'button';
-			return (
-				<Tag
-					type={'href' in tile ? undefined : 'button'}
-					href={'href' in tile ? tile.href : undefined}
-					class:list={['menu__tile', { 'is-active': 'pressed' in tile, 'menu__tile--opens': 'opens' in tile, 'menu__tile--crossed': tile.id === 'captions' }]}
-					data-tile={tile.id}
-					data-opens={'opens' in tile ? tile.id : undefined}
-					aria-haspopup={'opens' in tile ? 'true' : undefined}
-					aria-pressed={'pressed' in tile ? 'true' : undefined}
-					hidden={'hidden' in tile}
-				>
-					<PlayerIcon name={tile.id} size={20} /><b>{tile.label}</b>{'value' in tile && <small>{tile.value}</small>}
-				</Tag>
-			);
-		})}
+		{tiles.map((tile) => (
+			<button
+				type="button"
+				class:list={['menu__tile', { 'is-active': 'pressed' in tile && tile.pressed, 'menu__tile--opens': 'opens' in tile, 'menu__tile--crossed': tile.id === 'captions' }]}
+				data-tile={tile.id}
+				data-opens={'opens' in tile ? tile.id : undefined}
+				aria-haspopup={'opens' in tile ? 'true' : undefined}
+				aria-pressed={'pressed' in tile ? tile.pressed : undefined}
+				hidden={'hidden' in tile}
+			>
+				<PlayerIcon name={tile.id} size={20} /><b>{tile.label}</b>{'value' in tile && <small>{tile.value}</small>}
+			</button>
+		))}
 	</div>
 	{levels.map(({ id, label, min, max, step, value, text, presets }) => (
 		<div class="menu__view" data-view={id} role="group" aria-label={label}>
@@ -64,7 +60,7 @@ const choices = [
 					<button type="button" data-step="1" aria-label="Increase">+</button>
 				</div>
 				<div class:list={['menu__presets', { 'menu__presets--row': id === 'speed' }]}>
-					{presets.map(([preset, name]) => <button type="button" data-preset={preset} aria-pressed={String(preset === value && id !== 'sleep')}>{name}</button>)}
+					{presets.map(([preset, name]) => <button type="button" data-preset={preset} aria-pressed={preset === value && id !== 'sleep'}>{name}</button>)}
 				</div>
 				{id === 'sleep' && (
 					<div class="menu__options">
@@ -79,7 +75,7 @@ const choices = [
 		<div class="menu__view" data-view={id} role="group" aria-label={label}>
 			<button type="button" class="menu__back" data-menu-back aria-label="Back"><PlayerIcon name="back" size={18} /><span>{label}</span></button>
 			<div class="menu__body menu__options">
-				{options.map((option) => <button type="button" class="menu__option" data-option={option} aria-pressed={String(option === chosen)}>{option}</button>)}
+				{options.map((option) => <button type="button" class="menu__option" data-option={option} aria-pressed={option === chosen}>{option}</button>)}
 			</div>
 		</div>
 	))}
@@ -145,9 +141,9 @@ const choices = [
 	.menu__option[aria-pressed='true'] { background: color-mix(in srgb, var(--primary) 32%, #0000); }
 	.menu__close { display: none; }
 
-	/* As wide as the compact controls and as high as the film. Only the part below the header scrolls. */
-	@media (max-width: 860px) {
-		.menu { position: relative; width: 412px; height: 172.52px; align-items: stretch; overflow: clip; border-radius: 5.3px; background: linear-gradient(145deg, #ffffff1a, #ffffff05), #000000ad; box-shadow: inset 0 1px #ffffff29; -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15); }
+	/* As large as the player of the phone app. Only the part below the header scrolls. */
+	@media (max-width: 860px) and (max-aspect-ratio: 3/2) {
+		.menu { position: relative; width: 412px; height: 231.75px; align-items: stretch; overflow: clip; background: linear-gradient(145deg, #ffffff1a, #ffffff05), #000000ad; box-shadow: inset 0 1px #ffffff29; -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15); }
 		.menu__close { position: absolute; z-index: 1; right: 0; top: 0; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; background: none; }
 		.menu__view { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; }
 		.menu__view:not(.menu__view--main).is-shown { animation: none; }

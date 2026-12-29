@@ -28,11 +28,7 @@ Read the **Privacy policy for this server** link when available. The OpenTubeX [
    - If the server offers single sign-on, you can choose **Log in with …** or **Register with …** instead of entering a username and password, and finish in your browser. Logging in this way still needs your recovery phrase or custom passphrase on servers with enhanced privacy.
 5. Check the connection and privacy status, then review the categories described below. Use **Sync now** and wait for synchronization to finish before pairing another device.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/sync-setup-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/sync-setup-light.webp" type="image/webp" />
-  <img src="/docs-images/sync-setup-light.webp" alt="Sync settings with Enable sync, the Log in and Register tabs, Sync server URL, Username, and Password." width="1280" height="820" loading="lazy" decoding="async" />
-</picture>
+![Sync settings with Enable sync, the Log in and Register tabs, Sync server URL, Username, and Password.](/docs-images/sync-setup-dark.webp "1280x820")
 
 *Connect in Settings → Accounts & sync → Sync. The server address shown is an example, not a public sync service.*
 
@@ -44,11 +40,7 @@ In **Settings → Accounts & sync → Sync**, review **Subscriptions**, **Playli
 
 Each device keeps its own open tab set by default, including devices of the same type. Enabling **Use one shared tab set across devices** makes the current device's tabs the shared set. Other devices replace their open tabs with that set when they sync; tabs from different devices are not combined.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/sync-categories-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/sync-categories-light.webp" type="image/webp" />
-  <img src="/docs-images/sync-categories-light.webp" alt="Sync settings for an example account with enhanced privacy enabled and separate library, Watch stats, and shared-tab controls." width="792" height="470" loading="lazy" decoding="async" />
-</picture>
+![Sync settings for an example account with enhanced privacy enabled and separate library, Watch stats, and shared-tab controls.](/docs-images/sync-categories-dark.webp "792x470")
 
 *Choose categories separately. This example account keeps automatic sync and shared tabs off.*
 
@@ -64,11 +56,7 @@ Secure pairing transfers the encryption key from a device already connected to y
 4. On the connected device, check the request and choose **Approve pairing**. Compare the verification codes on both devices. On the new device, choose **Codes match** only if they match.
 5. Wait for pairing and sync to finish, then review the new device's sync categories and library.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/sync-pair-device-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/sync-pair-device-light.webp" type="image/webp" />
-  <img src="/docs-images/sync-pair-device-light.webp" alt="Pair with an existing device dialog with Living room laptop entered as the device name and a Create pairing code button." width="800" height="361" loading="lazy" decoding="async" />
-</picture>
+![Pair with an existing device dialog with Living room laptop entered as the device name and a Create pairing code button.](/docs-images/sync-pair-device-dark.webp "800x361")
 
 *Start on the new device: give it a recognizable name, then create its pairing code.*
 

@@ -4,13 +4,8 @@ import { sanitize, defaultSchema } from 'hast-util-sanitize';
 import { toHtml } from 'hast-util-to-html';
 import remarkGithubAlerts from '../plugins/remark-github-alerts.mjs';
 import remarkGithubReferences from '../plugins/remark-github-references.mjs';
-import {
-	cacheImagesInHtml,
-	rehypeCacheChangelogImages,
-	remarkCacheChangelogImages,
-} from '../plugins/remark-cache-changelog-images.mjs';
+import { cacheImagesInHtml } from '../plugins/remark-cache-changelog-images.mjs';
 import rehypeChangelogTweaks from '../plugins/rehype-changelog-tweaks.mjs';
-import { resolveGithubRefTypes, type GithubRefKind } from './github-ref-types';
 
 const changelogSanitizeSchema = {
 	...defaultSchema,
@@ -37,7 +32,7 @@ function sanitizeChangelogHtml(html: string): string {
 	return toHtml(sanitize(tree, changelogSanitizeSchema));
 }
 
-async function createProcessor(refTypes: Map<number, GithubRefKind>) {
+async function createProcessor() {
 	return createMarkdownProcessor({
 		syntaxHighlight: 'shiki',
 		shikiConfig: {
@@ -47,19 +42,14 @@ async function createProcessor(refTypes: Map<number, GithubRefKind>) {
 			},
 			defaultColor: false,
 		},
-		remarkPlugins: [
-			remarkGithubAlerts,
-			[remarkGithubReferences, { refTypes }],
-			remarkCacheChangelogImages,
-		],
-		rehypePlugins: [rehypeCacheChangelogImages, rehypeChangelogTweaks],
+		remarkPlugins: [remarkGithubAlerts, remarkGithubReferences],
+		rehypePlugins: [rehypeChangelogTweaks],
 	});
 }
 
-/** Render release bodies with shared issue/PR type resolution across the page. */
+/** Render release bodies with one processor for the whole page. */
 export async function renderChangelogBodies(bodies: string[]): Promise<string[]> {
-	const refTypes = await resolveGithubRefTypes(bodies);
-	const processor = await createProcessor(refTypes);
+	const processor = await createProcessor();
 
 	return Promise.all(
 		bodies.map(async (markdown) => {

@@ -1,6 +1,5 @@
 import { visit } from 'unist-util-visit';
 
-const alertTypes = new Set(['note', 'tip', 'important', 'warning', 'caution']);
 const githubAttachment =
 	/^https:\/\/github\.com\/user-attachments\/assets\/[a-f0-9-]+\/?(?:[?#].*)?$/i;
 
@@ -26,7 +25,7 @@ export default function rehypeChangelogTweaks() {
 			}
 
 			const alertType = node.properties?.dataAlert ?? node.properties?.['data-alert'];
-			if (node.tagName === 'blockquote' && typeof alertType === 'string' && alertTypes.has(alertType)) {
+			if (alertType) {
 				node.children.unshift({
 					type: 'element',
 					tagName: 'span',

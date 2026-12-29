@@ -30,11 +30,7 @@ Support depends on yt-dlp and the site; some links require authentication or are
 3. If you use subtitles, set your preferred caption language and appearance in the **Captions** tab.
 4. Open another video to check your defaults.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/player-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/player-light.webp" type="image/webp" />
-  <img src="/docs-images/player-light.webp" alt="Player settings on the Playback tab showing data saver, default quality, media format, subtitle, and Ambient Mode preferences." width="1232" height="820" loading="lazy" decoding="async" />
-</picture>
+![Player settings on the Playback tab showing data saver, default quality, media format, subtitle, and Ambient Mode preferences.](/docs-images/player-dark.webp "1232x820")
 
 *Desktop Player settings. Player controls change the current video; settings let you choose defaults.*
 

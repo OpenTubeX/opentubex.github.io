@@ -17,8 +17,8 @@ test('theme changes keep phone screenshots limited to phone viewports', () => {
 		document: {
 			documentElement: { dataset: {} },
 			getElementById: () => null,
-			querySelectorAll: (selector: string) => selector === 'source[data-shot-theme]' ? sources : [],
-			addEventListener() {},
+			querySelector: () => null,
+			querySelectorAll: () => sources,
 		},
 	});
 
@@ -26,4 +26,6 @@ test('theme changes keep phone screenshots limited to phone viewports', () => {
 	expect(sources.map((source) => source.media)).toEqual(['(max-width: 860px)', 'all', 'not all']);
 	window.otxTheme!.apply('light');
 	expect(sources.map((source) => source.media)).toEqual(['not all', 'not all', '(max-width: 860px)']);
+	window.otxTheme!.apply('auto');
+	expect(sources[1].media).toBe('all');
 });

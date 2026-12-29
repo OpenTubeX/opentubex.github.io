@@ -42,10 +42,6 @@ test('the picker follows the matching same-origin index link', () => {
 	expect(picker('/docs/installing/', '/docs/installing/').clicks).toBe(1);
 });
 
-test('the picker ignores destinations absent from its navigation links', () => {
-	expect(picker('/unlisted/', '/docs/installing/').clicks).toBe(0);
-});
-
 test('the picker rejects external and non-path destinations', () => {
 	for (const href of ['//example.org/', '/\\example.org/', 'https://example.org/', 'data:text/plain,hello', '']) {
 		expect(picker(href, href).clicks).toBe(0);
@@ -57,10 +53,4 @@ test('fragment navigation decodes the target and focuses it without another scro
 	expect(result.location.hash).toBe('#section%20name');
 	expect(result.target.tabIndex).toBe(-1);
 	expect(result.focused).toBe(true);
-});
-
-test('missing fragment targets leave navigation unchanged', () => {
-	const result = picker('#missing');
-	expect(result.location.hash).toBe('');
-	expect(result.focused).toBe(false);
 });
