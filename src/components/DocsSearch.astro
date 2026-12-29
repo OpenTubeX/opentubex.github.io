@@ -50,8 +50,7 @@ import { Icon } from 'astro-icon/components';
 			}));
 
 		let request = 0;
-		async function search() {
-			if (!input || !status || !results) return;
+		const search = async () => {
 			const query = input.value.trim();
 			const current = ++request;
 			results.replaceChildren();
@@ -93,7 +92,7 @@ import { Icon } from 'astro-icon/components';
 				index = undefined;
 				status.textContent = 'Search is unavailable. Please try again.';
 			}
-		}
+		};
 
 		trigger.hidden = false;
 		trigger.addEventListener('click', () => {

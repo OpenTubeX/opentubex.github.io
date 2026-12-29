@@ -17,22 +17,6 @@ function platformList(platforms) {
 		names.map((name) => element('li', {}, [text(name)])));
 }
 
-/** Let themed screenshots follow the site's theme switch instead of only the system setting. */
-function markThemedSources(node) {
-	// Astro passes HTML written in Markdown through as raw strings.
-	if (node.type === 'raw') {
-		node.value = node.value.replace(/<source\b(?![^>]*data-shot-theme)([^>]*?)media="\(prefers-color-scheme:\s*(dark|light)\)"/g,
-			(tag, before, theme) => `${tag} data-shot-theme="${theme}"`);
-		return;
-	}
-	if (node.type !== 'element') return;
-	if (node.tagName === 'source') {
-		const theme = String(node.properties?.media ?? '').match(/prefers-color-scheme:\s*(dark|light)/)?.[1];
-		if (theme) node.properties.dataShotTheme ??= theme;
-	}
-	node.children?.forEach(markThemedSources);
-}
-
 /**
  * Group each category and feature with its description and media, drop the
  * summary comments that the overview reads, and list platform limits.
@@ -49,7 +33,6 @@ export default function rehypeFeatureSections() {
 				if (feature && meta.platforms) feature.children.push(platformList(meta.platforms));
 				continue;
 			}
-			markThemedSources(node);
 			if (node.type === 'element' && node.tagName === 'h2') {
 				// The category page shows the title in its header; Astro still reads this heading for getHeadings().
 				node.properties.hidden = true;

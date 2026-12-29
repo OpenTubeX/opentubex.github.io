@@ -1,4 +1,6 @@
 ---
+import '../styles/page-index.css';
+
 export interface IndexGroup {
 	label: string;
 	links: { label: string; href: string; current?: boolean }[];
@@ -7,10 +9,9 @@ export interface IndexGroup {
 interface Props {
 	label: string;
 	groups: IndexGroup[];
-	collapsibleGroups?: boolean;
 }
 
-const { label, groups, collapsibleGroups = false } = Astro.props;
+const { label, groups } = Astro.props;
 ---
 
 <nav class="feature-toc page-index" aria-label={label}>
@@ -28,17 +29,14 @@ const { label, groups, collapsibleGroups = false } = Astro.props;
 	<div class="page-index__desktop">
 		<p class="feature-toc__label">{label}</p>
 		<div class="feature-toc__scroll">
-			{groups.map((group) => {
-				const Group = collapsibleGroups ? 'details' : 'div';
-				const Heading = collapsibleGroups ? 'summary' : 'p';
-				return (
-				<Group class="page-index__group" open={collapsibleGroups ? true : undefined}>
-					<Heading class="page-index__group-label">{group.label}</Heading>
+			{groups.map((group) => (
+				<div class="page-index__group">
+					<p class="page-index__group-label">{group.label}</p>
 					<ol class="feature-toc__list">
 						{group.links.map((link) => <li><a href={link.href} class:list={[{ 'is-active': link.current }]} aria-current={link.current ? 'page' : undefined}>{link.label}</a></li>)}
 					</ol>
-				</Group>
-			); })}
+				</div>
+			))}
 		</div>
 	</div>
 </nav>

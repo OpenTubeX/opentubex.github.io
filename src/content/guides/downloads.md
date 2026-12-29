@@ -13,11 +13,7 @@ The [client comparison](/compare/) shows how OpenTubeX's downloads compare with 
 2. Choose a **Download folder** you can write to and that has enough free space. On desktop, including the Flatpak, leaving it blank saves to your system's Downloads folder. The mobile apps need a folder before they can download.
 3. On desktop, allow time for any required managed tools to download. OpenTubeX uses yt-dlp and FFmpeg for download tasks; tool options depend on your platform.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/download-settings-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/download-settings-light.webp" type="image/webp" />
-  <img src="/docs-images/download-settings-light.webp" alt="Downloads settings showing Enable downloads, Download folder, concurrent downloads, and bandwidth limit." width="1232" height="820" loading="lazy" decoding="async" />
-</picture>
+![Downloads settings showing Enable downloads, Download folder, concurrent downloads, and bandwidth limit.](/docs-images/download-settings-dark.webp "1232x820")
 
 *Select the folder icon in Download folder to choose where files are saved.*
 
@@ -46,11 +42,7 @@ On desktop and Android, **Settings → Downloads → Manage automatic downloads*
 2. Paste the full media page URL into **Video or playlist URL** and select **Next**.
 3. Choose the video or audio download options, confirm, and follow progress in **Downloads**.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/external-download-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/external-download-light.webp" type="image/webp" />
-  <img src="/docs-images/external-download-light.webp" alt="Add download dialog with a Vimeo media URL entered and a Next button." width="452" height="225" loading="lazy" decoding="async" />
-</picture>
+![Add download dialog with a Vimeo media URL entered and a Next button.](/docs-images/external-download-dark.webp "452x225")
 
 *Paste the media page URL in Downloads → Add download, then select Next.*
 

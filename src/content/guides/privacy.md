@@ -17,11 +17,7 @@ For viewing statistics, review **Enable watch statistics** in the same settings.
 
 To watch without recording anything, use an incognito tab in the desktop or mobile app: choose **New Incognito Tab**, or **Open in an Incognito Tab** from a video's menu. Incognito tabs save no watch or search history, watch progress, or statistics, and are not synced.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/privacy-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/privacy-light.webp" type="image/webp" />
-  <img src="/docs-images/privacy-light.webp" alt="Privacy settings showing watch history, search history, and Save watched progress controls." width="1232" height="820" loading="lazy" decoding="async" />
-</picture>
+![Privacy settings showing watch history, search history, and Save watched progress controls.](/docs-images/privacy-dark.webp "1232x820")
 
 *Use the history toggles to choose what to remember and Save watched progress to control resume behavior.*
 

@@ -16,11 +16,7 @@ For a lighter way to filter one feed, use [subscription groups](#use-subscriptio
 3. Choose **Create New Profile**.
 4. Enter a name, choose its appearance and whether it [keeps its data or settings separate](#keep-data-or-settings-separate), then select **Create Profile**.
 
-<picture>
-  <source data-shot-theme="dark" media="(prefers-color-scheme: dark)" srcset="/docs-images/create-profile-dark.webp" type="image/webp" />
-  <source data-shot-theme="light" media="(prefers-color-scheme: light)" srcset="/docs-images/create-profile-light.webp" type="image/webp" />
-  <img src="/docs-images/create-profile-light.webp" alt="Profile Manager showing the color picker, a Learning profile name, profile preview, and Create Profile button." width="1232" height="820" loading="lazy" decoding="async" />
-</picture>
+![Profile Manager showing the color picker, a Learning profile name, profile preview, and Create Profile button.](/docs-images/create-profile-dark.webp "1232x820")
 
 *Choose a color and name, check the profile preview, then select Create Profile.*
 

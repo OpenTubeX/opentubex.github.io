@@ -11,7 +11,6 @@ interface Props {
 }
 
 const { name, icon, color, qr } = Astro.props;
-const markSrc = typeof markDark === 'string' ? markDark : markDark.src;
 ---
 
 <span
@@ -22,7 +21,7 @@ const markSrc = typeof markDark === 'string' ? markDark : markDark.src;
 >
 	<Fragment set:html={qr.svg} />
 	<span class="coin-qr__logo" aria-hidden="true">
-		<span class="coin-qr__mark"><img src={markSrc} alt="" /></span>
+		<span class="coin-qr__mark"><img src={markDark.src} alt="" /></span>
 		<span class="coin-qr__badge"><Icon name={icon} /></span>
 	</span>
 </span>
