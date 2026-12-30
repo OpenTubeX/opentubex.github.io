@@ -58,8 +58,9 @@ Check the chosen download folder, storage permission, and free space. Moving or 
 1. Confirm that playback works with the app in the foreground.
 2. In OpenTubeX, check that **Settings → Player → Playback → Continue playback when the screen is locked** is on.
 3. Open Android's app information for OpenTubeX and review its battery/background usage settings. Allow background activity if Android has restricted it; names vary by device.
-4. Check notification permission if media controls are missing.
-5. Test again with the screen locked and note whether the problem happens on Wi-Fi, mobile data, or both.
+4. In OpenTubeX, turn on **Settings → Player → Playback → Unrestricted battery use** and allow it in Android's dialog. Some phones stop apps that play with the screen off without this exemption.
+5. Check notification permission if media controls are missing.
+6. Test again with the screen locked and note whether the problem happens on Wi-Fi, mobile data, or both.
 
 Include your Android version and device model in a report. Desktop and Android behavior may differ.
 
