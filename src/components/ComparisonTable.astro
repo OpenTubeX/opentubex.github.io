@@ -1,23 +1,61 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { clients, groups, support } from '../data/comparisons';
+
+const slugs = clients.map((client) => client.name.toLowerCase().replaceAll(' ', ''));
+const overview = ['opentubex', 'freetube', 'grayjay', 'newpipe', 'flow', 'youtube'];
+const on = (platform: string) => {
+	const cells = groups[0].rows.find((row) => row.name === platform)!.cells;
+	return slugs.filter((_, index) => cells[index].status !== 'no');
+};
+const presets = [
+	{ name: 'Overview', slugs: overview },
+	{ name: 'Desktop', slugs: on('Desktop app') },
+	{ name: 'Android', slugs: on('Android app') },
+	{ name: 'iOS', slugs: on('iOS app') },
+	{ name: 'TV', slugs: on('TV app') },
+	{ name: 'All', slugs },
+];
+// One rule per client hides its column while its checkbox is off.
+const columnRules = slugs
+	.map((slug) => `.comparison-results:has(#compare-${slug}:not(:checked)) .comparison-table [data-client='${slug}']`)
+	.join(',\n');
 ---
+
+<style is:inline set:html={`${columnRules} { display: none; }`}></style>
+<fieldset class="comparison-picker" id="comparison-picker">
+	<legend>Choose clients to compare</legend>
+	<div class="comparison-presets" role="group" aria-label="Quick selections">
+		{presets.map(({ name, slugs }) => (
+			<button type="button" data-clients={slugs.join(',')} aria-pressed={name === 'Overview'}>{name}</button>
+		))}
+	</div>
+	<div class="comparison-chips">
+		{clients.map((client, index) => (
+			<label>
+				<input class="sr-only" type="checkbox" id={`compare-${slugs[index]}`} value={slugs[index]} checked={overview.includes(slugs[index])} autocomplete="off" />
+				<img src={client.icon} alt="" width="20" height="20" />{client.name}
+			</label>
+		))}
+	</div>
+	<p class="comparison-picker__status" aria-live="polite">Showing <span class="comparison-count">{overview.length} of {clients.length}</span> clients</p>
+</fieldset>
 
 <div class="comparison-legend" aria-label="Support key">
 	{Object.entries(support).map(([status, { path, text }]) => (
 		<span><span class={`support-icon support-icon--${status}`} aria-hidden="true"><svg viewBox="0 0 24 24"><path d={path} /></svg></span>{text}</span>
 	))}
 </div>
-<p class="comparison-help" id="comparison-help">Select a symbol for details and sources. Scroll sideways on smaller screens.</p>
-<div class="comparison-frame">
+<p class="comparison-help" id="comparison-help">Select a symbol for details and sources.<span class="comparison-help__scroll"> Scroll sideways to see every client.</span></p>
+<div class="comparison-frame" style={`--comparison-clients: ${overview.length}`}>
 	<div class="comparison-sticky-clients" aria-hidden="true">
 		<div class="comparison-sticky-clients__scroll">
 			<table class="comparison-table comparison-table--sticky" role="presentation">
 				<thead>
 					<tr>
-						<th><button type="button" class="comparison-filter-button" popovertarget="comparison-filter" tabindex="-1"><Icon name="lucide:list-filter" aria-hidden="true" /><span class="sr-only">Filter clients: </span><span class="comparison-filter-summary">All clients</span></button></th>
-						{clients.map((client) => (
-							<th>
+						<th><a class="comparison-picker-link" href="#comparison-picker" tabindex="-1"><Icon name="lucide:list-filter" aria-hidden="true" /><span class="sr-only">Choose clients: </span><span class="comparison-count">{overview.length} of {clients.length}</span></a></th>
+						{clients.map((client, index) => (
+							<th data-client={slugs[index]}>
 								<span class="comparison-client-label">
 									<img src={client.icon} alt="" width="24" height="24" />
 									{client.name}
@@ -32,16 +70,16 @@ import { clients, groups, support } from '../data/comparisons';
 
 	<div class="comparison-scroll" role="region" aria-label="YouTube client comparison" aria-describedby="comparison-help" tabindex="0">
 		<table class="comparison-table">
-			<caption class="sr-only">Documented support in {clients.map((client) => client.name).join(', ')}</caption>
+			<caption class="sr-only">Documented support by client</caption>
 			<thead>
 				<tr>
-					<th scope="col"><span class="sr-only">Feature</span><button type="button" class="comparison-filter-button" popovertarget="comparison-filter"><Icon name="lucide:list-filter" aria-hidden="true" /><span class="sr-only">Filter clients: </span><span class="comparison-filter-summary">All clients</span></button></th>
-					{clients.map((client) => <th scope="col"><a href={client.url}><img src={client.icon} alt="" width="24" height="24" />{client.name}</a></th>)}
+					<th scope="col"><span class="sr-only">Feature</span><a class="comparison-picker-link" href="#comparison-picker"><Icon name="lucide:list-filter" aria-hidden="true" /><span class="sr-only">Choose clients: </span><span class="comparison-count">{overview.length} of {clients.length}</span></a></th>
+					{clients.map((client, index) => <th scope="col" data-client={slugs[index]}><a href={client.url}><img src={client.icon} alt="" width="24" height="24" />{client.name}</a></th>)}
 				</tr>
 			</thead>
 			{groups.map((group, groupIndex) => (
 				<tbody>
-					<tr class="comparison-group"><th colspan={clients.length + 1} scope="rowgroup"><span>{group.name}</span></th></tr>
+					<tr class="comparison-group"><th colspan={overview.length + 1} scope="rowgroup"><span>{group.name}</span></th></tr>
 					{group.rows.map((row, rowIndex) => (
 						<tr>
 							<th scope="row"><span class="comparison-feature">{row.icon && <Icon name={row.icon} aria-hidden="true" />}{row.image && <img src={row.image} alt="" width="20" height="20" />}{row.url ? <a href={row.url}>{row.name}</a> : <span>{row.name}</span>}</span></th>
@@ -49,7 +87,7 @@ import { clients, groups, support } from '../data/comparisons';
 								const client = clients[clientIndex];
 								const id = `detail-${groupIndex}-${rowIndex}-${clientIndex}`;
 								return (
-									<td>
+									<td data-client={slugs[clientIndex]}>
 										<button type="button" class="support-button" popovertarget={id} aria-label={`${client.name}: ${row.name}. ${[cell.status && support[cell.status].text, cell.label].filter(Boolean).join(', ')}. Show details`}>
 											{cell.status && <span class={`support-icon support-icon--${cell.status}`} aria-hidden="true"><svg viewBox="0 0 24 24"><path d={support[cell.status].path} /></svg></span>}
 											{cell.label && <span class={cell.status ? 'support-label' : undefined} aria-hidden="true">{cell.label}</span>}
@@ -73,36 +111,16 @@ import { clients, groups, support } from '../data/comparisons';
 	</div>
 </div>
 
-<div popover id="comparison-filter" class="comparison-detail comparison-filter" role="dialog" aria-labelledby="comparison-filter-heading" aria-describedby="comparison-filter-hint">
-	<div class="comparison-detail__header">
-		<h3 id="comparison-filter-heading">Clients</h3>
-		<button type="button" popovertarget="comparison-filter" popovertargetaction="hide" aria-label="Close client filter">×</button>
-	</div>
-	<p class="comparison-filter__hint" id="comparison-filter-hint">Uncheck to hide, drag to reorder.</p>
-	<ul class="comparison-filter__list">
-		{clients.map((client, index) => (
-			<li data-client={index}>
-				<label><input type="checkbox" checked /><img src={client.icon} alt="" width="20" height="20" />{client.name}</label>
-				<button type="button" class="comparison-filter__handle" aria-label={`Move ${client.name}`} aria-describedby="comparison-filter-keys"><Icon name="lucide:grip-vertical" aria-hidden="true" /></button>
-			</li>
-		))}
-	</ul>
-	<p class="sr-only" id="comparison-filter-keys">Use the up and down arrow keys to move.</p>
-	<p class="sr-only" id="comparison-filter-status" aria-live="polite"></p>
-	<button type="button" class="comparison-filter__reset">Reset</button>
-</div>
-
 <style is:global>
 	/* Narrow layouts need a horizontal scrollport, which prevents the real
 	   thead from sticking to the page viewport. Keep an aria-hidden copy outside
 	   that scrollport so vertical stickiness stays entirely browser-driven. */
-	.comparison-sticky-clients {
+	.is-fitting .comparison-sticky-clients {
 		display: none;
 	}
 
-	@container (max-width: 68.874rem) {
+	.comparison-frame:not(.is-fitting) {
 		.comparison-sticky-clients {
-			display: block;
 			position: sticky;
 			top: var(--nav-h);
 			z-index: 6;
@@ -119,9 +137,9 @@ import { clients, groups, support } from '../data/comparisons';
 			margin: 0;
 		}
 
-		/* The copy covers the real header, so its filter button takes the clicks.
+		/* The copy covers the real header, so its picker link takes the clicks.
 		   It stays out of the tab order; keyboard users reach the real one. */
-		.comparison-table--sticky .comparison-filter-button {
+		.comparison-table--sticky .comparison-picker-link {
 			pointer-events: auto;
 		}
 
@@ -155,157 +173,64 @@ import { clients, groups, support } from '../data/comparisons';
 </style>
 
 <script>
-	const scroll = document.querySelector('.comparison-scroll')!;
-	const stickyScroll = document.querySelector('.comparison-sticky-clients__scroll')!;
+	const frame = document.querySelector<HTMLElement>('.comparison-frame')!;
+	const scroll = frame.querySelector('.comparison-scroll')!;
+	const stickyScroll = frame.querySelector('.comparison-sticky-clients__scroll')!;
+	const picker = document.getElementById('comparison-picker')!;
+	const boxes = [...picker.querySelectorAll('input')];
+	const presets = [...picker.querySelectorAll<HTMLButtonElement>('[data-clients]')];
+	const counts = document.querySelectorAll('.comparison-count');
+	const groupHeadings = frame.querySelectorAll<HTMLTableCellElement>('.comparison-group th');
+	const overview = presets[0].dataset.clients!;
+	const all = boxes.map((box) => box.value).join(',');
 
 	// Horizontal scrolling is the only state that needs synchronizing. Vertical
 	// position is native CSS sticky, avoiding compositor-vs-JS scroll jitter on
 	// mobile Chrome.
 	const syncHeaderX = () => { stickyScroll.scrollLeft = scroll.scrollLeft; };
 	scroll.addEventListener('scroll', syncHeaderX, { passive: true });
-	syncHeaderX();
 
-	const frame = document.querySelector<HTMLElement>('.comparison-frame')!;
-	const filter = document.getElementById('comparison-filter')!;
-	const list = filter.querySelector<HTMLElement>('.comparison-filter__list')!;
-	const reset = filter.querySelector<HTMLButtonElement>('.comparison-filter__reset')!;
-	const status = document.getElementById('comparison-filter-status')!;
-	const summaries = document.querySelectorAll('.comparison-filter-summary');
-	// Client cells per row, indexed by their original column, so they can be
-	// re-appended in any order.
-	const rows = [...frame.querySelectorAll('tr')].map((row) => ({ row, cells: [...row.cells].slice(1) }));
-	const items = () => [...list.children] as HTMLElement[];
-	const checkbox = (item: HTMLElement) => item.querySelector('input')!;
+	function layout() {
+		frame.classList.toggle('is-fitting', scroll.scrollWidth <= scroll.clientWidth);
+		syncHeaderX();
+	}
 
-	// The popover list is the source of truth: its order is the column order
-	// and its checkboxes are the visibility. Hidden cells drop out of the column
-	// layout. Group headings span every column, so their colspan must follow
-	// the visible count, or fixed table layout would hand the leftover width to
-	// phantom columns.
-	function applyFilter() {
-		const order = items().map((item) => ({ index: Number(item.dataset.client), box: checkbox(item) }));
-		const visible = order.filter(({ box }) => box.checked).length;
-		for (const { row, cells } of rows) {
-			if (!cells.length) row.cells[0].colSpan = visible + 1;
-			else for (const { index, box } of order) {
-				cells[index].hidden = !box.checked;
-				row.append(cells[index]);
-			}
-		}
-		frame.style.setProperty('--comparison-clients', String(visible));
+	// The checkboxes are the source of truth, and CSS hides the columns from them.
+	function update() {
+		const checked = boxes.filter((box) => box.checked);
+		const selection = checked.map((box) => box.value).join(',');
+		frame.style.setProperty('--comparison-clients', String(checked.length));
+		// With a fixed layout, a longer span would hand width to phantom columns.
+		for (const heading of groupHeadings) heading.colSpan = checked.length + 1;
 		// Keep at least one client so the table never collapses to labels only.
-		for (const { box } of order) box.disabled = box.checked && visible === 1;
-		reset.disabled = visible === order.length && order.every(({ index }, position) => index === position);
-		for (const summary of summaries) summary.textContent = visible === order.length ? 'All clients' : `${visible} of ${order.length}`;
+		for (const box of boxes) box.disabled = box.checked && checked.length === 1;
+		for (const preset of presets) preset.ariaPressed = String(preset.dataset.clients === selection);
+		for (const count of counts) count.textContent = `${checked.length} of ${boxes.length}`;
+		layout();
+		return selection;
 	}
 
-	// Animate rows from their old to their new positions after a DOM move.
-	function flip(mutate: () => void) {
-		const before = items().map((item) => ({ item, top: item.offsetTop }));
-		mutate();
-		for (const { item, top } of before) {
-			if (top === item.offsetTop) continue;
-			item.style.transition = 'none';
-			item.style.transform = `translateY(${top - item.offsetTop}px)`;
-		}
-		list.getBoundingClientRect();
-		for (const { item } of before) {
-			item.style.transition = '';
-			item.style.transform = '';
-		}
+	function select(slugs: string[]) {
+		for (const box of boxes) box.checked = slugs.includes(box.value);
 	}
 
-	// Pointer-driven sorting, so the row follows the cursor or finger (native
-	// drag and drop shows a detached ghost and doesn't work with touch).
-	function startDrag(event: PointerEvent, handle: HTMLElement) {
-		const item = handle.parentElement!;
-		const all = items();
-		const from = all.indexOf(item);
-		// Hidden clients stay below the visible ones, so only sort among those.
-		const last = all.filter((other) => checkbox(other).checked).length - 1;
-		const step = all[1].offsetTop - all[0].offsetTop;
-		const startY = event.clientY;
-		let offset = 0;
-		let to = from;
-		handle.setPointerCapture(event.pointerId);
-		list.classList.add('is-sorting');
-		item.classList.add('is-dragging');
-
-		function move(moveEvent: PointerEvent) {
-			offset = Math.max(-from * step, Math.min((last - from) * step, moveEvent.clientY - startY));
-			to = from + Math.round(offset / step);
-			item.style.transform = `translateY(${offset}px)`;
-			all.forEach((other, index) => {
-				const shift = index > from && index <= to ? -step : index < from && index >= to ? step : 0;
-				if (other !== item) other.style.transform = shift ? `translateY(${shift}px)` : '';
-			});
-		}
-		function end(endEvent: PointerEvent) {
-			handle.removeEventListener('pointermove', move);
-			handle.removeEventListener('pointerup', end);
-			handle.removeEventListener('pointercancel', end);
-			if (endEvent.type === 'pointercancel') to = from;
-			// Commit the new order without animating the siblings a second time.
-			for (const other of all) {
-				other.style.transition = 'none';
-				other.style.transform = '';
-			}
-			if (to !== from) list.insertBefore(item, all[to > from ? to + 1 : to] ?? null);
-			// Then glide the dragged row from where it was released into its slot.
-			item.style.transform = `translateY(${offset - (to - from) * step}px)`;
-			item.getBoundingClientRect();
-			for (const other of all) other.style.transition = '';
-			item.classList.remove('is-dragging');
-			list.classList.remove('is-sorting');
-			item.style.transform = '';
-			if (to !== from) applyFilter();
-		}
-		handle.addEventListener('pointermove', move);
-		handle.addEventListener('pointerup', end);
-		handle.addEventListener('pointercancel', end);
+	// Written by hand because URLSearchParams would escape the commas.
+	function updateUrl(selection: string) {
+		const query = selection === overview ? '' : `?clients=${selection === all ? 'all' : selection}`;
+		history.replaceState(history.state, '', `${location.pathname}${query}${location.hash}`);
 	}
 
-	const handleOf = (event: Event) => (event.target as Element).closest<HTMLElement>('.comparison-filter__handle');
+	picker.addEventListener('change', () => updateUrl(update()));
+	picker.addEventListener('click', (event) => {
+		const preset = (event.target as Element).closest<HTMLElement>('[data-clients]');
+		if (!preset) return;
+		select(preset.dataset.clients!.split(','));
+		updateUrl(update());
+	});
 
-	// A toggled client moves to the boundary between the visible and hidden
-	// groups: the end of the visible columns, or the top of the hidden list.
-	filter.addEventListener('change', (event) => {
-		const box = event.target as HTMLInputElement;
-		const item = box.closest('li')!;
-		const boundary = items().find((other) => other !== item && !checkbox(other).checked);
-		flip(() => list.insertBefore(item, boundary ?? null));
-		// Moving the row drops focus from its checkbox.
-		box.focus();
-		applyFilter();
-	});
-	list.addEventListener('pointerdown', (event) => {
-		const handle = handleOf(event);
-		if (!handle || !event.isPrimary || event.button !== 0) return;
-		event.preventDefault();
-		startDrag(event, handle);
-	});
-	list.addEventListener('keydown', (event) => {
-		const handle = handleOf(event);
-		if (!handle || (event.key !== 'ArrowUp' && event.key !== 'ArrowDown')) return;
-		event.preventDefault();
-		const item = handle.parentElement!;
-		const up = event.key === 'ArrowUp';
-		const sibling = (up ? item.previousElementSibling : item.nextElementSibling) as HTMLElement | null;
-		if (!sibling || !checkbox(sibling).checked) return;
-		// Move the neighbor rather than the item, so the handle keeps focus.
-		flip(() => list.insertBefore(sibling, up ? item.nextElementSibling : item));
-		applyFilter();
-		status.textContent = `${item.textContent.trim()}, position ${items().indexOf(item) + 1} of ${list.children.length}`;
-	});
-	reset.addEventListener('click', () => {
-		flip(() => {
-			for (const item of items().sort((a, b) => Number(a.dataset.client) - Number(b.dataset.client))) {
-				checkbox(item).checked = true;
-				list.append(item);
-			}
-		});
-		applyFilter();
-	});
-	// Browsers may restore checkbox state on reload or back navigation.
-	applyFilter();
+	const requested = new URLSearchParams(location.search).get('clients')?.toLowerCase();
+	const slugs = (requested === 'all' ? all : requested ?? '').split(',');
+	if (boxes.some((box) => slugs.includes(box.value))) select(slugs);
+	update();
+	new ResizeObserver(layout).observe(scroll);
 </script>
