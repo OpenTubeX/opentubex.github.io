@@ -10,7 +10,7 @@ All commands are run from the root of the project, from a terminal:
 | `bun dev`             | Starts local dev server at `localhost:4321`      |
 | `bun run build`       | Build your production site to `./dist/`          |
 | `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `bun astro ...`       | Run CLI commands like `astro add`, `astro sync`  |
 | `bun astro -- --help` | Get help using the Astro CLI                     |
 
 Production builds and image tests require `ffmpeg` with libx264 to turn animated images into videos. CI installs it automatically.

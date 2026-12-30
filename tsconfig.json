@@ -1,4 +1,12 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "*.mjs", "src", "download-service"]
+  "include": [
+    ".astro/types.d.ts",
+    // tsc also checks the TypeScript sources this package ships, which import its virtual modules.
+    "node_modules/astro-expressive-code/virtual.d.ts",
+    "*.mjs",
+    "src",
+    "download-service"
+  ],
+  "contentMappers": [{ "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }]
 }
