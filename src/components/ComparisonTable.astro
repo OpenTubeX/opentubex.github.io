@@ -228,9 +228,15 @@ const columnRules = slugs
 		updateUrl(update());
 	});
 
-	const requested = new URLSearchParams(location.search).get('clients')?.toLowerCase();
-	const slugs = (requested === 'all' ? all : requested ?? '').split(',');
-	if (boxes.some((box) => slugs.includes(box.value))) select(slugs);
-	update();
+	function restoreFromUrl() {
+		const requested = new URLSearchParams(location.search).get('clients')?.toLowerCase();
+		const slugs = (requested === 'all' ? all : requested ?? '').split(',');
+		select(boxes.some((box) => slugs.includes(box.value)) ? slugs : overview.split(','));
+		update();
+	}
+
+	// The link to the picker adds a history entry, so Back can return to another selection.
+	addEventListener('popstate', restoreFromUrl);
+	restoreFromUrl();
 	new ResizeObserver(layout).observe(scroll);
 </script>
