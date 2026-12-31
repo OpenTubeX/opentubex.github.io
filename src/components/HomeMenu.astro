@@ -84,9 +84,9 @@ const choices = [
 	<div class="notice" data-notice role="status">
 		<PlayerIcon name="shield" size={18} class="notice__shield" />
 		<strong data-notice-title>Sponsor Skipped</strong>
-		<span class="notice__timer" data-notice-timer aria-hidden="true">5s</span>
+		<span class="notice__timer" aria-hidden="true"><span data-notice-timer>5s</span><PlayerIcon name="mini-pause" size={14} /></span>
 		<button type="button" class="notice__close" data-notice-close aria-label="Close"><PlayerIcon name="mini-close" size={15} /></button>
-		<button type="button" class="notice__undo" data-notice-undo><PlayerIcon name="undo" size={16} /><span>Unskip</span></button>
+		<button type="button" class="notice__undo" data-notice-undo><PlayerIcon name="undo" size={16} class="notice__icon--undo" /><PlayerIcon name="redo" size={16} class="notice__icon--redo" /><span>Unskip</span></button>
 	</div>
 </div>
 
@@ -164,14 +164,20 @@ const choices = [
 
 	:is(.menu, .notice) :is(button, a):focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 
-	.notice { width: 346px; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px 8px; padding: 12px; border-radius: 10px; background: #20232bf2; box-shadow: inset 0 1px #ffffff24, inset 0 0 0 1px #ffffff14, 0 4px 16px #00000059; color: #fff; font-family: var(--font-app); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 0.2s, transform 0.25s var(--ease), visibility 0s 0.2s; }
+	.notice { width: 364px; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px 8px; padding: 12px; border-radius: 10px; background: #20232bf2; box-shadow: inset 0 1px #ffffff24, inset 0 0 0 1px #ffffff14, 0 4px 16px #00000059; color: #fff; font-family: var(--font-app); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 0.2s, transform 0.25s var(--ease), visibility 0s 0.2s; }
 	.notice.is-shown { opacity: 1; visibility: inherit; transform: none; transition-delay: 0s; }
-	.notice :global(.notice__shield) { margin-left: 2px; color: #12b954; }
-	.notice strong { font-size: 14px; font-weight: 600; }
-	.notice__timer { min-width: 42px; padding: 2px 6px; border-radius: 4px; background: #ffffff1a; color: #ffffffe0; font-size: 12px; line-height: 1.4; text-align: center; font-variant-numeric: tabular-nums; }
+	.notice :global(.notice__shield) { margin-left: 2px; color: var(--part); }
+	.notice strong { overflow: hidden; font-size: 14px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+	.notice__timer { display: grid; place-items: center; min-width: 42px; padding: 2px 6px; border-radius: 4px; background: #ffffff1a; color: #ffffffe0; font-size: 12px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+	.notice__timer > :global(*) { grid-area: 1 / 1; }
+	.notice__timer :global(svg) { visibility: hidden; }
+	/* While the countdown waits, see showNotice in home/player.ts. */
+	.notice:not(.is-undone):has(:focus-visible) .notice__timer { & > span { visibility: hidden; } & :global(svg) { visibility: inherit; } }
+	@media (hover: hover) { .notice:not(.is-undone):hover .notice__timer { & > span { visibility: hidden; } & :global(svg) { visibility: inherit; } } }
 	.notice button { display: inline-flex; align-items: center; border: 0; color: #ffffffb3; background: none; cursor: pointer; }
 	.notice__close { justify-content: center; width: 24px; height: 24px; padding: 0; border-radius: 50%; }
 	.notice__close:hover { background: #ffffff1f; color: #fff; }
 	.notice .notice__undo { grid-column: 1 / -1; justify-self: start; gap: 8px; min-height: 34px; padding: 6px 12px; border-radius: 6px; background: #ffffff1a; color: #fff; font: 600 13px/1 var(--font-app); }
 	.notice .notice__undo:hover { background: #ffffff59; }
+	.notice:not(.is-undone) :global(.notice__icon--redo), .notice.is-undone :global(.notice__icon--undo) { display: none; }
 </style>
