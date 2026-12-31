@@ -128,18 +128,20 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 
 	/* SponsorBlock. It only skips while its scene is on the stage. */
 	const parts = all<HTMLButtonElement>('[data-part]').map((button) => ({
-		button, name: button.dataset.part!, from: Number(button.dataset.from), to: Number(button.dataset.to), on: true, marks: all(`[data-mark="${button.dataset.part}"]`),
+		button, name: button.dataset.part!, from: Number(button.dataset.from), to: Number(button.dataset.to), on: true, color: button.style.getPropertyValue('--part'), marks: all(`[data-mark="${button.dataset.part}"]`),
 	}));
 	type Part = (typeof parts)[number];
 	const notice = root.querySelector<HTMLElement>('[data-notice]')!;
 	const [title, timer, undo] = ['[data-notice-title]', '[data-notice-timer]', '[data-notice-undo] span'].map((selector) => notice.querySelector<HTMLElement>(selector)!);
+	const close = notice.querySelector<HTMLElement>('[data-notice-close]')!;
 	let guarding = false; let last: Part | undefined; let left = 0; let ticking = 0;
 	/** A part that was brought back, until the film leaves it. */
 	let allowed: Part | undefined; let undone = false;
 	function hideNotice() { clearInterval(ticking); notice.classList.remove('is-shown'); changed(); }
+	function setUndone(on: boolean) { undone = on; notice.classList.toggle('is-undone', on); undo.textContent = on ? 'Reskip' : 'Unskip'; }
 	function showNotice(part: Part) {
-		last = part; left = 5; undone = false;
-		title.textContent = `${part.name} Skipped`; undo.textContent = 'Unskip'; timer.textContent = `${left}s`;
+		last = part; left = 5; setUndone(false);
+		notice.style.setProperty('--part', part.color); title.textContent = `${part.name} Skipped`; timer.textContent = `${left}s`;
 		notice.classList.add('is-shown');
 		clearInterval(ticking);
 		// Like in the app, it waits while the pointer or the focus is on it.
@@ -158,11 +160,18 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 		seek(last && !over ? 0 : part.to);
 		showNotice(part);
 	}
+	/** Like in the app, the notice of a part that was brought back stays until its end. */
+	function showRest(part: Part) { timer.textContent = `${Math.ceil(part.to - position())}s`; }
 	/** Skips the part the film is in, unless it was brought back or is being repeated. */
 	function watch() {
 		if (!guarding || dragging || target !== undefined) return;
 		const at = video.currentTime;
-		if (allowed && (at < allowed.from - 0.3 || at >= allowed.to - 0.1)) allowed = undefined;
+		if (allowed && (at < allowed.from - 0.3 || at >= allowed.to - 0.1)) {
+			allowed = undefined;
+			// Closed like with the keyboard if the focus is on it, so the focus moves on.
+			if (undone && notice.matches(':has(:focus-visible)')) close.click(); else if (undone) hideNotice();
+		}
+		if (allowed && undone) showRest(allowed);
 		const part = parts.find(({ on, from, to }) => on && at >= from && at < to - 0.1);
 		const repeated = part && repeat.on && repeat.to !== undefined && repeat.from! >= part.from - 0.1 && repeat.to <= part.to;
 		if (part && part !== allowed && !repeated) jump(part);
@@ -173,11 +182,12 @@ export function createPlayer(root: HTMLElement, changed: () => void, pointed: (k
 			if (position() >= last.from - 0.3 && position() < last.to - 0.1) jump(last); else hideNotice();
 			return;
 		}
-		allowed = last; undone = true; left = 5;
-		undo.textContent = 'Reskip';
+		clearInterval(ticking);
+		allowed = last; setUndone(true);
 		seek(last.from);
+		showRest(last);
 	});
-	notice.querySelector('[data-notice-close]')!.addEventListener('click', hideNotice);
+	close.addEventListener('click', hideNotice);
 	for (const part of parts) part.button.setAttribute('aria-pressed', 'true');
 	for (const part of parts) part.button.addEventListener('click', () => {
 		part.on = !part.on;
