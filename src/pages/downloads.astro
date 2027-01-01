@@ -127,8 +127,10 @@ const scoopBucketUrl = 'https://github.com/OpenTubeX/scoop-bucket';
 const scoopBucketCode = `scoop bucket add opentubex ${scoopBucketUrl}`;
 const scoopCode = `${scoopBucketCode}\nscoop install opentubex/opentubex`;
 const scoopNightlyCode = `${scoopBucketCode}\nscoop install opentubex/opentubex-nightly`;
+// Without its own name, Scoop only looks for new versions every three hours.
+const scoopUpdateCode = (app: string) => `scoop update scoop ${app}`;
 const homebrewCode = 'brew install --cask opentubex/tap/opentubex';
-const homebrewUpdateCode = 'brew update\nbrew upgrade --cask opentubex';
+const homebrewUpdateCode = (cask: string) => `brew update\nbrew upgrade --cask ${cask}`;
 const homebrewNightlyCode = 'brew install --cask opentubex/tap/opentubex@nightly';
 const nixCode = `nix --extra-experimental-features "nix-command flakes" \\
   profile add github:OpenTubeX/nix#opentubex`;
@@ -149,7 +151,7 @@ const flatpakCode = (ref: string) => `flatpak remote-add --if-not-exists flathub
   https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak remote-add --if-not-exists opentubex \\
   https://flatpak.opentubex.org/opentubex.flatpakrepo
-flatpak install opentubex ${ref}`;
+flatpak install --or-update opentubex ${ref}`;
 
 const aptCode = (suite: string) => `sudo install -d -m 0755 /etc/apt/keyrings
 wget -qO- https://apt.opentubex.org/opentubex-archive-keyring.gpg \\
@@ -243,7 +245,7 @@ sudo pacman -Syu opentubex`;
 									{' '}<a href={scoopBucketUrl} rel="noopener noreferrer">OpenTubeX bucket</a>.
 								</p>
 								<CmdCode code={scoopCode} lang="shell" title="Install" />
-								<CmdCode code="scoop update opentubex" lang="shell" title="Update" />
+								<CmdCode code={scoopUpdateCode('opentubex')} lang="shell" title="Update" />
 								<MoreDownloads links={others('Windows')} label="Windows portable downloads" summary="Portable archives" />
 							</div>
 
@@ -265,7 +267,7 @@ sudo pacman -Syu opentubex`;
 									Nix users can follow the <a href="#install-nix">Nix instructions</a>.
 								</p>
 								<CmdCode code={homebrewCode} lang="shell" title="Install" />
-								<CmdCode code={homebrewUpdateCode} lang="shell" title="Update" />
+								<CmdCode code={homebrewUpdateCode('opentubex')} lang="shell" title="Update" />
 								<MoreDownloads links={others('macOS')} label="macOS archive downloads" summary="Archives" />
 							</div>
 
@@ -527,14 +529,16 @@ sudo pacman -Syu opentubex`;
 											Add the <a href={scoopBucketUrl} rel="noopener noreferrer">OpenTubeX Scoop bucket</a> and install the
 											nightly package. It shares settings and data with the stable package, so install only one of them.
 										</p>
-										<CmdCode code={scoopNightlyCode} lang="shell" />
+										<CmdCode code={scoopNightlyCode} lang="shell" title="Install" />
+										<CmdCode code={scoopUpdateCode('opentubex-nightly')} lang="shell" title="Update" />
 									</div>
 									<div slot="macos">
 										<p class="pkg__body">
 											Install the nightly cask from the <a href="https://github.com/OpenTubeX/homebrew-tap" rel="noopener noreferrer">OpenTubeX tap</a>.
 											It shares the app and data of the stable cask, so uninstall <code>opentubex</code> first.
 										</p>
-										<CmdCode code={homebrewNightlyCode} lang="shell" />
+										<CmdCode code={homebrewNightlyCode} lang="shell" title="Install" />
+										<CmdCode code={homebrewUpdateCode('opentubex@nightly')} lang="shell" title="Update" />
 									</div>
 									<div slot="linux">
 										<SignalTabs id="nightly-package" syncKey="package-platform" tabs={nightlyLinuxTabs}>
