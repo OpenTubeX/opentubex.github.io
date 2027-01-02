@@ -1,5 +1,7 @@
 /** Builds the PAD (Portable Application Description) file that software directories such as UpdateStar read. */
 
+import { escapeXml } from './xml';
+
 type PadValue = string | { [element: string]: PadValue };
 
 const email = 'info@opentubex.org';
@@ -32,11 +34,6 @@ Optional sync keeps your library the same on all your devices, with end-to-end e
 
 OpenTubeX is licensed under the GNU Affero General Public License v3.0.`,
 };
-
-function escapeXml(text: string): string {
-	const entities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' };
-	return text.replace(/[&<>"']/g, (char) => entities[char]!);
-}
 
 function render(name: string, value: PadValue, indent: string): string {
 	if (typeof value === 'string') return `${indent}<${name}>${escapeXml(value)}</${name}>`;
